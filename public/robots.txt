@@ -5,7 +5,7 @@ Allow: /
 Disallow: /uninstall
 Disallow: /welcome
 
-Sitemap: https://combine-pdf.pro/sitemap.xml
+Sitemap: https://combinepdf.now/sitemap.xml
 
 # Блокируем ненужные директории
 Disallow: /node_modules/

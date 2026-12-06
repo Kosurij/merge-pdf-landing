@@ -152,7 +152,7 @@
           <div class="video-container" ref="videoContainer">
             <iframe
               v-if="videoLoaded"
-              src="https://www.youtube.com/embed/TR6j5O9A4x0?autoplay=0&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1&cc_load_policy=0&loop=0&enablejsapi=1&origin=https://combine-pdf.pro"
+              src="https://www.youtube.com/embed/TR6j5O9A4x0?autoplay=0&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1&cc_load_policy=0&loop=0&enablejsapi=1&origin=https://combinepdf.now"
               title="How to Combine PDF Files - Tutorial"
               frameborder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
