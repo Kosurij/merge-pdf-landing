@@ -3,145 +3,43 @@
     <div class="container">
       <div class="privacy-policy__content">
         <h1 class="privacy-policy__title">Privacy Policy</h1>
-        <p class="privacy-policy__last-updated">Last Updated: 18.08.2025.</p>
-        
+        <p class="privacy-policy__last-updated">Last updated December 11, 2026</p>
+
         <div class="privacy-policy__text">
-          <p>This Privacy Policy ("Policy") explains the information collection, use, and sharing practices of Combine PDF ("we," "us," and "our").</p>
-          
-          <p>Unless otherwise stated, this Policy describes and governs the information collection, use, and sharing practices of Combine PDF with respect to your use of our services ("Services") we provide and/or host on our servers.</p>
-          
-          <p>Before you use or submit any information through or in connection with the Services, please carefully review this Privacy Policy. By using any part of the Services, you understand that your information will be collected, used, and disclosed as outlined in this Privacy Policy.</p>
-          
-          <p>If you do not agree to this privacy policy, please do not use our Services.</p>
+          <p>This policy covers the Combine PDF Chrome extension, the combinepdf.now website, and our account, payment and support services. When you merge, split or rearrange a PDF, the extension processes the document on your device. The sections below explain which information stays in Chrome and which information our service providers receive.</p>
 
-          <h2>Our Principles</h2>
-          <p>Combine PDF has designed this policy to be consistent with the following principles:</p>
-          <ul>
-            <li>Privacy policies should be human readable and easy to find.</li>
-            <li>Data collection, storage, and processing should be simplified as much as possible to enhance security, ensure consistency, and make the practices easy for users to understand.</li>
-            <li>Data practices should meet the reasonable expectations of users.</li>
-          </ul>
+          <h2>Your PDFs and downloads</h2>
+          <p>Chrome reads the files you select and stores working copies, file names, page selections and generated results locally so you can preview pages, resume editing and save your work. The extension does not upload your PDFs for processing. Inactive editing sessions expire after seven days and are removed when the extension next checks for expired sessions. Copies you download remain where you save them until you delete them.</p>
+          <p>The extension uses Chrome’s side panel to display its tools, a background document to prepare downloads, and the downloads permission to save the result and check whether the download finished. Chrome also stores preferences and a count of completed free downloads on your device.</p>
 
-          <h2>Information We Collect</h2>
-          <p>We collect information in multiple ways, including when you provide information directly to us; when we passively collect information from you, such as from your browser or device; and from third parties.</p>
+          <h2>Free downloads, paid access and accounts</h2>
+          <p>Where the free download limit applies, you can complete three downloads at no charge. Further downloads require a monthly or yearly subscription or a one-time lifetime purchase. The checkout shows the price and billing terms before you pay.</p>
+          <p>Combine PDF uses Monetize.software to check which offer applies and whether you have paid access. This check can occur before you sign in. Monetize processes an anonymous or signed-in account identifier, device and browser information, and the country inferred from your IP address. When you sign in, it also handles your email address, display name if provided, and the credentials or sign-in tokens needed to authenticate you. Chrome stores session information to keep you signed in.</p>
+          <p>When you buy or manage a plan, Monetize and its checkout provider process your selected plan, transaction identifiers, payment status and subscription status. Stripe collects the billing and card details you enter on its checkout page. The extension receives the purchase status it needs to unlock downloads. It does not receive your full card number or security code.</p>
 
-          <h3>Information You Provide Directly to Us</h3>
-          <p>We will collect any information you provide to us. We may collect information from you in a variety of ways, such as when you: (a) create an online account, (b) make a donation or purchase, (c) contact us or provide feedback, (d) subscribe to our newsletter, or (e) subscribe to our newsletter. This information may include but is not limited to your name, email address, phone number, mailing address, payment information and your geographic location.</p>
+          <h2>Extension analytics</h2>
+          <p>We use Amplitude to see which PDF tools people use and diagnose failures. Events include a pseudonymous identifier, the time of the action, and details such as the merge mode, file or page count, file size, rating, or whether a download completed, failed or was cancelled. For example, Amplitude may receive an event recording that a two-file merge succeeded. The PDF itself stays in Chrome.</p>
+          <p>In version 1.7 and later, the extension uses a random installation identifier. Analytics exclude file names, paths, document contents and free-text error messages. Earlier versions can also send device information and diagnostic messages. The extension does not monitor your browsing history or collect content from other tabs for analytics.</p>
 
-          <h3>Information that Is Automatically Collected</h3>
-          <h4>Device/Usage Information</h4>
-          <p>We may automatically collect certain information about the computer or devices (including mobile devices or tablets) you use to access the Services. As described further below, we may collect and analyze (a) device information such as IP addresses, location information (by country and city), unique device identifiers, IMEI and TCP/IP address, browser types, browser language, operating system, mobile device carrier information, and (b) information related to the ways in which you interact with the Services, such as referring and exit web pages and URLs, platform type, the number of clicks, domain names, landing pages, pages and content viewed and the order of those pages, statistical information about the use of the Services, the amount of time spent on particular pages, the date and time you used the Services, the frequency of your use of the Services, error logs, and other similar information. As described further below, we may use third-party analytics providers and technologies, including cookies and similar tools, to assist in collecting this information.</p>
+          <h2>Support, feedback and website visits</h2>
+          <p>If you contact support, we and our support providers process your email address, message and any attachments you choose to send so we can respond. A file you deliberately attach to a support ticket is sent to Monetize. You can also choose to submit feedback through Google Forms or post a public review in the Chrome Web Store.</p>
+          <p>On combinepdf.now, we use Yandex Metrica to understand how visitors use the site. Metrica uses cookies and receives information such as page views, referral information, device information and link clicks. Click maps and session replay record interactions on the website. The site also embeds a YouTube demo and a Google feedback form. When your browser loads these services, Google receives the connection information needed to display them. You can manage cookies through your browser settings.</p>
 
-          <h4>Cookies and Other Tracking Technologies</h4>
-          <p>We also collect data about your use of the Services through the use of Internet server logs and online tracking technologies, like cookies and/or tracking pixels. A web server log is a file where website activity is stored. A cookie is a small text file that is placed on your computer when you visit a website, that enables us to: (a) recognize your computer; (b) store your preferences and settings; (c) understand the web pages of the Services you have visited and the referral sites that have led you to our Services; (d) enhance your user experience by delivering content specific to your inferred interests; (e) perform searches and analytics; and (f) assist with security administrative functions. Tracking pixels (sometimes referred to as web beacons or clear GIFs) are tiny electronic tags with a unique identifier embedded in websites, online ads and/or email, and that are designed to provide usage information like ad impressions or clicks, measure popularity of the Services and associated advertising, and to access user cookies. We may also use tracking technologies in our license buttons and/or icons that you can embed on other sites/services to track the website addresses where they are embedded, gauge user interaction with them, and determine the number of unique viewers of them. If you receive email from us (such as the CC newsletter, campaign updates, or other ongoing email communications from CC), we may use certain analytics tools, such as clear GIFs, to capture data such as whether you open our message, click on any links or banners our email contains, or otherwise interact with what we send. This data allows us to gauge the effectiveness of our communications and marketing campaigns. As we adopt additional technologies, we may also gather additional information through other methods.</p>
-          
-          <p>Please note that you can change your settings to notify you when a cookie is being set or updated, or to block cookies altogether. Please consult the "Help" section of your browser for more information. Please note that by blocking any or all cookies, you may not have access to certain features or offerings of the Services.</p>
-          
-          <p>For more information about how we use cookies, please read our Cookie Policy.</p>
+          <h2>Sharing and Chrome Web Store Limited Use</h2>
+          <p>We use and share extension data to provide the PDF tools you request, manage access and purchases, respond to support requests, and measure and improve the tools’ reliability. Our use and transfer of information received from Google APIs complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including its Limited Use requirements</a>.</p>
+          <p>We do not sell extension user data, transfer it for unrelated purposes, use it for advertising, or use or transfer it to determine creditworthiness or make lending decisions. We may also disclose information where required by law or where necessary to address fraud or protect users and the service.</p>
 
-          <h3>Information from Third Parties</h3>
-          <p>the extent permitted by law, we may also collect information from third parties, including public sources, social media platforms, and marketing and market research firms. Depending on the source, this information collected from third parties could include name, contact information, demographic information, information about an individual's employer, information to verify identity or trustworthiness, and information for other fraud or safety protection purposes.</p>
+          <h2>Retention and security</h2>
+          <p>You can clear the extension’s local data by removing it from Chrome. If you have a recurring subscription, manage or cancel it in the billing portal. Removing the extension does not cancel the subscription.</p>
+          <p>We retain account and billing records as needed to provide paid access, resolve billing questions and meet legal obligations. We retain support correspondence as needed to handle requests. Amplitude retains analytics according to the project’s retention settings. Providers receive data over encrypted connections and may process it in countries other than yours, subject to applicable data protection requirements.</p>
 
-          <h2>How We Use Your Information</h2>
-          <p>We may use the information we collect from and about you to:</p>
-          <ul>
-            <li>Fulfill the purposes for which you provided it.</li>
-            <li>Provide and improve the Services, including to develop new features or services, take steps to secure the Services, and for technical and customer support.</li>
-            <li>Fundraise, accept donations, or process transactions.</li>
-            <li>Send you information about your interaction or transactions with us, account alerts, or other communications, such as newsletters to which you have subscribed.</li>
-            <li>Process and respond to your inquiries or to request your feedback.</li>
-            <li>Conduct analytics, research, and reporting, including to synthesize and derive insights from your use of our Services.</li>
-            <li>Comply with the law and protect the safety, rights, property, or security of Combine PDF, the Services, our users, and the general public; and</li>
-            <li>Enforce our Terms of Use, including to investigate potential violations thereof.</li>
-          </ul>
-          
-          <p>Please note that we may combine information that we collect from you and about you (including automatically collected information) with information we obtain about you from our affiliates and/or non-affiliated third parties, and use such combined information in accordance with this Privacy Policy.</p>
-          
-          <p>We may aggregate and/or de-identify information collected through the Services. We may use de-identified and/or aggregated data for any purpose, including without limitation for research and marketing purposes.</p>
+          <h2>Your choices and privacy rights</h2>
+          <p>Depending on where you live, you may ask to access, correct, delete or receive a copy of personal information, object to or restrict its processing, withdraw consent, or complain to a data protection authority. Where applicable, we process information to provide the service you request, comply with legal obligations, and pursue legitimate interests in securing and improving the service. We rely on consent where required.</p>
+          <p>For privacy questions or requests, email <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>. For an account request, include the email address associated with the account so we can locate it.</p>
 
-          <h2>When We Disclose Your Information</h2>
-          <p>We may disclose and/or share your information under the following circumstances:</p>
-
-          <h3>Service Providers.</h3>
-          <p>We may disclose your information with third parties who perform services on our behalf, including without limitation, event management, marketing, customer support, data storage, data analysis and processing, and legal services.</p>
-
-          <h3>Legal Compliance and Protection of Creative Commons and Others.</h3>
-          <p>We may disclose your information if required to do so by law or on a good faith belief that such disclosure is permitted by this Privacy Policy or reasonably necessary or appropriate for any of the following reasons: (a) to comply with legal process; (b) to enforce or apply our Terms of Use and this Privacy Policy, or other contracts with you, including investigation of potential violations thereof; (c) enforce our Charter including the Code of Conduct and policies contained and incorporated therein, (d) to respond to your requests for customer service; and/or (e) to protect the rights, property, or personal safety of Combine PDF, our agents and affiliates, our users, and the public. This includes exchanging information with other companies and organizations for fraud protection, and spam/malware prevention, and similar purposes.</p>
-
-          <h3>Business Transfers.</h3>
-          <p>As we continue to develop our business, we may engage in certain business transactions, such as the transfer or sale of our assets. In such transactions, (including in contemplation of such transactions, e.g., due diligence) your information may be disclosed. If any of our assets are sold or transferred to a third party, customer information (including your email address) would likely be one of the transferred business assets.</p>
-
-          <h3>Affiliated Companies.</h3>
-          <p>We may disclose your information with current or future affiliated companies.</p>
-
-          <h3>Consent.</h3>
-          <p>We may disclose your information to any third parties based on your consent to do so.</p>
-
-          <h3>Aggregate/De-identified Information.</h3>
-          <p>We may disclose de-identified and/or aggregated data for any purpose to third parties, including advertisers, promotional partners, and/or others.</p>
-
-          <h2>Legal Basis for Processing Personal Data</h2>
-          <p>The laws in some jurisdictions require companies to tell you about the legal ground they rely on to use or disclose information that can be directly linked to or used to identify you. To the extent those laws apply, our legal grounds for processing such information are as follows:</p>
-
-          <h3>To Honor Our Contractual Commitments to You.</h3>
-          <p>Much of our processing of information is to meet our contractual obligations to provide services to our users.</p>
-
-          <h3>Legitimate Interests.</h3>
-          <p>In many cases, we handle information on the ground that it furthers our legitimate interests in ways that are not overridden by the interests or fundamental rights and freedoms of the affected individuals, these include:</p>
-          <ul>
-            <li>Customer service</li>
-            <li>Marketing, advertising, and fundraising</li>
-            <li>Protecting our users, personnel, and property</li>
-            <li>Managing user accounts</li>
-            <li>Organizing and running events and programs</li>
-            <li>Analyzing and improving our business</li>
-            <li>Managing legal issues</li>
-          </ul>
-          <p>We may also process information for the same legitimate interests of our users and business partners.</p>
-
-          <h3>Legal Compliance.</h3>
-          <p>We may need to use and disclose information in certain ways to comply with our legal obligations.</p>
-
-          <h3>Consent.</h3>
-          <p>Where required by law, and in some other cases where legally permissible, we handle information on the basis of consent. Where we handle your information on the basis of consent, you have the right to withdraw your consent; in accordance with applicable law.</p>
-
-          <h2>Online Analytics</h2>
-          <p>We may use third-party web analytics services (such as Google Analytics) on our Services to collect and analyze the information discussed above, and to engage in auditing, research, or reporting. The information (including your IP address) collected by various analytics technologies described in the "Cookies and Other Tracking Technologies" section above will be disclosed to or collected directly by these service providers, who use the information to evaluate your use of the Services, including by noting the third-party website from which you arrive to our Site, analyzing usage trends, assisting with fraud prevention, and providing certain features to you. To prevent Google Analytics from using your information for analytics, you may install the official Google Analytics Opt-out Browser Add-on.</p>
-
-          <h2>Your Choices and Data Subject Rights</h2>
-          <p>You have various rights with respect to the collection and use of your information through the Services. Those choices are as follows:</p>
-
-          <h3>Email Unsubscribe</h3>
-          <p>You may unsubscribe from our marketing emails at any time by clicking on the "unsubscribe" link at the bottom of each newsletter or by emailing kosurij.dm@gmail.com with your request.</p>
-
-          <h3>Account Preferences</h3>
-          <p>If you have registered for an account with us through our Services, you can update your account information or adjust your email communications preferences by logging into your account and updating your settings.</p>
-
-          <h3>EU Data Subject Rights</h3>
-          <p>Individuals in the European Economic Area ("EEA") and other jurisdictions have certain legal rights (subject to applicable exceptions and limitations) to obtain confirmation of whether we hold certain information about them, to access such information, and to obtain its correction or deletion in appropriate circumstances. You may have the right to object to our handling of your information, restrict our processing of your information, and to withdraw any consent you have provided. To exercise these rights, please email us at kosurij.dm@gmail.com with the nature of your request. You also have the right to go directly to the relevant supervisory or legal authority, but we encourage you to contact us so that we may resolve your concerns directly as best and as promptly as we can.</p>
-
-          <h2>International Transfers</h2>
-          <p>As described above in the "When We Disclose Your Information" section, we may share your information with trusted service providers or business partners in countries other than your country of residence in accordance with applicable law. This means that some of your information may be processed in countries that may not offer the same level of protection as the privacy laws of your jurisdiction. By providing us with your information, you acknowledge any such transfer, storage or use.</p>
-          
-          <p>If we provide any information about you to any third parties information processors located outside of the EEA, we will take appropriate measures to ensure such companies protect your information adequately in accordance with this Privacy Policy and other data protection laws to govern the transfers of such data.</p>
-
-          <h2>Security Measures</h2>
-          <p>We have implemented technical, physical, and organizational security measures to protect against the loss, misuse, and/or alteration of your information. These safeguards vary based on the sensitivity of the information that we collect and store. However, we cannot and do not guarantee that these measures will prevent every unauthorized attempt to access, use, or disclose your information since despite our efforts, no Internet and/or other electronic transmissions can be completely secure.</p>
-
-          <h2>Children</h2>
-          <p>The Services are intended for users over the age of 18 and are not directed at children under the age of 13. If we become aware that we have collected personal information (as defined by the Children's Online Privacy Protection Act) from children under the age of 13, or personal data (as defined by the EU GDPR) from children under the age of 16, we will take reasonable steps to delete it as soon as practicable.</p>
-
-          <h2>Data Retention</h2>
-          <p>We retain the information we collect for as long as necessary to fulfill the purposes set forth in this Privacy Policy or as long as we are legally required or permitted to do so. Information may persist in copies made for backup and business continuity purposes for additional time.</p>
-
-          <h2>Third-Party Links and Services</h2>
-          <p>The Services may contain links to third-party websites (e.g., social media sites like Facebook and Twitter), third-party plug-ins (e.g., the Facebook "like" button and Twitter "follow" button), and other services. If you choose to use these sites or features, you may disclose your information not just to those third-parties, but also to their users and the public more generally depending on how their services function. Creative Commons is not responsible for the content or privacy practices of such third party websites or services. The collection, use and disclosure of your information will be subject to the privacy policies of the third party websites or services, and not this Privacy Policy. We encourage you to read the privacy statements of each and every site you visit.</p>
-
-          <h2>Changes to this Privacy Policy</h2>
-          <p>We will continue to evaluate this Privacy Policy as we update and expand our Services, and we may make changes to the Privacy Policy accordingly. We will post any changes here and revise the date last updated above. We encourage you to check this page periodically for updates to stay informed on how we collect, use and share your information. If we make material changes to this Privacy Policy, we will provide you with notice as required by law.</p>
-
-          <h2>Questions About this Privacy Policy</h2>
-          <p>If you have any questions about this Privacy Policy or our privacy practices, you can contact us at: kosurij.dm@gmail.com.</p>
+          <h2>Children and policy updates</h2>
+          <p>Combine PDF is intended for adults. If you believe a child has provided personal information, contact us so we can investigate and, where appropriate, delete it.</p>
+          <p>We will publish changes here and update the date above. If our handling of extension data changes materially, we will provide any additional notice or obtain consent as required.</p>
         </div>
       </div>
     </div>
