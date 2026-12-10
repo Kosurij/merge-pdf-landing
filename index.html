@@ -4,15 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1C1C1C" />
-    <title>Combine PDF Files - Chrome Extension</title>
-    <meta name="description" content="Learn how to combine PDF files quickly and easily with our free PDF combiner Chrome extension. Merge multiple PDF documents in seconds. Works on Mac, Windows, Linux. 100% private - files never leave your device." />
+    <title>Combine PDF | Merge, extract and split PDFs</title>
+    <meta name="description" content="Combine PDF is a browser extension for merging documents, arranging pages, extracting selections and splitting PDFs on your device." />
     <meta name="keywords" content="combine pdf, pdf combiner, how to combine pdf files, pdf combine, combine pdf files, how can i combine pdf files, how do i combine pdf files, how to combine two pdf files, combine pdf online, how to combine files into one pdf, how to combine pdf files mac, pdf merger, merge pdf, pdf tools" />
     <meta name="author" content="Combine PDF" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow" />
     <link rel="canonical" href="https://combinepdf.now/" />
     <link rel="icon" href="./favicon.ico" />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600&display=swap" rel="stylesheet" />
 
     <!-- ✅ Критические стили -->
     <style>
@@ -28,7 +27,7 @@
             padding: 0;
             background: #1C1C1C;
             color: var(--welcome-color-text);
-            font-family: 'Roboto', sans-serif;
+            font-family: system-ui, sans-serif;
             font-size: 16px;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
@@ -116,9 +115,6 @@
             }
         }
     </style>
-    <!-- ✅ Отложенная загрузка основного CSS -->
-    <link rel="stylesheet" href="/src/styles/global.css" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="/src/styles/global.css"></noscript>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
 		(function(m,e,t,r,i,k,a){
@@ -133,206 +129,76 @@
     
     <!-- Структурированные данные (JSON-LD) -->
     <script type="application/ld+json">
-    [
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Combine PDF",
+    "description": "Combine PDF is a browser extension for merging documents, arranging pages, extracting selections and splitting PDFs on your device.",
+    "url": "https://combinepdf.now/",
+    "applicationCategory": "BrowserExtension",
+    "operatingSystem": "Any operating system supported by the extension",
+    "author": {
+      "@type": "Organization",
+      "name": "Combine PDF",
+      "url": "https://combinepdf.now/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Combine PDF",
+      "url": "https://combinepdf.now/"
+    },
+    "offers": [
       {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Combine PDF - PDF Combiner",
-        "description": "Learn how to combine PDF files quickly and easily with our free PDF combiner Chrome extension. Merge multiple PDF documents in seconds. Works on Mac, Windows, Linux. 100% private - files never leave your device.",
-        "url": "https://combinepdf.now/",
-        "applicationCategory": "BrowserExtension",
-        "operatingSystem": "Chrome",
-        "browserRequirements": "Requires Chrome browser",
-        "softwareVersion": "1.0.0",
-        "datePublished": "2025-01-01",
-        "dateModified": "2025-01-01",
-        "author": {
-          "@type": "Organization",
-          "name": "Combine PDF",
-          "url": "https://combinepdf.now/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Combine PDF",
-          "url": "https://combinepdf.now/"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        "keywords": "combine pdf, pdf combiner, how to combine pdf files, merge pdf, pdf tools, pdf merger, combine pdf files, how to combine two pdf files, combine pdf online, how to combine files into one pdf, how to combine pdf files mac",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.8",
-          "ratingCount": "150",
-          "bestRating": "5",
-          "worstRating": "1"
-        },
-        "featureList": [
-          "Fast PDF merging",
-          "100% private - files never leave your device",
-          "Works offline",
-          "Two merge modes: Quick Merge and Page-to-Page",
-          "Right from browser",
-          "Easy to use drag & drop interface"
-        ],
-        "softwareHelp": "https://combinepdf.now/",
-        "downloadUrl": "https://chromewebstore.google.com/detail/combine-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en",
-        "installUrl": "https://chromewebstore.google.com/detail/combine-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en",
-        "video": {
-          "@type": "VideoObject",
-          "name": "How to Combine PDF Files - Tutorial",
-          "description": "Watch this quick tutorial to see how easy it is to combine PDF files with our Chrome extension",
-          "thumbnailUrl": "https://img.youtube.com/vi/TR6j5O9A4x0/maxresdefault.jpg",
-          "uploadDate": "2025-01-01",
-          "duration": "PT2M30S",
-          "embedUrl": "https://www.youtube.com/embed/TR6j5O9A4x0",
-          "url": "https://www.youtube.com/watch?v=TR6j5O9A4x0",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Combine PDF",
-            "url": "https://combinepdf.now/"
-          },
-          "author": {
-            "@type": "Organization",
-            "name": "Combine PDF",
-            "url": "https://combinepdf.now/"
-          },
-          "isAccessibleForFree": true,
-          "genre": "Tutorial",
-          "educationalUse": "instruction"
-        }
+        "@type": "Offer",
+        "name": "Monthly",
+        "description": "Unlimited PDF saves, billed monthly.",
+        "price": "3.99",
+        "priceCurrency": "USD"
       },
       {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Combine PDF",
-        "url": "https://combinepdf.now/",
-        "description": "Combine PDF is a powerful Chrome extension that helps you merge PDF files directly in your browser. 100% private and secure.",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "email": "kosurij.dm@gmail.com",
-          "contactType": "customer service"
-        },
-        "sameAs": [
-          "https://chromewebstore.google.com/detail/combine-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en"
-        ]
+        "@type": "Offer",
+        "name": "Yearly",
+        "description": "Unlimited PDF saves, billed annually.",
+        "price": "30.00",
+        "priceCurrency": "USD"
       },
       {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is Combine PDF?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Combine PDF is a powerful yet simple Chrome extension that helps you merge PDF files directly in your browser — no internet, no hassle, just instant results."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What's the difference between Quick Merge and Page-to-Page?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Quick Merge — instantly combines up to 4 full PDF files, with the option to reorder them before merging. Page-to-Page — pick and merge individual pages from different PDFs. No hard limits — it depends only on your computer's performance."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Will my files stay private?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes! Your PDFs never leave your device. Everything happens 100% offline inside your browser, guaranteeing complete privacy and security."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I merge large files or only specific pages?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Definitely. Work with hundreds of pages in Page-to-Page mode or merge just the specific pages you need. It's flexible and entirely under your control."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why use Combine PDF instead of online tools?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Privacy-first — no uploads, everything stays on your device. Fast — local processing right in Chrome. Easy — drag, drop, and done. Flexible — two modes: Quick Merge and Page-to-Page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I get the merged document?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "As soon as your files are merged, Combine PDF instantly prompts you to download the final document with one click. Quick and effortless!"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it free to use?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, Combine PDF is free for everyday use. Core features — Quick Merge and Page-to-Page — are fully accessible."
-            }
-          }
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://combinepdf.now/"
-          }
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Combine PDF",
-        "url": "https://combinepdf.now/",
-        "description": "Learn how to combine PDF files quickly and easily with our free PDF combiner Chrome extension. Merge multiple PDF documents in seconds.",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://combinepdf.now/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "VideoObject",
-        "name": "How to Combine PDF Files - Tutorial",
-        "description": "Watch this quick tutorial to see how easy it is to combine PDF files with our Chrome extension. Learn how to merge multiple PDF documents in seconds using our free PDF combiner.",
-        "thumbnailUrl": "https://img.youtube.com/vi/TR6j5O9A4x0/maxresdefault.jpg",
-        "uploadDate": "2025-01-01",
-        "duration": "PT2M30S",
-        "embedUrl": "https://www.youtube.com/embed/TR6j5O9A4x0",
-        "url": "https://www.youtube.com/watch?v=TR6j5O9A4x0",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Combine PDF",
-          "url": "https://combinepdf.now/"
-        },
-        "author": {
-          "@type": "Organization",
-          "name": "Combine PDF",
-          "url": "https://combinepdf.now/"
-        },
-        "keywords": "combine pdf, pdf combiner, how to combine pdf files, pdf tutorial, merge pdf, pdf tools, chrome extension tutorial",
-        "inLanguage": "en",
-        "isAccessibleForFree": true,
-        "genre": "Tutorial",
-        "educationalUse": "instruction"
+        "@type": "Offer",
+        "name": "Lifetime",
+        "description": "Unlimited PDF saves with a one-time purchase.",
+        "price": "40.00",
+        "priceCurrency": "USD"
       }
+    ],
+    "featureList": [
+      "Fast PDF merging",
+      "Local PDF processing",
+      "Works offline",
+      "Page reordering and extraction",
+      "Split PDFs into a ZIP archive",
+      "Easy to use drag & drop interface"
+    ],
+    "softwareHelp": "https://combinepdf.now/#support",
+    "downloadUrl": "https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en",
+    "installUrl": "https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Combine PDF",
+    "url": "https://combinepdf.now/",
+    "description": "Combine PDF builds browser tools for working with PDF documents.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "kosurij.dm@gmail.com",
+      "contactType": "customer service"
+    },
+    "sameAs": [
+      "https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en"
     ]
+  }
+]
     </script>
 </head>
 <body>

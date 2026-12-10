@@ -1,17 +1,20 @@
+import { ref } from 'vue'
+
+const media = window.matchMedia('(prefers-color-scheme: dark)')
+export const isDark = ref(false)
+
+function syncTheme() {
+  const saved = localStorage.getItem('theme')
+  isDark.value = saved === 'dark' || (saved !== 'light' && media.matches)
+  document.documentElement.dataset.theme = isDark.value ? 'dark' : 'light'
+}
+
+export function toggleTheme() {
+  localStorage.setItem('theme', isDark.value ? 'light' : 'dark')
+  syncTheme()
+}
+
 export function useSystemTheme() {
-    const applySystemTheme = () => {
-        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
-    }
-
-    const listenToSystemChanges = () => {
-        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-        mediaQuery.addEventListener('change', (e) => {
-            const newTheme = e.matches ? 'dark' : 'light'
-            document.documentElement.setAttribute('data-theme', newTheme)
-        })
-    }
-
-    applySystemTheme()
-    listenToSystemChanges()
+  syncTheme()
+  media.addEventListener('change', syncTheme)
 }

@@ -7,9 +7,13 @@ import { useRoute } from 'vue-router'
 const route = useRoute()
 
 const TITLES: Record<string, string> = {
+  '/terms': 'Terms of Service | Combine PDF',
+  '/refund': 'Refund Policy | Combine PDF',
+  '/privacyPolicy': 'Privacy Policy | Combine PDF',
+  '/privacy': 'Privacy Policy | Combine PDF',
   '/welcome': 'Welcome | Combine PDF',
   '/uninstall': 'Uninstall | Combine PDF',
-  '/': 'Combine PDF - Merge PDF Files Online',
+  '/': 'Combine PDF | Merge, extract and split PDFs',
 }
 
 const getTitleFromPath = (path: string): string => TITLES[path] || 'Combine PDF'
@@ -20,6 +24,10 @@ watch(
     () => route.path,
     (newPath) => {
       document.title = getTitleFromPath(newPath)
+      const canonicalPath = newPath === '/privacy' ? '/privacyPolicy' : newPath
+      document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute(
+        'href', new URL(canonicalPath, 'https://combinepdf.now').href
+      )
     },
     { immediate: true }
 )

@@ -1,7 +1,16 @@
 /* Combine PDF Landing - Global Styles */
 
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../assets/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+}
+
 /* CSS Variables for Light Theme */
 :root {
+  --display-font: 'Bricolage Grotesque', system-ui, sans-serif;
+  color-scheme: light;
   /* Colors */
   --color-background: #ffffff;
   --color-background-secondary: #f8fafc;
@@ -59,6 +68,7 @@
 
 /* CSS Variables for Dark Theme */
 html[data-theme='dark'] {
+  color-scheme: dark;
   --color-background: #0f172a;
   --color-background-secondary: #1e293b;
   --color-background-tertiary: #334155;
@@ -218,4 +228,13 @@ button {
   h3 { font-size: 18px; }
   h4 { font-size: 16px; }
   h5 { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.fold-mark {
+  clip-path: polygon(5% 47%, 61% 13%, 98% 49%, 81% 53%, 64% 83%, 4% 88%);
+  user-select: none;
 }

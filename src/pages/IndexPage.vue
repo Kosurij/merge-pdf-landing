@@ -8,8 +8,7 @@
           <span class="hero__title-accent">quickly and easily</span>
         </h1>
         <p class="hero__subtitle">
-          Powerful Chrome extension for merging PDF documents.
-          Upload, merge, and download in just a few clicks. 100% private - files never leave your device.
+          Combine reports, invoices or class notes into one PDF. Arrange, extract or split pages in your browser. Your files stay on your device.
         </p>
         <div class="hero__actions">
           <a :href="chromeStoreUrl" target="_blank" rel="noopener" class="btn btn--primary btn--large">
@@ -24,7 +23,7 @@
       </div>
       <div class="hero__visual">
         <div class="hero__image">
-          <div class="pdf-preview">
+          <div class="pdf-preview" role="img" aria-label="Three PDF documents merge into one file">
             <div class="pdf-drop-zone">
               <div class="pdf-page pdf-page--1">
                 <span class="pdf-text">PDF</span>
@@ -70,7 +69,7 @@
             </div>
             <h3 class="feature-card__title">Private</h3>
             <p class="feature-card__description">
-              Your data never leaves your device - all operations are performed locally
+              Your PDF documents stay on your device throughout editing and merging
             </p>
           </div>
 
@@ -82,7 +81,7 @@
             </div>
             <h3 class="feature-card__title">Works offline</h3>
             <p class="feature-card__description">
-              No internet connection required - all operations are performed in the browser
+              Merge and arrange PDFs offline after installing the extension
             </p>
           </div>
 
@@ -98,7 +97,7 @@
             </div>
             <h3 class="feature-card__title">Two merge modes</h3>
             <p class="feature-card__description">
-              By files and page-to-page - reorder, sort and delete pages as needed
+              Use Quick Merge for whole documents or Organize Pages to reorder and remove individual pages
             </p>
           </div>
 
@@ -112,7 +111,7 @@
             </div>
             <h3 class="feature-card__title">Right from browser</h3>
             <p class="feature-card__description">
-              Works as a Chrome extension - always at hand, no need to install separate programs
+              Open the extension from your browser toolbar to work with your documents
             </p>
           </div>
 
@@ -127,7 +126,7 @@
             </div>
             <h3 class="feature-card__title">Easy to use</h3>
             <p class="feature-card__description">
-              Intuitive drag & drop interface - no technical skills required, just upload and merge
+              Drop in your documents, extract selected pages or split a report into separate PDFs
             </p>
           </div>
         </div>
@@ -142,7 +141,7 @@
         <!-- Video Tutorial -->
         <div class="video-tutorial" itemscope itemtype="https://schema.org/VideoObject">
           <meta itemprop="name" content="How to Combine PDF Files - Tutorial">
-          <meta itemprop="description" content="Watch this quick tutorial to see how easy it is to combine PDF files with our Chrome extension">
+          <meta itemprop="description" content="Watch this quick tutorial to see how easy it is to combine PDF files with Combine PDF">
           <meta itemprop="thumbnailUrl" content="https://img.youtube.com/vi/TR6j5O9A4x0/maxresdefault.jpg">
           <meta itemprop="uploadDate" content="2025-01-01">
           <meta itemprop="duration" content="PT2M30S">
@@ -166,9 +165,9 @@
           <div class="step">
             <div class="step__number">1</div>
             <div class="step__content">
-              <h3 class="step__title">Upload files</h3>
+              <h3 class="step__title">Add files</h3>
               <p class="step__description">
-                Drag and drop PDF files into the browser or select them through the upload dialog
+                Drag PDFs into the extension or choose them from your device
               </p>
             </div>
           </div>
@@ -196,6 +195,28 @@
       </div>
     </section>
 
+    <section id="pricing" class="features" aria-labelledby="pricing-title">
+      <div class="container">
+        <h2 id="pricing-title" class="section-title">Pricing</h2>
+        <p class="pricing-note">Preview of paid plans. All prices are in USD.</p>
+        <div class="pricing-grid">
+          <article v-for="plan in plans" :key="plan.name" class="pricing-card" :class="{ 'pricing-card--featured': plan.badge }">
+            <span v-if="plan.badge" class="pricing-card__badge">{{ plan.badge }}</span>
+            <h3 class="feature-card__title">{{ plan.name }}</h3>
+            <p class="pricing-card__price"><strong>{{ plan.price }}</strong> {{ plan.period }}</p>
+            <ul class="pricing-card__details">
+              <li>Unlimited PDF saves</li>
+              <li>All features included</li>
+              <li>{{ plan.billing }}</li>
+              <li v-if="plan.benefit">{{ plan.benefit }}</li>
+            </ul>
+            <a :href="chromeStoreUrl" target="_blank" rel="noopener" class="btn"
+               :class="plan.badge ? 'btn--primary' : 'pricing-card__outline'">Install extension</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Section -->
     <section id="faq" class="faq">
       <div class="container">
@@ -205,7 +226,7 @@
         </div>
         
         <!-- Contact Support Block -->
-        <div class="contact-support">
+        <div id="support" class="contact-support">
           <h3 class="contact-support__title">Still have a question?</h3>
           <p class="contact-support__description">
             Can't find the answer you're looking for? We're here to help!
@@ -246,18 +267,21 @@
               <span class="footer__logo-text">Combine PDF</span>
             </div>
             <p class="footer__description">
-              Powerful Chrome extension for merging PDF documents.
+              A browser extension for merging and organizing PDFs.
             </p>
           </div>
           <div class="footer__right">
             <div class="footer__links">
               <RouterLink to="/privacyPolicy" class="footer__link">Privacy Policy</RouterLink>
+              <RouterLink to="/terms" class="footer__link">Terms of Service</RouterLink>
+              <RouterLink to="/refund" class="footer__link">Refund Policy</RouterLink>
             </div>
           </div>
         </div>
         <div class="footer__bottom">
+          <address v-if="legalAddress">{{ legalAddress }}</address>
           <p class="footer__copyright">
-            © 2025 Combine PDF. All rights reserved.
+            © {{ new Date().getFullYear() }} Combine PDF. All rights reserved.
           </p>
         </div>
       </div>
@@ -271,7 +295,7 @@ import { RouterLink } from 'vue-router'
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const buildChromeStoreUrl = (): string => {
-  const baseUrl = 'https://chromewebstore.google.com/detail/combine-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en'
+  const baseUrl = 'https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en'
   const url = new URL(baseUrl)
   
   url.searchParams.set('utm_source', 'site')
@@ -283,39 +307,46 @@ const buildChromeStoreUrl = (): string => {
 const chromeStoreUrl = buildChromeStoreUrl()
 
 
+const legalAddress = import.meta.env.VITE_LEGAL_ADDRESS
+const plans = [
+  { name: 'Monthly', price: '$3.99', period: '/ month', billing: 'Billed monthly' },
+  { name: 'Yearly', price: '$30', period: '/ year', billing: 'Billed annually', badge: 'Best value', benefit: 'Save 37%' },
+  { name: 'Lifetime', price: '$40', period: 'one-time', billing: 'Lifetime access', benefit: 'Best deal' },
+]
+
 const faqs = [
   {
     title: 'What is Combine PDF?',
     description:
-        'Combine PDF is a powerful yet simple Chrome extension that helps you merge PDF files directly in your browser — no internet, no hassle, just instant results.',
+        'Combine PDF is a browser extension that helps you merge PDF files directly in your browser — no internet, no hassle, just instant results.',
   },
   {
-    title: 'What\'s the difference between Quick Merge and Page-to-Page?',
+    title: 'What\'s the difference between Quick Merge and Organize Pages?',
     description: `
       <ul>
-        <li>⚡ <strong>Quick Merge</strong> — instantly combines up to <strong>4</strong> full PDF files, with the option to reorder them before merging.</li>
-        <li>📄 <strong>Page-to-Page</strong> — pick and merge <strong>individual pages</strong> from different PDFs. No hard limits — it depends only on your computer's performance.</li>
+        <li>⚡ <strong>Quick Merge</strong> — instantly combines whole PDF files, with the option to reorder them before merging.</li>
+        <li>📄 <strong>Organize Pages</strong> — pick and merge <strong>individual pages</strong> from different PDFs. Drag pages into reading order before saving.</li>
       </ul>
     `,
   },
   {
     title: 'Will my files stay private?',
     description:
-        'Yes! 🔒 Your PDFs never leave your device. Everything happens 100% offline inside your browser, guaranteeing complete privacy and security.',
+        'Yes! 🔒 Your PDFs never leave your device. The extension processes your documents locally.',
   },
   {
     title: 'Can I merge large files or only specific pages?',
     description:
-        'Definitely ✅. Work with hundreds of pages in Page-to-Page mode or merge just the specific pages you need. It\'s flexible and entirely under your control.',
+        'Definitely ✅. Work with hundreds of pages in the page editor or merge just the specific pages you need. It\'s flexible and entirely under your control.',
   },
   {
     title: 'Why use Combine PDF instead of online tools?',
     description: `
       <ul>
         <li>🔒 <strong>Privacy-first</strong> — no uploads, everything stays on your device.</li>
-        <li>⚡ <strong>Fast</strong> — local processing right in Chrome.</li>
+        <li>⚡ <strong>Fast</strong> — local processing right in your browser.</li>
         <li>🖱 <strong>Easy</strong> — drag, drop, and done.</li>
-        <li>🎯 <strong>Flexible</strong> — two modes: Quick Merge and Page-to-Page.</li>
+        <li>🎯 <strong>Flexible</strong> — two modes: Quick Merge and Organize Pages.</li>
       </ul>
     `,
   },
@@ -325,26 +356,28 @@ const faqs = [
         'As soon as your files are merged, Combine PDF instantly prompts you to download the final document with one click. Quick and effortless!',
   },
   {
-    title: 'Is it free to use?',
+    title: 'What do the paid plans include?',
     description:
-      'Yes, Combine PDF is free for everyday use. Core features — Quick Merge and Page-to-Page — are fully accessible.',
+      'The planned subscriptions include unlimited PDF saves, billed monthly or annually. Lifetime includes the same tools for a single payment.',
   }]
 
 // Ленивая загрузка видео
 const videoLoaded = ref(false)
 const videoContainer = ref<HTMLElement | null>(null)
 
+let observer: IntersectionObserver | undefined
+
 // Intersection Observer для ленивой загрузки при скролле
 onMounted(() => {
   if (!videoContainer.value) return
 
-  const observer = new IntersectionObserver(
+  observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting && !videoLoaded.value) {
           // Загружаем видео когда пользователь доскроллил до него
           videoLoaded.value = true
-          observer.unobserve(entry.target)
+          observer?.unobserve(entry.target)
         }
       })
     },
@@ -356,25 +389,9 @@ onMounted(() => {
 
   observer.observe(videoContainer.value)
 
-  // Cleanup
-  onUnmounted(() => {
-    if (videoContainer.value) {
-      observer.unobserve(videoContainer.value)
-    }
-  })
-
-  // Обработка якорей при загрузке страницы
-  const hash = window.location.hash
-  if (hash) {
-    // Небольшая задержка для корректного скролла
-    setTimeout(() => {
-      const element = document.querySelector(hash)
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-      }
-    }, 100)
-  }
 })
+
+onUnmounted(() => observer?.disconnect())
 </script>
 
 <style scoped>
@@ -852,6 +869,102 @@ onMounted(() => {
 .feature-card__description {
   color: var(--color-text-secondary);
   line-height: 1.6;
+}
+
+.pricing-note {
+  text-align: center;
+  margin: -24px 0 52px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+  max-width: 1032px;
+  margin-inline: auto;
+}
+
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(28px, 3.2vw, 44px) clamp(18px, 2.5vw, 36px);
+  border: 2px solid var(--color-border-hover);
+  border-radius: 16px;
+  background: var(--color-background-secondary);
+}
+
+.pricing-card--featured {
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 26px var(--color-accent-ghost);
+}
+
+.pricing-card__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: var(--color-button-primary-hover);
+  color: var(--color-text-inverted);
+  font-size: .8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 12px 0 32px;
+}
+
+.pricing-card__price strong {
+  color: var(--color-text-primary);
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+
+.pricing-card__details {
+  width: 100%;
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  color: var(--color-text-secondary);
+}
+
+.pricing-card__details li {
+  padding: 11px 0;
+}
+
+.pricing-card__details li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.pricing-card .btn {
+  margin-top: auto;
+  padding: 12px 20px;
+}
+
+.pricing-card__outline {
+  border-color: var(--color-border-hover);
+  color: var(--color-text-primary);
+}
+
+.pricing-card__outline:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-ghost);
+}
+
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+    gap: 28px;
+  }
 }
 
 /* How It Works Section */

@@ -9,9 +9,10 @@
       </RouterLink>
 
       <nav class="desktop-nav">
-        <a href="#features" class="nav-link" @click="scrollToSection('features')">Features</a>
-        <a href="#how-it-works" class="nav-link" @click="scrollToSection('how-it-works')">How it works</a>
-        <a href="#faq" class="nav-link" @click="scrollToSection('faq')">FAQ</a>
+        <RouterLink to="/#features" class="nav-link">Features</RouterLink>
+        <RouterLink to="/#how-it-works" class="nav-link">How it works</RouterLink>
+        <RouterLink to="/#pricing" class="nav-link">Pricing</RouterLink>
+        <RouterLink to="/#faq" class="nav-link">FAQ</RouterLink>
       </nav>
     </div>
 
@@ -20,9 +21,9 @@
         <button
           @click="toggleTheme"
           class="theme-toggle__button"
-          :aria-label="currentTheme === 'dark' ? 'Переключить на светлую тему' : 'Переключить на темную тему'"
+          :aria-label="isDark ? 'Переключить на светлую тему' : 'Переключить на темную тему'"
         >
-          <svg v-if="currentTheme === 'dark'" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg v-if="isDark" class="theme-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/>
@@ -53,9 +54,10 @@
 
     <transition name="fade">
       <div v-if="isMenuOpen" class="mobile-menu">
-        <a href="#features" class="mobile-link" @click="scrollToSection('features'); isMenuOpen = false">Features</a>
-        <a href="#how-it-works" class="mobile-link" @click="scrollToSection('how-it-works'); isMenuOpen = false">How it works</a>
-        <a href="#faq" class="mobile-link" @click="scrollToSection('faq'); isMenuOpen = false">FAQ</a>
+        <RouterLink to="/#features" class="mobile-link" @click="isMenuOpen = false">Features</RouterLink>
+        <RouterLink to="/#how-it-works" class="mobile-link" @click="isMenuOpen = false">How it works</RouterLink>
+        <RouterLink to="/#pricing" class="mobile-link" @click="isMenuOpen = false">Pricing</RouterLink>
+        <RouterLink to="/#faq" class="mobile-link" @click="isMenuOpen = false">FAQ</RouterLink>
       </div>
     </transition>
   </header>
@@ -64,56 +66,15 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
+import { isDark, toggleTheme } from '@/composables/useSystemTheme'
 
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)
-const currentTheme = ref<'light' | 'dark'>('light')
-
-const toggleTheme = () => {
-  const newTheme = currentTheme.value === 'light' ? 'dark' : 'light'
-  currentTheme.value = newTheme
-  document.documentElement.setAttribute('data-theme', newTheme)
-  localStorage.setItem('theme', newTheme)
-}
-
-const scrollToSection = (sectionId: string) => {
-  // Проверяем, находимся ли мы на главной странице
-  const currentPath = window.location.pathname
-  if (currentPath !== '/') {
-    // Если не на главной странице, переходим на главную с якорем
-    window.location.href = `/#${sectionId}`
-    return
-  }
-  
-  // Если на главной странице, скроллим к секции
-  const element = document.getElementById(sectionId)
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' })
-  }
-}
-
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 0
 }
 
 onMounted(() => {
-  // Load saved theme or use system preference
-  const savedTheme = localStorage.getItem('theme')
-  if (savedTheme) {
-    currentTheme.value = savedTheme as 'light' | 'dark'
-  } else {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    currentTheme.value = mq.matches ? 'dark' : 'light'
-    mq.addEventListener('change', (e) => {
-      if (!localStorage.getItem('theme')) {
-        const newTheme = e.matches ? 'dark' : 'light'
-        currentTheme.value = newTheme
-        document.documentElement.setAttribute('data-theme', newTheme)
-      }
-    })
-  }
-  
-  document.documentElement.setAttribute('data-theme', currentTheme.value)
   window.addEventListener('scroll', handleScroll)
 })
 
