@@ -66,7 +66,7 @@ npm run preview
 
 ### Netlify
 
-Netlify runs `npm run build` on Node 22 and publishes `dist/` as configured in `netlify.toml`. The build generates HTML for each page, including its content, metadata and structured data. The legacy `/privacy` URL redirects to `/privacyPolicy/`.
+Netlify runs `npm run build` on Node 22 and publishes `dist/` as configured in `netlify.toml`. The build generates HTML for each page, including its content, metadata and structured data. The legacy `/privacy` URL redirects to `/privacypolicy/`.
 
 ### Manual Deployment
 ```bash

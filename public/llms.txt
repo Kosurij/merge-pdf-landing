@@ -10,7 +10,7 @@
 - [Frequently asked questions](https://combinepdf.now/#faq): Local processing, selective merging, split files and downloads.
 
 ## Policies and support
-- [Privacy Policy](https://combinepdf.now/privacyPolicy/): Information collection, use and sharing.
+- [Privacy Policy](https://combinepdf.now/privacypolicy/): Information collection, use and sharing.
 - [Terms of Service](https://combinepdf.now/terms/): Contact support for applicable terms.
 - [Refund Policy](https://combinepdf.now/refund/): How to ask about a purchase or request a refund.
 - [Contact support](https://combinepdf.now/#support): Email the Combine PDF support team.

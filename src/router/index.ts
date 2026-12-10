@@ -22,10 +22,10 @@ export const routes: RouteRecordRaw[] = [
     },
   },
   {
-    path: '/privacyPolicy/', name: 'privacyPolicy', component: PrivacyPolicyPage,
+    path: '/privacypolicy/', name: 'privacyPolicy', component: PrivacyPolicyPage,
     meta: { title: 'Privacy Policy | Combine PDF', description: 'Read how Combine PDF collects, uses and shares information, what privacy choices you have and how to contact the team.' },
   },
-  { path: '/privacy', redirect: '/privacyPolicy/' },
+  { path: '/privacy', redirect: '/privacypolicy/' },
   {
     path: '/terms/', component: PolicyPage,
     props: { title: 'Terms of Service', contactText: 'For the terms that apply to Combine PDF, contact our support team.' },

@@ -242,7 +242,7 @@
           </div>
           <div class="footer__right">
             <div class="footer__links">
-              <RouterLink to="/privacyPolicy/" class="footer__link">Privacy Policy</RouterLink>
+              <RouterLink to="/privacypolicy/" class="footer__link">Privacy Policy</RouterLink>
               <RouterLink to="/terms/" class="footer__link">Terms of Service</RouterLink>
               <RouterLink to="/refund/" class="footer__link">Refund Policy</RouterLink>
             </div>
