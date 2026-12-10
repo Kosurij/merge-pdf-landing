@@ -1,11 +1,11 @@
-import { ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 
-const media = window.matchMedia('(prefers-color-scheme: dark)')
+const query = '(prefers-color-scheme: dark)'
 export const isDark = ref(false)
 
 function syncTheme() {
   const saved = localStorage.getItem('theme')
-  isDark.value = saved === 'dark' || (saved !== 'light' && media.matches)
+  isDark.value = saved === 'dark' || (saved !== 'light' && window.matchMedia(query).matches)
   document.documentElement.dataset.theme = isDark.value ? 'dark' : 'light'
 }
 
@@ -15,6 +15,9 @@ export function toggleTheme() {
 }
 
 export function useSystemTheme() {
-  syncTheme()
-  media.addEventListener('change', syncTheme)
+  onMounted(() => {
+    syncTheme()
+    window.matchMedia(query).addEventListener('change', syncTheme)
+  })
+  onBeforeUnmount(() => window.matchMedia(query).removeEventListener('change', syncTheme))
 }

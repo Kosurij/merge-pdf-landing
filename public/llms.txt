@@ -1,0 +1,16 @@
+# Combine PDF
+
+> Combine PDF is a Chrome extension for merging, reordering, extracting and splitting PDFs on your device. After installation, you can merge documents offline.
+
+## Product
+- [Combine PDF](https://combinepdf.now/): Features and installation.
+- [Chrome Web Store](https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb): Official extension listing.
+- [How it works](https://combinepdf.now/#how-it-works): Quick Merge joins whole documents. Organize Pages lets you arrange individual pages before saving.
+- [Pricing](https://combinepdf.now/#pricing): Preview of monthly, yearly and lifetime plans for unlimited PDF saves. Prices are in USD.
+- [Frequently asked questions](https://combinepdf.now/#faq): Local processing, selective merging, split files and downloads.
+
+## Policies and support
+- [Privacy Policy](https://combinepdf.now/privacyPolicy/): Information collection, use and sharing.
+- [Terms of Service](https://combinepdf.now/terms/): Contact support for applicable terms.
+- [Refund Policy](https://combinepdf.now/refund/): How to ask about a purchase or request a refund.
+- [Contact support](https://combinepdf.now/#support): Email the Combine PDF support team.

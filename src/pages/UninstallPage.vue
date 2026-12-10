@@ -4,6 +4,7 @@
       <iframe 
         src="https://docs.google.com/forms/d/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM/viewform?embedded=true"
         class="iframe"
+        title="Combine PDF uninstall feedback"
         frameborder="0"
         marginwidth="0"
         marginheight="0"
@@ -17,21 +18,6 @@ import { onMounted } from 'vue'
 
 onMounted(() => {
   document.documentElement.setAttribute('data-theme', 'light')
-  
-  // Добавляем мета-теги для предотвращения индексации
-  document.title = 'Uninstall - Combine PDF'
-  
-  // Удаляем существующий robots meta если есть
-  const existingRobots = document.querySelector('meta[name="robots"]')
-  if (existingRobots) {
-    existingRobots.remove()
-  }
-  
-  // Добавляем noindex
-  const robotsMeta = document.createElement('meta')
-  robotsMeta.name = 'robots'
-  robotsMeta.content = 'noindex, nofollow'
-  document.head.appendChild(robotsMeta)
 })
 </script>
 

@@ -66,7 +66,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { RouterLink } from 'vue-router'
-import { isDark, toggleTheme } from '@/composables/useSystemTheme'
+import { isDark, toggleTheme, useSystemTheme } from '@/composables/useSystemTheme'
+
+useSystemTheme()
 
 const isScrolled = ref(false)
 const isMenuOpen = ref(false)

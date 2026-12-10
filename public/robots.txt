@@ -1,13 +1,4 @@
 User-agent: *
 Allow: /
 
-# Блокируем служебные страницы
-Disallow: /uninstall
-Disallow: /welcome
-
 Sitemap: https://combinepdf.now/sitemap.xml
-
-# Блокируем ненужные директории
-Disallow: /node_modules/
-Disallow: /src/
-Disallow: /.git/

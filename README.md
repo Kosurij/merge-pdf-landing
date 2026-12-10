@@ -64,13 +64,9 @@ npm run preview
 
 ## 🚀 Deployment
 
-### Vercel (Recommended)
-The project is optimized for Vercel deployment:
+### Netlify
 
-1. **Connect your repository** to Vercel
-2. **Automatic deployments** on every push to main branch
-3. **Preview deployments** for pull requests
-4. **Global CDN** for fast loading worldwide
+Netlify runs `npm run build` on Node 22 and publishes `dist/` as configured in `netlify.toml`. The build generates HTML for each page, including its content, metadata and structured data. The legacy `/privacy` URL redirects to `/privacyPolicy/`.
 
 ### Manual Deployment
 ```bash

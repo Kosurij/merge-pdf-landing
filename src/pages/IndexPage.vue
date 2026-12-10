@@ -139,18 +139,10 @@
         <h2 class="section-title">How it works</h2>
         
         <!-- Video Tutorial -->
-        <div class="video-tutorial" itemscope itemtype="https://schema.org/VideoObject">
-          <meta itemprop="name" content="How to Combine PDF Files - Tutorial">
-          <meta itemprop="description" content="Watch this quick tutorial to see how easy it is to combine PDF files with Combine PDF">
-          <meta itemprop="thumbnailUrl" content="https://img.youtube.com/vi/TR6j5O9A4x0/maxresdefault.jpg">
-          <meta itemprop="uploadDate" content="2025-01-01">
-          <meta itemprop="duration" content="PT2M30S">
-          <meta itemprop="embedUrl" content="https://www.youtube.com/embed/TR6j5O9A4x0">
-          <meta itemprop="url" content="https://www.youtube.com/watch?v=TR6j5O9A4x0">
-          
-          <div class="video-container" ref="videoContainer">
+        <div class="video-tutorial">
+          <div class="video-container">
             <iframe
-              v-if="videoLoaded"
+              loading="lazy"
               src="https://www.youtube.com/embed/TR6j5O9A4x0?autoplay=0&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1&cc_load_policy=0&loop=0&enablejsapi=1&origin=https://combinepdf.now"
               title="How to Combine PDF Files - Tutorial"
               frameborder="0"
@@ -162,33 +154,11 @@
         </div>
 
         <div class="steps">
-          <div class="step">
-            <div class="step__number">1</div>
+          <div v-for="(step, index) in steps" :key="step.title" class="step">
+            <div class="step__number">{{ index + 1 }}</div>
             <div class="step__content">
-              <h3 class="step__title">Add files</h3>
-              <p class="step__description">
-                Drag PDFs into the extension or choose them from your device
-              </p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step__number">2</div>
-            <div class="step__content">
-              <h3 class="step__title">Arrange order</h3>
-              <p class="step__description">
-                Use drag & drop to rearrange page order. Add new files, remove unwanted pages
-              </p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step__number">3</div>
-            <div class="step__content">
-              <h3 class="step__title">Download result</h3>
-              <p class="step__description">
-                Get your merged PDF file with one click
-              </p>
+              <h3 class="step__title">{{ step.title }}</h3>
+              <p class="step__description">{{ step.description }}</p>
             </div>
           </div>
         </div>
@@ -203,7 +173,7 @@
           <article v-for="plan in plans" :key="plan.name" class="pricing-card" :class="{ 'pricing-card--featured': plan.badge }">
             <span v-if="plan.badge" class="pricing-card__badge">{{ plan.badge }}</span>
             <h3 class="feature-card__title">{{ plan.name }}</h3>
-            <p class="pricing-card__price"><strong>{{ plan.price }}</strong> {{ plan.period }}</p>
+            <p class="pricing-card__price"><strong>${{ plan.price }}</strong> {{ plan.period }}</p>
             <ul class="pricing-card__details">
               <li>Unlimited PDF saves</li>
               <li>All features included</li>
@@ -272,9 +242,9 @@
           </div>
           <div class="footer__right">
             <div class="footer__links">
-              <RouterLink to="/privacyPolicy" class="footer__link">Privacy Policy</RouterLink>
-              <RouterLink to="/terms" class="footer__link">Terms of Service</RouterLink>
-              <RouterLink to="/refund" class="footer__link">Refund Policy</RouterLink>
+              <RouterLink to="/privacyPolicy/" class="footer__link">Privacy Policy</RouterLink>
+              <RouterLink to="/terms/" class="footer__link">Terms of Service</RouterLink>
+              <RouterLink to="/refund/" class="footer__link">Refund Policy</RouterLink>
             </div>
           </div>
         </div>
@@ -292,106 +262,10 @@
 <script setup lang="ts">
 import AccordionGroup from '@/components/AccordionGroup.vue'
 import { RouterLink } from 'vue-router'
-import { ref, onMounted, onUnmounted } from 'vue'
+import { faqs, plans, steps, storeUrl } from '@/data/product'
 
-const buildChromeStoreUrl = (): string => {
-  const baseUrl = 'https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en'
-  const url = new URL(baseUrl)
-  
-  url.searchParams.set('utm_source', 'site')
-  url.searchParams.set('utm_medium', 'cpc')
-  
-  return url.href
-}
-
-const chromeStoreUrl = buildChromeStoreUrl()
-
-
+const chromeStoreUrl = `${storeUrl}&utm_source=site&utm_medium=cpc`
 const legalAddress = import.meta.env.VITE_LEGAL_ADDRESS
-const plans = [
-  { name: 'Monthly', price: '$3.99', period: '/ month', billing: 'Billed monthly' },
-  { name: 'Yearly', price: '$30', period: '/ year', billing: 'Billed annually', badge: 'Best value', benefit: 'Save 37%' },
-  { name: 'Lifetime', price: '$40', period: 'one-time', billing: 'Lifetime access', benefit: 'Best deal' },
-]
-
-const faqs = [
-  {
-    title: 'What is Combine PDF?',
-    description:
-        'Combine PDF is a browser extension that helps you merge PDF files directly in your browser — no internet, no hassle, just instant results.',
-  },
-  {
-    title: 'What\'s the difference between Quick Merge and Organize Pages?',
-    description: `
-      <ul>
-        <li>⚡ <strong>Quick Merge</strong> — instantly combines whole PDF files, with the option to reorder them before merging.</li>
-        <li>📄 <strong>Organize Pages</strong> — pick and merge <strong>individual pages</strong> from different PDFs. Drag pages into reading order before saving.</li>
-      </ul>
-    `,
-  },
-  {
-    title: 'Will my files stay private?',
-    description:
-        'Yes! 🔒 Your PDFs never leave your device. The extension processes your documents locally.',
-  },
-  {
-    title: 'Can I merge large files or only specific pages?',
-    description:
-        'Definitely ✅. Work with hundreds of pages in the page editor or merge just the specific pages you need. It\'s flexible and entirely under your control.',
-  },
-  {
-    title: 'Why use Combine PDF instead of online tools?',
-    description: `
-      <ul>
-        <li>🔒 <strong>Privacy-first</strong> — no uploads, everything stays on your device.</li>
-        <li>⚡ <strong>Fast</strong> — local processing right in your browser.</li>
-        <li>🖱 <strong>Easy</strong> — drag, drop, and done.</li>
-        <li>🎯 <strong>Flexible</strong> — two modes: Quick Merge and Organize Pages.</li>
-      </ul>
-    `,
-  },
-  {
-    title: 'How do I get the merged document?',
-    description:
-        'As soon as your files are merged, Combine PDF instantly prompts you to download the final document with one click. Quick and effortless!',
-  },
-  {
-    title: 'What do the paid plans include?',
-    description:
-      'The planned subscriptions include unlimited PDF saves, billed monthly or annually. Lifetime includes the same tools for a single payment.',
-  }]
-
-// Ленивая загрузка видео
-const videoLoaded = ref(false)
-const videoContainer = ref<HTMLElement | null>(null)
-
-let observer: IntersectionObserver | undefined
-
-// Intersection Observer для ленивой загрузки при скролле
-onMounted(() => {
-  if (!videoContainer.value) return
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && !videoLoaded.value) {
-          // Загружаем видео когда пользователь доскроллил до него
-          videoLoaded.value = true
-          observer?.unobserve(entry.target)
-        }
-      })
-    },
-    {
-      rootMargin: '100px', // Загружаем за 100px до появления в viewport
-      threshold: 0.1
-    }
-  )
-
-  observer.observe(videoContainer.value)
-
-})
-
-onUnmounted(() => observer?.disconnect())
 </script>
 
 <style scoped>

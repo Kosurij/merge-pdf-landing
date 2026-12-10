@@ -1,49 +1,22 @@
 <template>
-  <AccordionRoot
-      class="AccordionRoot"
-      type="multiple"
-      :collapsible="true"
-  >
-    <template v-for="(item, index) in items" :key="index">
-      <AccordionItem class="AccordionItem" :value="`item-${index}`">
-        <AccordionHeader class="AccordionHeader">
-          <AccordionTrigger class="AccordionTrigger">
-            <span class="AccordionItemTitle">{{ item.title }}</span>
-            <ArrowIcon  class="AccordionChevron"/>
-          </AccordionTrigger>
-        </AccordionHeader>
-        <AccordionContent class="AccordionContent">
-          <div class="AccordionContentText" v-html="item.description" />
-        </AccordionContent>
-      </AccordionItem>
-    </template>
-  </AccordionRoot>
+  <div class="AccordionRoot">
+    <details v-for="item in items" :key="item.title" class="AccordionItem">
+      <summary class="AccordionTrigger">
+        <span class="AccordionItemTitle">{{ item.title }}</span>
+        <ArrowIcon class="AccordionChevron" aria-hidden="true" />
+      </summary>
+      <div class="AccordionContentText">{{ item.description }}</div>
+    </details>
+  </div>
 </template>
 
 <script setup lang="ts">
-import {
-  AccordionRoot,
-  AccordionItem,
-  AccordionHeader,
-  AccordionTrigger,
-  AccordionContent,
-} from 'radix-vue'
 import ArrowIcon from '/src/assets/arrow.svg'
 
-defineProps<{
-  items: {
-    title: string
-    description: string
-  }[]
-}>()
+defineProps<{ items: { title: string; description: string }[] }>()
 </script>
 
 <style scoped>
-button,
-h3 {
-  all: unset;
-}
-
 .AccordionRoot {
   width: 720px;
   margin: 0 auto;
@@ -70,12 +43,8 @@ h3 {
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
 }
 
-.AccordionHeader {
-  display: flex;
-}
-
 .AccordionTrigger {
-  all: unset;
+  box-sizing: border-box;
   width: 100%;
   padding: 20px;
   font-size: 16px;
@@ -98,31 +67,20 @@ h3 {
   color: var(--color-text-primary);
 }
 
-.AccordionContent {
-  overflow: hidden;
-  font-size: 15px;
+.AccordionTrigger::-webkit-details-marker {
+  display: none;
+}
+
+.AccordionContentText {
+  padding: 20px;
+  font-size: 16px;
+  font-weight: 500;
   color: var(--color-text-secondary);
   background-color: var(--color-background);
+  border-top: 1px solid var(--color-border);
+  letter-spacing: 0.01em;
+  line-height: 1.6;
 }
-
-.AccordionContent[data-state='open'] {
-  animation: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1);
-}
-
-.AccordionContent[data-state='closed'] {
-  animation: slideUp 300ms cubic-bezier(0.87, 0, 0.13, 1);
-}
-
-  .AccordionContentText {
-    padding: 20px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    background-color: var(--color-background);
-    border-top: 1px solid var(--color-border);
-    letter-spacing: 0.01em;
-    line-height: 1.6;
-  }
 
 .AccordionChevron {
   width: 18px;
@@ -132,27 +90,8 @@ h3 {
   flex-shrink: 0;
 }
 
-.AccordionTrigger[data-state='open'] > .AccordionChevron {
+.AccordionItem[open] .AccordionChevron {
   transform: rotate(180deg);
-}
-
-/* Анимации */
-@keyframes slideDown {
-  from {
-    height: 0;
-  }
-  to {
-    height: var(--radix-accordion-content-height);
-  }
-}
-
-@keyframes slideUp {
-  from {
-    height: var(--radix-accordion-content-height);
-  }
-  to {
-    height: 0;
-  }
 }
 
 /* Responsive */
