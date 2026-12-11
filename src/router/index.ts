@@ -2,7 +2,8 @@ import type { RouteRecordRaw, RouterScrollBehavior } from 'vue-router'
 import IndexPage from '@/pages/IndexPage.vue'
 import WelcomePage from '@/pages/WelcomePage.vue'
 import UninstallPage from '@/pages/UninstallPage.vue'
-import PolicyPage from '@/pages/PolicyPage.vue'
+import TermsPage from '@/pages/TermsPage.vue'
+import RefundPage from '@/pages/RefundPage.vue'
 import PrivacyPolicyPage from '@/pages/PrivacyPolicyPage.vue'
 
 declare module 'vue-router' {
@@ -27,14 +28,12 @@ export const routes: RouteRecordRaw[] = [
   },
   { path: '/privacy', redirect: '/privacypolicy/' },
   {
-    path: '/terms/', component: PolicyPage,
-    props: { title: 'Terms of Service', contactText: 'For the terms that apply to Combine PDF, contact our support team.' },
-    meta: { title: 'Terms of Service | Combine PDF', description: 'Contact Combine PDF support for the terms of service that apply to the Chrome extension.' },
+    path: '/terms/', component: TermsPage,
+    meta: { title: 'Terms of Service | Combine PDF', description: 'Read the terms for using Combine PDF, including licensing, subscriptions and account responsibilities.' },
   },
   {
-    path: '/refund/', component: PolicyPage,
-    props: { title: 'Refund Policy', contactText: 'For questions about a purchase or to request a refund, contact support with the email used for your purchase.' },
-    meta: { title: 'Refund Policy | Combine PDF', description: 'Find out how to contact Combine PDF support about a purchase or request a refund using the email associated with your purchase.' },
+    path: '/refund/', component: RefundPage,
+    meta: { title: 'Refund Policy | Combine PDF', description: 'Read the 14-day refund policy for Combine PDF, how to request a refund and when a subscription cancellation takes effect.' },
   },
   {
     path: '/welcome/', name: 'welcome', component: WelcomePage,

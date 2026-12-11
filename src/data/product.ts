@@ -1,3 +1,5 @@
+export const legalAddress = 'Kobaltstack LLC 447 Broadway, 2nd Floor, 3436, New York, NY 10013, New York, US'
+
 export const storeUrl = 'https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en'
 
 export const plans = [

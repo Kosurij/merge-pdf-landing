@@ -249,7 +249,7 @@
           </div>
         </div>
         <div class="footer__bottom">
-          <address v-if="legalAddress">{{ legalAddress }}</address>
+          <address>{{ legalAddress }}</address>
           <p class="footer__copyright">
             © {{ new Date().getFullYear() }} Combine PDF. All rights reserved.
           </p>
@@ -262,10 +262,9 @@
 <script setup lang="ts">
 import AccordionGroup from '@/components/AccordionGroup.vue'
 import { RouterLink } from 'vue-router'
-import { faqs, plans, steps, storeUrl } from '@/data/product'
+import { faqs, legalAddress, plans, steps, storeUrl } from '@/data/product'
 
 const chromeStoreUrl = `${storeUrl}&utm_source=site&utm_medium=cpc`
-const legalAddress = import.meta.env.VITE_LEGAL_ADDRESS
 </script>
 
 <style scoped>
@@ -1259,6 +1258,11 @@ const legalAddress = import.meta.env.VITE_LEGAL_ADDRESS
   border-top: 1px solid var(--color-border);
   padding-top: 24px;
   text-align: center;
+}
+
+.footer__bottom address {
+  margin-bottom: 8px;
+  font-style: normal;
 }
 
 .footer__copyright {
