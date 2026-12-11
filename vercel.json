@@ -2,12 +2,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vue",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
-  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -39,5 +33,13 @@
         }
       ]
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/privacy",
+      "destination": "/privacypolicy/",
+      "permanent": true
+    }
+  ],
+  "trailingSlash": true
 }

@@ -33,7 +33,7 @@ useHead(() => {
       { name: 'twitter:image', content: image },
       { name: 'twitter:image:alt', content: imageAlt },
     ],
-    script: [{ key: 'page-schema', type: 'application/ld+json', textContent: structuredData(url, title, description) }],
+    script: noindex ? [] : [{ key: 'page-schema', type: 'application/ld+json', textContent: structuredData(url, title, description) }],
   }
 })
 </script>

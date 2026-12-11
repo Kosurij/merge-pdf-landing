@@ -1,8 +1,13 @@
-import { faqs, plans, steps, storeUrl } from './product'
+import { faqs, operatorName, plans, postalAddress, steps, storeUrl } from './product'
 
 export const siteUrl = 'https://combinepdf.now/'
 const website = { '@id': `${siteUrl}#website` }
 const publisher = { '@id': `${siteUrl}#organization` }
+const policyPages = [
+  ['terms/', 'Terms of Service'],
+  ['privacypolicy/', 'Privacy Policy'],
+  ['refund/', 'Refund Policy'],
+].map(([path, name]) => ({ '@type': 'WebPage', '@id': `${siteUrl}${path}#webpage`, url: siteUrl + path, name }))
 const software = { '@id': `${siteUrl}#software` }
 
 export function structuredData(url: string, title: string, description: string) {
@@ -10,9 +15,10 @@ export function structuredData(url: string, title: string, description: string) 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', ...website, url: siteUrl, name: 'Combine PDF', publisher, inLanguage: 'en' },
+      { '@type': 'WebSite', ...website, url: siteUrl, name: 'Combine PDF', publisher, inLanguage: 'en', hasPart: policyPages.map(page => ({ '@id': page['@id'] })) },
       {
-        '@type': 'Organization', ...publisher, name: 'Combine PDF', url: siteUrl,
+        '@type': 'Organization', ...publisher, name: operatorName, legalName: operatorName,
+        address: { '@type': 'PostalAddress', ...postalAddress },
         contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'kosurij.dm@gmail.com' },
       },
       {
@@ -21,6 +27,7 @@ export function structuredData(url: string, title: string, description: string) 
         ...(isHome ? { mainEntity: software } : { breadcrumb: { '@id': `${url}#breadcrumb` } }),
       },
       ...(isHome ? [
+        ...policyPages,
         {
           '@type': 'SoftwareApplication', ...software, name: 'Combine PDF', description, url, publisher,
           applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any operating system supported by Chrome',

@@ -1,4 +1,12 @@
-export const legalAddress = 'Kobaltstack LLC 447 Broadway, 2nd Floor, 3436, New York, NY 10013, New York, US'
+export const operatorName = 'Kobaltstack LLC'
+export const postalAddress = {
+  streetAddress: '447 Broadway, 2nd Floor, 3436',
+  addressLocality: 'New York',
+  addressRegion: 'NY',
+  postalCode: '10013',
+  addressCountry: 'US',
+}
+export const legalAddress = `${operatorName} ${postalAddress.streetAddress}, ${postalAddress.addressLocality}, ${postalAddress.addressRegion} ${postalAddress.postalCode}, New York, ${postalAddress.addressCountry}`
 
 export const storeUrl = 'https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb?hl=en'
 

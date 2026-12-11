@@ -5,10 +5,10 @@
       <div class="hero__content">
         <h1 class="hero__title">
           Combine PDF files
-          <span class="hero__title-accent">quickly and easily</span>
+          <span class="hero__title-accent">in Chrome</span>
         </h1>
         <p class="hero__subtitle">
-          Combine reports, invoices or class notes into one PDF. Arrange, extract or split pages in your browser. Your files stay on your device.
+          Merge reports, invoices or class notes into one PDF with the Combine PDF Chrome extension. Arrange, extract or split pages in your browser. Your files stay on your device.
         </p>
         <div class="hero__actions">
           <a :href="chromeStoreUrl" target="_blank" rel="noopener" class="btn btn--primary btn--large">
@@ -237,7 +237,7 @@
               <span class="footer__logo-text">Combine PDF</span>
             </div>
             <p class="footer__description">
-              A browser extension for merging and organizing PDFs.
+              Combine PDF is a Chrome extension operated by {{ operatorName }}.
             </p>
           </div>
           <div class="footer__right">
@@ -262,7 +262,7 @@
 <script setup lang="ts">
 import AccordionGroup from '@/components/AccordionGroup.vue'
 import { RouterLink } from 'vue-router'
-import { faqs, legalAddress, plans, steps, storeUrl } from '@/data/product'
+import { faqs, legalAddress, operatorName, plans, steps, storeUrl } from '@/data/product'
 
 const chromeStoreUrl = `${storeUrl}&utm_source=site&utm_medium=cpc`
 </script>

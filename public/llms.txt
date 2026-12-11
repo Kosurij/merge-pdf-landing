@@ -9,8 +9,14 @@
 - [Pricing](https://combinepdf.now/#pricing): Preview of monthly, yearly and lifetime plans for unlimited PDF saves. Prices are in USD.
 - [Frequently asked questions](https://combinepdf.now/#faq): Local processing, selective merging, split files and downloads.
 
-## Policies and support
-- [Privacy Policy](https://combinepdf.now/privacypolicy/): Information collection, use and sharing.
+## Legal
+
+Combine PDF is operated by Kobaltstack LLC at 447 Broadway, 2nd Floor, 3436, New York, NY 10013, US.
+
+- [Privacy Policy](https://combinepdf.now/privacypolicy/): PDF files are processed on-device. The policy explains account, payment, support and analytics data.
 - [Terms of Service](https://combinepdf.now/terms/): License, subscription terms and account responsibilities.
-- [Refund Policy](https://combinepdf.now/refund/): How to ask about a purchase or request a refund.
+- [Refund Policy](https://combinepdf.now/refund/): Refunds may be requested within 14 days of the original purchase. Approved refunds are processed within 14 days of approval.
+
+## Support
+
 - [Contact support](https://combinepdf.now/#support): Email the Combine PDF support team.
