@@ -80,6 +80,7 @@ export function setupSelection(root: HTMLElement, onLimit: () => void, text: Pic
     selected.clear()
     total = 0
     jump.value = ''
+    jump.setCustomValidity('')
     jump.removeAttribute('max')
     note.textContent = range.textContent = summary.textContent = ''
     for (const button of pages) {

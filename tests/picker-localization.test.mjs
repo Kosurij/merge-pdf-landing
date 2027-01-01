@@ -102,6 +102,9 @@ async function picker(locale, mode) {
   const root = document.querySelector('[data-pdf-tool]')
   document.documentElement.lang = languages[locale].tag
   root.dataset.messages = JSON.stringify(pickerMessages(locale, mode))
+  // linkedom doesn't implement the browser's constraint validation API.
+  const jump = root.querySelector('#page-number')
+  if (jump) jump.setCustomValidity = message => { jump.validationMessage = message }
   setupPicker(root)
   const get = id => document.getElementById(id)
   function choose(...files) {
@@ -150,6 +153,24 @@ test('Korean selection, sorted page summary and result counts stay localized', a
   assert.equal(get('page-total').textContent, '2페이지')
   get('reset').click()
   assert.equal(get('page-total').textContent, '')
+})
+
+test('removing a PDF clears the page jump error before the next document opens', async () => {
+  const { get, choose, reply } = await picker('es', 'extract')
+  choose(pdf)
+  reply({ count: 15 })
+  const jump = get('page-number')
+  jump.value = '20'
+  jump.validity = { valid: false }
+  jump.reportValidity = () => false
+  get('jump-to').click()
+  assert.equal(jump.validationMessage, pickerStrings.es.selection.invalidJump.replace('{total}', '15'))
+  get('files').querySelector('button').click()
+  assert.equal(jump.validationMessage, '')
+  choose(new File([], 'second.pdf'))
+  reply({ count: 30 })
+  assert.equal(jump.max, '30')
+  assert.equal(jump.validationMessage, '')
 })
 
 test('Japanese split ranges support local list separators and invalid interval messages', async () => {
