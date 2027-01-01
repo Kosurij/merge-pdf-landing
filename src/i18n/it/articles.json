@@ -1,0 +1,248 @@
+{
+  "directory": {
+    "label": "Strumenti",
+    "title": "Strumenti PDF gratis per unire, dividere e convertire | Combine PDF",
+    "description": "Unisci o dividi PDF, estrai pagine, aggiungi una foto o converti immagini JPG, PNG e WebP in PDF. Tutto gratis sul tuo dispositivo, senza caricare file online.",
+    "documents": "Documenti PDF",
+    "images": "Immagini in PDF"
+  },
+  "merge": {
+    "label": "Unisci PDF",
+    "title": "Unisci PDF online gratis – Due file in uno | Combine PDF",
+    "description": "Unisci due PDF completi nel browser. Scegli l’ordine dei file e scarica un solo file gratis, senza caricare documenti online o installare programmi.",
+    "lead": "Unisci", "accent": "due PDF",
+    "summary": "Unisci due PDF completi nell’ordine che preferisci.",
+    "intro": "Unisci due PDF per intero, gratis nel browser. Entrambi i file restano sul tuo dispositivo.",
+    "features": ["Unisci due PDF completi", "Inverti l’ordine dei file", "Scarica un unico PDF"],
+    "howTo": "Come unire due file PDF in uno solo",
+    "steps": [
+      { "title": "Scegli due PDF", "description": "Trascina entrambi i PDF nel riquadro o selezionali uno alla volta. Usa file senza password e senza campi interattivi da compilare." },
+      { "title": "Controlla l’ordine", "description": "Tutte le pagine del primo file precedono quelle del secondo. Usa “Inverti ordine” per mettere, ad esempio, la lettera di presentazione prima del curriculum." },
+      { "title": "Salva il nuovo file", "description": "Fai clic su “Unisci PDF” e poi su “Scarica PDF”. Apri Combined.pdf e controlla la pagina in cui inizia il secondo documento." }
+    ],
+    "about": "Prima di unire i PDF",
+    "questions": [
+      { "title": "Posso includere solo una parte del secondo PDF?", "answer": "Questo strumento unisce i documenti per intero. Prima [extract|estrai una o due pagine] dal secondo PDF, poi unisci il file ottenuto al primo." },
+      { "title": "Posso unire un PDF e una foto?", "answer": "Sì. Usa [combine|Unisci PDF e JPG] per mettere la foto all’inizio o alla fine. Puoi anche convertire un’immagine [jpeg|JPG], [png|PNG] o [webp|WebP] in PDF prima di unire i file." },
+      { "title": "Uso una delle esportazioni gratuite dell’estensione?", "answer": "No. Unire due PDF sul sito è gratis e indipendente dai [pricing|piani dell’estensione]. Per scaricare il risultato non serve un account." },
+      { "title": "Cosa succede ai miei documenti?", "answer": "Il browser unisce le pagine sul tuo dispositivo. Se ricominci o lasci la pagina, la selezione e il risultato vengono cancellati. Gli originali e le copie già scaricate restano sul dispositivo. [privacy|Informativa sulla privacy]" }
+    ]
+  },
+  "split": {
+    "label": "Dividi PDF",
+    "title": "Dividi PDF online gratis per numero di pagine | Combine PDF",
+    "description": "Dividi un PDF in file di una, due o più pagine. Controlla gli intervalli e scarica tutte le parti in un unico ZIP. Il PDF resta sul tuo dispositivo.",
+    "lead": "Dividi", "accent": "PDF",
+    "summary": "Dividi un PDF a intervalli regolari e salva le parti in uno ZIP.",
+    "intro": "Dividi un PDF in più file sul tuo dispositivo. Scarica gratis tutte le parti in un unico ZIP.",
+    "features": ["Dividi un PDF a intervalli regolari", "Controlla gli intervalli di pagine", "Scarica tutti i PDF in uno ZIP"],
+    "howTo": "Come dividere un PDF in più file",
+    "steps": [
+      { "title": "Scegli un PDF", "description": "Seleziona un PDF con almeno due pagine. Il browser conta le pagine sul tuo dispositivo, incluse le copertine e le pagine bianche." },
+      { "title": "Imposta le pagine per file", "description": "Digita 1 per separare tutte le pagine o scegli un intervallo più ampio. Controlla gli intervalli. Se dividi una scansione di 13 pagine ogni 3, l’ultimo file conterrà solo la pagina 13." },
+      { "title": "Scarica lo ZIP", "description": "Fai clic su “Dividi PDF” e poi su “Scarica ZIP”. Apri l’archivio per trovare i PDF numerati in ordine di lettura. L’originale resta intatto." }
+    ],
+    "about": "Prima di dividere il PDF",
+    "questions": [
+      { "title": "Posso dividere un PDF a metà?", "answer": "Sì. Dividi il numero di pagine per due e arrotonda per eccesso. Se il file ha 15 pagine, digita 8. Il primo file conterrà le pagine 1–8 e il secondo le pagine 9–15." },
+      { "title": "E se i documenti hanno lunghezze diverse?", "answer": "Usa l’estensione per Chrome per [splitGuide|scegliere dove dividere le pagine]. Per esempio, con un taglio dopo le pagine 2 e 5 separi una fattura di due pagine, una di tre e il resto della scansione." },
+      { "title": "Posso conservare solo alcune pagine?", "answer": "La divisione mantiene tutte le pagine. Per salvare solo quelle che ti servono, usa [extract|Estrai pagine PDF]. Puoi scegliere gratis una o due pagine alla volta." },
+      { "title": "Cosa succede al mio file?", "answer": "Il browser legge un PDF sul tuo dispositivo. Usa un file senza password né campi da compilare. Se ricominci o lasci la pagina, la selezione e il risultato vengono cancellati. [privacy|Informativa sulla privacy]" }
+    ]
+  },
+  "extract": {
+    "label": "Estrai pagine PDF",
+    "title": "Estrai pagine PDF online gratis | Combine PDF",
+    "description": "Scegli una o due pagine di un PDF per numero o miniatura e scaricale insieme nell’ordine originale. Il browser le estrae senza caricare il file online.",
+    "lead": "Estrai pagine", "accent": "da un PDF",
+    "summary": "Salva una o due pagine a scelta di un PDF.",
+    "intro": "Seleziona una o due pagine di un PDF e salvale insieme gratis. Il documento resta sul tuo dispositivo.",
+    "features": ["Seleziona fino a due pagine di un PDF", "Mantieni l’ordine originale", "Scarica un unico PDF"],
+    "howTo": "Come estrarre pagine da un PDF",
+    "steps": [
+      { "title": "Scegli un PDF", "description": "Apri un tuo documento o prova con il rapporto di esempio. La prima pagina è la numero 1, anche se è la copertina e la numerazione stampata inizia più avanti." },
+      { "title": "Seleziona fino a due pagine", "description": "Seleziona una o due miniature. Puoi anche scegliere le pagine per numero. Per spostarti in un documento lungo, digita il numero della pagina e fai clic su “Vai”." },
+      { "title": "Scarica il nuovo PDF", "description": "Fai clic su “Estrai pagine” e poi su “Scarica PDF”. Anche se hai scelto prima la pagina 8 e poi la 2, in Extracted.pdf troverai la 2 prima della 8." }
+    ],
+    "about": "Come scegliere le pagine da estrarre",
+    "questions": [
+      { "title": "Posso estrarre pagine non consecutive?", "answer": "Sì. Scegli due pagine qualsiasi dello stesso PDF. Da un rapporto mensile puoi conservare i totali delle pagine 2 e 5 senza includere i fogli di calcolo intermedi." },
+      { "title": "Come salvo ogni pagina separatamente?", "answer": "Per creare un file per ogni pagina, usa “Dividi PDF” con una pagina per file. Per salvare in file distinti solo le pagine che scegli, apri “Estrai pagine” nell’estensione e attiva “PDF separati”." }
+    ],
+    "guideLabel": "Estrarre pagine da un rapporto in Chrome",
+    "relatedLabel": "Separare tutte le pagine"
+  },
+  "combine": {
+    "label": "Unisci PDF e JPG",
+    "title": "Unisci PDF e JPG in un solo PDF online gratis | Combine PDF",
+    "description": "Unisci un PDF e una foto JPG o JPEG in un unico file. Metti l’immagine all’inizio o alla fine e scarica il PDF gratis. I file restano sul tuo dispositivo.",
+    "lead": "Unisci", "accent": "PDF e JPG",
+    "summary": "Aggiungi una foto JPG all’inizio o alla fine di un PDF.",
+    "intro": "Aggiungi gratis una foto JPG o JPEG all’inizio o alla fine di un PDF. Entrambi i file restano sul tuo dispositivo.",
+    "features": ["Unisci un PDF e una foto JPEG", "Metti la foto all’inizio o alla fine", "Scarica un unico PDF"],
+    "howTo": "Come unire un PDF e un JPG in un solo file",
+    "steps": [
+      { "title": "Scegli un PDF e un JPG", "description": "Trascina i due file insieme o selezionali uno alla volta. Una foto della fotocamera con estensione .jpeg funziona come un file .jpg." },
+      { "title": "Posiziona la foto", "description": "Controlla l’elenco numerato. Usa “Inverti ordine” per posizionare una copertina all’inizio o una ricevuta dopo l’ultima pagina del rapporto." },
+      { "title": "Salva il file", "description": "Fai clic su “Unisci PDF e JPG” e poi su “Scarica PDF”. Un rapporto di due pagine e una ricevuta diventano un file di tre pagine chiamato Combined.pdf." }
+    ],
+    "about": "Aggiungere foto a un PDF",
+    "questions": [
+      { "title": "Posso inserire un JPG tra due pagine del PDF?", "answer": "Qui puoi mettere la foto prima o dopo l’intero documento. Per inserirla tra due pagine, apri “Organizza pagine” nell’estensione per Chrome e trascinala nel punto desiderato." },
+      { "title": "La foto riempirà tutta la pagina?", "answer": "La nuova pagina segue le proporzioni della foto, così l’immagine entra per intero, senza ritagli. Le pagine del PDF conservano le dimensioni e l’orientamento originali." }
+    ],
+    "example": "Prova a ordinare tre file come nell’estensione",
+    "exampleIntro": "Sposta le due ricevute di esempio accanto alla nota spese. L’estensione accetta più foto e PDF insieme.",
+    "guideLabel": "Inserire una foto tra due pagine in Chrome",
+    "relatedLabel": "Unire due PDF"
+  },
+  "jpeg": {
+    "label": "Da JPG a PDF",
+    "title": "Convertire JPG in PDF gratis online – JPG e JPEG | Combine PDF",
+    "description": "Converti una foto JPG o JPEG in PDF nel browser. Controlla l’orientamento e scarica gratis un PDF di una pagina senza caricare la foto online.",
+    "lead": "Converti", "accent": "JPG in PDF",
+    "summary": "Salva una foto JPG o JPEG come PDF.",
+    "intro": "Converti gratis una foto JPG o JPEG in un PDF di una pagina. La foto resta sul tuo dispositivo.",
+    "features": ["Converti una foto JPG o JPEG", "Applica l’orientamento della fotocamera", "Scarica un PDF di una pagina"],
+    "howTo": "Come convertire un JPG in PDF",
+    "steps": [
+      { "title": "Scegli una foto", "description": "Seleziona un file JPG o JPEG, ad esempio la foto di uno scontrino. La conversione parte automaticamente." },
+      { "title": "Verifica l’orientamento", "description": "L’anteprima segue l’orientamento salvato dalla fotocamera nella foto. Verifica che la data e l’importo si leggano nel verso giusto." },
+      { "title": "Salva lo scontrino in PDF", "description": "Fai clic su “Scarica PDF” per salvare Image.pdf. Rinomina il file in base all’acquisto prima di allegarlo alla richiesta di rimborso." }
+    ],
+    "about": "Da foto a PDF",
+    "questions": [
+      { "title": "Devo cambiare l’estensione .jpeg in .jpg?", "answer": "No. Entrambe indicano immagini JPEG. Scegli direttamente il file. Una foto verticale crea una pagina verticale e una orizzontale crea una pagina orizzontale." },
+      { "title": "Posso aggiungere la foto a un PDF esistente?", "answer": "Sì. Usa “Unisci PDF e JPG” per mettere una ricevuta prima o dopo una nota spese. Per inserire più ricevute tra le pagine, usa “Organizza pagine” nell’estensione." },
+      { "title": "Le dimensioni o la qualità cambiano?", "answer": "La pagina mantiene le proporzioni della foto. Il convertitore ricodifica il JPEG e riduce il lato più lungo a 4.096 pixel se supera questa misura. Conserva l’originale per eventuali modifiche." }
+    ],
+    "guideLabel": "Unire un PDF e un JPG",
+    "relatedLabel": "Unire due PDF"
+  },
+  "png": {
+    "label": "Da PNG a PDF",
+    "title": "Da PNG a PDF – Converti un’immagine gratis online | Combine PDF",
+    "description": "Converti gratis una schermata o un grafico PNG in PDF. Controlla le trasparenze su fondo bianco e scarica un PDF di una pagina senza caricare l’immagine online.",
+    "lead": "Converti", "accent": "PNG in PDF",
+    "summary": "Crea un PDF da una schermata o da un grafico PNG.",
+    "intro": "Converti gratis una singola immagine PNG non animata in PDF. Le aree trasparenti appaiono bianche. L’immagine resta sul tuo dispositivo.",
+    "features": ["Converti un PNG non animato", "Verifica le trasparenze su fondo bianco", "Scarica un PDF di una pagina"],
+    "howTo": "Come passare da PNG a PDF",
+    "steps": [
+      { "title": "Scegli un PNG", "description": "Trascina una schermata, un grafico o un diagramma nel riquadro. Il convertitore legge l’immagine sul tuo dispositivo e crea una pagina su misura." },
+      { "title": "Controlla lo sfondo", "description": "Verifica che le scritte e le linee chiare si distinguano sul bianco. Se il testo bianco scompare, aggiungi prima uno sfondo scuro all’immagine originale." },
+      { "title": "Scarica il documento", "description": "Fai clic su “Scarica PDF” per salvare Image.pdf. Aprilo nelle dimensioni in cui vuoi condividerlo e controlla che si leggano anche le scritte più piccole." }
+    ],
+    "about": "Salvare schermate e grafici",
+    "questions": [
+      { "title": "Un PNG trasparente resta trasparente?", "answer": "No. Il convertitore mette l’immagine su fondo bianco prima di creare la pagina. L’anteprima mostra il risultato nel PDF." },
+      { "title": "Una schermata lunga entra in una pagina?", "answer": "Sì. La pagina si adatta alla forma dell’immagine e include la schermata intera, senza ritagli. Se il lato più lungo supera i 4.096 pixel, l’immagine viene ridimensionata." },
+      { "title": "Posso mettere più schermate in un PDF?", "answer": "Questo strumento converte un PNG non animato alla volta. Nell’estensione per Chrome puoi scegliere più schermate, disporle in ordine di lettura e salvarle insieme." }
+    ],
+    "guideLabel": "Inserire schermate tra le pagine in Chrome",
+    "relatedLabel": "Unire due PDF"
+  },
+  "webp": {
+    "label": "Da WebP a PDF",
+    "title": "Convertire WebP in PDF online gratis | Combine PDF",
+    "description": "Converti una singola immagine WebP non animata in un PDF di una pagina gratis nel browser. Mantieni le proporzioni e scarica il PDF senza caricare l’immagine.",
+    "lead": "Converti", "accent": "WebP in PDF",
+    "summary": "Trasforma un’immagine WebP non animata in un PDF di una pagina.",
+    "intro": "Converti gratis un’immagine WebP non animata in un PDF di una pagina. L’immagine resta sul tuo dispositivo.",
+    "features": ["Converti un WebP non animato", "Conserva le proporzioni dell’immagine", "Scarica un PDF di una pagina"],
+    "howTo": "Come convertire un WebP in PDF",
+    "steps": [
+      { "title": "Scegli un’immagine WebP", "description": "Seleziona un’immagine non animata o trascinala nel riquadro in alto. Appena scegli il file, la conversione inizia." },
+      { "title": "Controlla l’anteprima", "description": "La pagina si adatta alla forma dell’immagine. Le foto orizzontali creano pagine orizzontali, quelle verticali pagine verticali. Le aree trasparenti appaiono bianche." },
+      { "title": "Scarica il PDF", "description": "Fai clic su “Scarica PDF” per salvare Image.pdf. Scegli “Ricomincia” per convertire un’altra immagine. Il WebP originale resta invariato." }
+    ],
+    "about": "Conversione di immagini WebP",
+    "questions": [
+      { "title": "L’immagine WebP viene ritagliata?", "answer": "No. La pagina contiene tutta l’immagine. Se la larghezza o l’altezza supera i 4.096 pixel, l’immagine viene ridotta in proporzione prima della conversione." },
+      { "title": "Posso cercare parole in una schermata convertita?", "answer": "Il PDF contiene un’immagine del testo. Per selezionare o cercare le parole serve il riconoscimento ottico dei caratteri (OCR)." }
+    ],
+    "example": "Confronta PDF orizzontali, verticali e quadrati",
+    "exampleIntro": "Scegli un’immagine di esempio e apri il PDF per vedere come cambiano le dimensioni della pagina.",
+    "guideLabel": "Aggiungere un JPG a un PDF esistente",
+    "relatedLabel": "Unire due PDF"
+  },
+  "addGuide": {
+    "label": "Aggiungi pagine a un PDF",
+    "title": "Come inserire pagine e immagini in un PDF con Chrome | Combine PDF",
+    "heading": "Come aggiungere pagine a un PDF in Chrome",
+    "description": "Inserisci una pagina di un altro PDF o allega ricevute JPG, PNG e WebP a una nota spese. Scopri come ordinare, ruotare e controllare le pagine prima di salvare.",
+    "summary": "Inserisci una scansione tra due pagine o allega foto delle ricevute a una nota spese.",
+    "intro": "Per inserire una pagina a metà di un PDF, apri entrambi i file in “Organizza pagine” e trascina la nuova pagina nel punto desiderato. Funziona anche con le foto. Ogni immagine diventa una pagina del PDF.",
+    "tool": "Organizza pagine",
+    "alt": "Nell’editor la nota spese è seguita da una ricevuta verde per i materiali e da una arancione per la consegna.",
+    "caption": "La nota spese riporta prima i materiali e poi la consegna. Le ricevute seguono lo stesso ordine.",
+    "howTo": "Come allegare due ricevute a una nota spese",
+    "steps": [
+      { "title": "Aggiungi nota e ricevute", "description": "Apri Combine PDF dalla barra degli strumenti di Chrome. Trascina nel pannello laterale la nota in PDF, una foto JPG e una ricevuta PNG. Se compare l’avviso sulle immagini, scegli “Prova a convertire” per includerle entrambe." },
+      { "title": "Posiziona le ricevute", "description": "Scegli “Organizza pagine”. Trascina la ricevuta dei materiali subito dopo la tabella delle spese e metti quella della consegna subito dopo. Se la foto è di traverso, ruotala finché riesci a leggere l’importo." },
+      { "title": "Controlla il totale e salva", "description": "Fai clic su “Unisci”. Nell’anteprima verifica che le ricevute da 68 e 34 dollari corrispondano al totale di 102 dollari. Rinomina il file “Spese di aprile” e fai clic su “Scarica”." }
+    ],
+    "variations": [
+      { "title": "E se la nuova pagina fa parte di un PDF più lungo?", "description": "Un fornitore ti rimanda un preventivo di cinque pagine con una correzione a pagina 3. Aggiungi entrambe le versioni e trascina la pagina corretta accanto all’originale. Controlla la data della revisione prima di eliminare la vecchia pagina e le altre quattro della nuova copia. Alla fine dovresti avere ancora cinque pagine." },
+      { "title": "Come inserisco una pagina bianca?", "description": "Usa il segno più tra due miniature. Per la stampa fronte retro conta dalla copertina. Se la sezione successiva inizia a pagina 6, aggiungendo una pagina bianca prima della sezione la farai iniziare a pagina 7." }
+    ]
+  },
+  "splitGuide": {
+    "label": "Dividi un PDF",
+    "title": "Come dividere un PDF ogni 2 pagine o in punti diversi | Combine PDF",
+    "heading": "Come dividere un PDF in Chrome",
+    "description": "Dividi una scansione a intervalli fissi o scegli dove tagliare. Segui l’esempio di 12 pagine e controlla i sei file delle fatture nello ZIP.",
+    "summary": "Separa una scansione di 12 pagine in sei fatture o indica a mano dove inizia ogni documento.",
+    "intro": "Usa “Dividi ogni” se i documenti hanno lo stesso numero di pagine. Se hanno lunghezze diverse, usa le forbici tra le miniature per segnare ogni taglio. Ogni parte diventa un PDF in un unico ZIP.",
+    "tool": "Dividi PDF",
+    "alt": "La divisione è impostata ogni due pagine. Si vedono sei intervalli, da 1–2 a 11–12, e un totale di sei PDF in uno ZIP.",
+    "caption": "Ogni colore indica una fattura e il suo elenco di voci. Una linea blu segna il taglio ogni due pagine.",
+    "howTo": "Come separare sei fatture da un’unica scansione",
+    "steps": [
+      { "title": "Verifica le prime due pagine", "description": "Aggiungi la scansione di 12 pagine a Combine PDF. Scegli “Strumenti pagina” e poi “Dividi PDF”. Controlla che la prima pagina mostri la fattura e la seconda il dettaglio delle voci. Una copertina sposterebbe tutte le coppie di una pagina." },
+      { "title": "Imposta l’intervallo", "description": "Attiva “Dividi ogni” e scegli 2 pagine. Verifica che i primi intervalli siano 1–2 e 3–4 e l’ultimo 11–12. Lo ZIP dovrebbe contenere sei PDF." },
+      { "title": "Controlla i file", "description": "Fai clic su “Dividi” e controlla l’elenco dei PDF. Fai clic su “Scarica”, apri lo ZIP e verifica che il numero di ogni fattura coincida con quello nel dettaglio delle voci prima di inviarla al cliente." }
+    ],
+    "variations": [
+      { "title": "Come divido un PDF in pagine singole?", "description": "Imposta “Dividi ogni” su 1 pagina. Dalla stessa scansione di 12 pagine otterrai 12 PDF. Usa questa opzione quando ogni foglio è un documento a sé. Se una fattura continua nella pagina successiva, tieni insieme le due pagine." },
+      { "title": "E se c’è una copertina?", "description": "Per una scansione di 13 pagine con una copertina e sei fatture di due pagine, fai clic su “Rimuovi divisioni”. Segna i tagli dopo le pagine 1, 3, 5, 7, 9 e 11. La copertina avrà un PDF a parte e l’ultima fattura includerà le pagine 12 e 13." },
+      { "title": "Come scelgo intervalli diversi?", "description": "Per una proposta di otto pagine con una lettera di una pagina, un preventivo di quattro e un allegato di tre, fai clic sulle forbici dopo le pagine 1 e 5. Prima di salvare, verifica che i tre intervalli siano 1, 2–5 e 6–8." }
+    ]
+  },
+  "extractGuide": {
+    "label": "Estrai pagine da un PDF",
+    "title": "Come estrarre pagine specifiche da un PDF in Chrome | Combine PDF",
+    "heading": "Come estrarre solo alcune pagine da un PDF in Chrome",
+    "description": "Seleziona le pagine 2, 5 e 8 di un rapporto in Chrome. Salvale insieme in un PDF o scarica uno ZIP con un PDF per ogni pagina selezionata.",
+    "summary": "Riunisci i totali di tre rapporti mensili in un solo allegato.",
+    "intro": "Scegli le pagine che ti servono in “Estrai pagine”. Lascia “PDF separati” disattivato per creare un solo documento o attivalo per ottenere uno ZIP con un file per pagina selezionata.",
+    "tool": "Estrai pagine",
+    "alt": "Nella schermata di estrazione sono selezionate le pagine 2, 5 e 8. Il contatore indica tre pagine su otto e l’opzione per i PDF separati è disattivata.",
+    "caption": "Sono spuntate solo le tre pagine dei totali. Il contatore blu conferma che verranno salvate tre pagine su otto.",
+    "howTo": "Come inviare i totali di tre mesi in un PDF",
+    "steps": [
+      { "title": "Trova le pagine dei totali", "description": "Apri Combine PDF e aggiungi il rapporto di otto pagine. Scegli “Strumenti pagina” e poi “Estrai pagine”. Usa i numeri delle miniature per trovare i totali di aprile, maggio e giugno." },
+      { "title": "Seleziona le pagine 2, 5 e 8", "description": "Spunta la casella di ciascuna delle tre pagine dei totali. Se il contatore supera tre, togli i segni di spunta in più. Lascia disattivata l’opzione “PDF separati”." },
+      { "title": "Controlla le tre pagine", "description": "Fai clic su “Estrai”. Verifica che l’anteprima inizi con aprile, finisca con giugno e non includa elenchi di ordini. Fai clic su “Scarica” per salvare il nuovo PDF. Il rapporto originale conserva tutte le otto pagine." }
+    ],
+    "variations": [
+      { "title": "Posso salvare una sola pagina di un PDF?", "description": "Sì. Seleziona solo la pagina che ti serve e lascia disattivata l’opzione “PDF separati”. Per condividere il totale di maggio, spunta solo la pagina 5. Controlla che il contatore mostri una pagina selezionata, poi fai clic su “Estrai” e “Scarica”." },
+      { "title": "Posso inviare ogni mese a una persona diversa?", "description": "Lascia selezionate le tre pagine e attiva “PDF separati” prima di fare clic su “Estrai”. Apri lo ZIP scaricato e controlla il mese in ogni pagina. Allega a ogni messaggio solo il PDF corrispondente." },
+      { "title": "Perché la pagina 2 non coincide con il numero stampato?", "description": "L’editor conta le pagine dall’inizio del PDF, comprese le copertine e gli inserti senza numero. Se il rapporto ha una copertina, la pagina con il numero 1 stampato può essere la miniatura 2. Controlla il titolo e il mese prima di estrarla." }
+    ]
+  },
+  "page": {
+    "pdfQuestion": "Quali PDF posso usare?",
+    "pdfAnswer": "Usa un PDF che si apra senza password e non abbia campi interattivi da compilare. Controlla il nuovo file prima di condividerlo, soprattutto se l’originale contiene segnalibri o una firma.",
+    "repeatQuestion": "Posso usare questo strumento più volte?",
+    "repeatAnswer": "Sì. Il limite vale per ogni singola operazione. Ricomincia per usare un altro file gratis. Gli strumenti online non consumano le esportazioni dell’estensione.",
+    "privacy": "Come trattiamo i file",
+    "related": "Attività PDF correlate",
+    "all": "Tutti gli strumenti PDF",
+    "terms": "Nell’estensione Combine PDF per Chrome",
+    "plans": "Vedi i piani",
+    "fullSize": "Vedi a dimensioni reali",
+    "more": "Altre operazioni sui PDF",
+    "tryTool": "Prova “{tool}” con i tuoi file"
+  }
+}

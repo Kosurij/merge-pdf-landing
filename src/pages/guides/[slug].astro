@@ -3,13 +3,21 @@ import Layout from '../../layouts/Layout.astro'
 import InstallButton from '../../components/InstallButton.astro'
 import WorkflowSteps from '../../components/WorkflowSteps.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
-import { guides, webMerger } from '../../data/workflows'
-import { additionalTools, webSplitter } from '../../data/tools'
+import { guides as englishGuides } from '../../data/workflows'
+import { articleCopy, catalog } from '../../i18n/catalog'
+import { localeFromPath, localPath } from '../../i18n/locale'
+
+interface Props {
+  guide: ReturnType<typeof catalog>['guides'][number]
+}
 
 export function getStaticPaths() {
-  return guides.map(guide => ({ params: { slug: guide.path.split('/')[2] }, props: { guide } }))
+  return englishGuides.map(guide => ({ params: { slug: guide.path.split('/')[2] }, props: { guide } }))
 }
 const { guide } = Astro.props
+const locale = localeFromPath(Astro.url.pathname)
+const { guides, webMerger, webSplitter, additionalTools } = catalog(locale)
+const { page } = articleCopy(locale)
 const tool = [webSplitter, ...additionalTools].find(item => item.guide === guide.path)
 ---
 <Layout title={guide.title} description={guide.description}>
@@ -20,7 +28,7 @@ const tool = [webSplitter, ...additionalTools].find(item => item.guide === guide
         <h1>{guide.heading}</h1>
         <p>{guide.intro}</p>
         <InstallButton placement="guide" />
-        <p class="terms">In the Combine PDF Chrome extension · <a href="/#pricing">See plans</a></p>
+        <p class="terms">{page.terms} · <a href={localPath('/#pricing', locale)}>{page.plans}</a></p>
       </header>
       <section id="instructions">
         <div class="wrap">
@@ -29,7 +37,7 @@ const tool = [webSplitter, ...additionalTools].find(item => item.guide === guide
             <a href={guide.image.src} target="_blank" rel="noopener">
               <img src={guide.image.src} width={guide.image.width} height={guide.image.height} alt={guide.alt} decoding="async" />
             </a>
-            <figcaption>{guide.caption} <a href={guide.image.src} target="_blank" rel="noopener">View full size</a></figcaption>
+            <figcaption>{guide.caption} <a href={guide.image.src} target="_blank" rel="noopener">{page.fullSize}</a></figcaption>
           </figure>
           <WorkflowSteps steps={guide.steps} />
         </div>
@@ -41,11 +49,11 @@ const tool = [webSplitter, ...additionalTools].find(item => item.guide === guide
             <p>{item.description}</p>
           </section>
         ))}
-        <nav aria-label="More PDF tasks">
-          <h2>More PDF tasks</h2>
-          {tool && <a href={tool.path}>Try {tool.label} on your own files <span aria-hidden="true">→</span></a>}
+        <nav aria-label={page.more}>
+          <h2>{page.more}</h2>
+          {tool && <a href={localPath(tool.path, locale)}>{page.tryTool.replace('{tool}', tool.label)} <span aria-hidden="true">→</span></a>}
           {[webMerger, ...guides].filter(item => item.path !== guide.path).map(item => (
-            <a href={item.path}>{item.label} <span aria-hidden="true">→</span></a>
+            <a href={localPath(item.path, locale)}>{item.label} <span aria-hidden="true">→</span></a>
           ))}
         </nav>
       </div>

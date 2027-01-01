@@ -5,15 +5,23 @@ import { isConverter } from '../../merge/files'
 import OrderExample from '../../components/tools/OrderExample.astro'
 import ConvertExample from '../../components/tools/ConvertExample.astro'
 import { additionalTools } from '../../data/tools'
+import { articleCopy, catalog, headingSpace } from '../../i18n/catalog'
+import { localeFromPath, localPath } from '../../i18n/locale'
+
+interface Props {
+  tool: ReturnType<typeof catalog>['additionalTools'][number]
+}
 
 export function getStaticPaths() {
   return additionalTools.map(tool => ({ params: { slug: tool.path.split('/')[2] }, props: { tool } }))
 }
 const { tool } = Astro.props
+const locale = localeFromPath(Astro.url.pathname)
+const { page } = articleCopy(locale)
 const Example = tool.key === 'combine' ? OrderExample : ConvertExample
 ---
 <ToolPage tool={tool} intro={tool.intro}>
-  <Fragment slot="heading">{tool.lead + ' '}<span>{tool.accent}</span></Fragment>
+  <Fragment slot="heading">{tool.lead + headingSpace(locale)}<span>{tool.accent}</span></Fragment>
   <PdfTool mode={tool.key} />
   <Fragment slot="details">
     <h2>{tool.about}</h2>
@@ -22,12 +30,12 @@ const Example = tool.key === 'combine' ? OrderExample : ConvertExample
     ))}
     {!isConverter(tool.key) && (
       <Fragment>
-        <h3>What kind of PDF can I use?</h3>
-        <p>Use a PDF that opens without a password and has no interactive form fields. Check the new file before sharing it, especially if the original has bookmarks or a signature.</p>
+        <h3>{page.pdfQuestion}</h3>
+        <p>{page.pdfAnswer}</p>
       </Fragment>
     )}
-    <h3>Can I use this tool more than once?</h3>
-    <p>Yes. The limit applies to each operation. Start over to use another file for free. Web tools don’t use any of your extension exports. <a href="/legal/privacy/">How we handle files</a></p>
+    <h3>{page.repeatQuestion}</h3>
+    <p>{page.repeatAnswer} <a href={localPath('/legal/privacy/', locale)}>{page.privacy}</a></p>
     {'example' in tool && <details>
       <summary>{tool.example}</summary>
       <div class="example">
@@ -35,10 +43,10 @@ const Example = tool.key === 'combine' ? OrderExample : ConvertExample
         <Example />
       </div>
     </details>}
-    <nav aria-label="Related PDF tasks">
-      <a href={tool.related.path}>{tool.related.label} →</a>
-      <a href={tool.guide}>{tool.guideLabel} →</a>
-      <a href="/tools/">All PDF tools →</a>
+    <nav aria-label={page.related}>
+      <a href={localPath(tool.related.path, locale)}>{tool.related.label} →</a>
+      <a href={localPath(tool.guide, locale)}>{tool.guideLabel} →</a>
+      <a href={localPath('/tools/', locale)}>{page.all} →</a>
     </nav>
   </Fragment>
 </ToolPage>

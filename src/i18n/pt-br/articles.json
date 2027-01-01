@@ -1,0 +1,248 @@
+{
+  "directory": {
+    "label": "Ferramentas",
+    "title": "Ferramentas de PDF grátis para juntar e converter | Combine PDF",
+    "description": "Junte ou divida PDFs, extraia páginas, adicione uma foto ou converta imagens JPG, PNG e WebP em PDF. Tudo grátis no seu dispositivo, sem enviar arquivos.",
+    "documents": "Documentos PDF",
+    "images": "Imagens para PDF"
+  },
+  "merge": {
+    "label": "Juntar PDF",
+    "title": "Juntar PDF grátis online – Dois arquivos em um só | Combine PDF",
+    "description": "Junte dois PDFs completos no navegador. Escolha a ordem dos arquivos e baixe um único PDF grátis, sem enviar documentos nem instalar programas.",
+    "lead": "Juntar", "accent": "dois PDFs",
+    "summary": "Junte dois PDFs completos na ordem que preferir.",
+    "intro": "Junte dois PDFs completos de graça no navegador. Os dois arquivos ficam no seu dispositivo.",
+    "features": ["Juntar dois PDFs completos", "Inverter a ordem dos arquivos", "Baixar um único PDF"],
+    "howTo": "Como juntar dois arquivos PDF em um só",
+    "steps": [
+      { "title": "Escolha dois PDFs", "description": "Arraste os dois arquivos para a área acima ou selecione um de cada vez. Use PDFs sem senha e sem campos de formulário preenchíveis." },
+      { "title": "Confira a ordem", "description": "Todas as páginas do primeiro arquivo vêm antes das do segundo. Use “Inverter ordem” para colocar a carta de apresentação antes do currículo, por exemplo." },
+      { "title": "Salve o novo PDF", "description": "Clique em “Unir PDFs” e depois em “Baixar PDF”. Abra Combined.pdf e confira em que página começa o segundo documento." }
+    ],
+    "about": "Antes de juntar os PDFs",
+    "questions": [
+      { "title": "Posso usar só uma parte do segundo PDF?", "answer": "Esta ferramenta junta os dois documentos inteiros. Primeiro, [extract|extraia uma ou duas páginas] do segundo PDF. Depois, junte o novo arquivo ao primeiro PDF." },
+      { "title": "Posso juntar um PDF e uma foto?", "answer": "Sim. Use [combine|Unir PDF e JPG] para colocar a foto no início ou no fim. Você também pode converter uma imagem [jpeg|JPG], [png|PNG] ou [webp|WebP] em PDF antes de juntar os arquivos." },
+      { "title": "Isso usa uma das exportações grátis da extensão?", "answer": "Não. Juntar dois PDFs no site é grátis e independe dos [pricing|planos da extensão]. Você pode baixar o resultado sem criar uma conta." },
+      { "title": "O que acontece com meus documentos?", "answer": "O navegador junta as páginas no seu dispositivo. Ao recomeçar ou sair da página, a seleção e o resultado são apagados. Os originais e as cópias que você baixou continuam no dispositivo. [privacy|Política de Privacidade]" }
+    ]
+  },
+  "split": {
+    "label": "Dividir PDF",
+    "title": "Dividir PDF grátis online por número de páginas | Combine PDF",
+    "description": "Divida um PDF em arquivos de uma, duas ou mais páginas. Confira os intervalos e baixe todas as partes em um ZIP. O PDF fica no seu dispositivo.",
+    "lead": "Dividir", "accent": "PDF",
+    "summary": "Separe um PDF em intervalos regulares e baixe um ZIP.",
+    "intro": "Divida um PDF em vários arquivos no seu dispositivo. Baixe todas as partes em um ZIP de graça.",
+    "features": ["Dividir um PDF em intervalos regulares", "Conferir os intervalos de páginas", "Baixar os PDFs em um ZIP"],
+    "howTo": "Como dividir um PDF em vários arquivos",
+    "steps": [
+      { "title": "Escolha um PDF", "description": "Selecione um PDF com pelo menos duas páginas. O navegador conta as páginas no seu dispositivo, incluindo a capa e as páginas em branco." },
+      { "title": "Defina as páginas por arquivo", "description": "Digite 1 para separar cada página ou escolha um intervalo maior. Confira os intervalos. Se você dividir um documento de 13 páginas de 3 em 3, o último arquivo terá só a página 13." },
+      { "title": "Baixe o ZIP", "description": "Clique em “Dividir PDF” e depois em “Baixar ZIP”. Abra o ZIP para ver os PDFs numerados na ordem de leitura. O original fica intacto." }
+    ],
+    "about": "Antes de dividir o PDF",
+    "questions": [
+      { "title": "Posso dividir um PDF ao meio?", "answer": "Sim. Divida o número de páginas por dois e arredonde para cima. Se o PDF tiver 15 páginas, digite 8. O primeiro arquivo terá as páginas 1 a 8 e o segundo, as páginas 9 a 15." },
+      { "title": "E se os documentos tiverem tamanhos diferentes?", "answer": "Use a extensão do Chrome para [splitGuide|marcar os cortes entre as páginas]. Por exemplo, corte depois das páginas 2 e 5 para separar uma fatura de duas páginas, outra de três e o restante da digitalização." },
+      { "title": "Posso salvar só algumas páginas?", "answer": "A divisão mantém todas as páginas. Para salvar só as que você precisa, use [extract|Extrair páginas de PDF]. Você pode selecionar uma ou duas páginas por vez de graça." },
+      { "title": "O que acontece com meu arquivo?", "answer": "O navegador lê um PDF no seu dispositivo. Use um PDF sem senha e sem campos de formulário. Ao recomeçar ou sair da página, a seleção e o resultado são apagados. [privacy|Política de Privacidade]" }
+    ]
+  },
+  "extract": {
+    "label": "Extrair páginas de PDF",
+    "title": "Extrair páginas de PDF grátis online | Combine PDF",
+    "description": "Escolha uma ou duas páginas de um PDF pelo número ou pela miniatura. Baixe a seleção na ordem original, sem enviar o arquivo para um servidor.",
+    "lead": "Extrair páginas", "accent": "de PDF",
+    "summary": "Salve uma ou duas páginas de um PDF.",
+    "intro": "Escolha uma ou duas páginas de um PDF e salve a seleção em um único arquivo grátis. O documento fica no seu dispositivo.",
+    "features": ["Selecionar até duas páginas de um PDF", "Manter a ordem original", "Baixar um único PDF"],
+    "howTo": "Como extrair páginas de um PDF",
+    "steps": [
+      { "title": "Escolha um PDF", "description": "Abra seu documento ou teste com o relatório de exemplo. A primeira página é a de número 1, mesmo que seja a capa e a numeração impressa comece mais adiante." },
+      { "title": "Selecione até duas páginas", "description": "Marque uma ou duas miniaturas. Você também pode selecionar pelo número. Para pular para outra parte de um PDF longo, digite o número da página e clique em “Ir”." },
+      { "title": "Baixe o novo PDF", "description": "Clique em “Extrair páginas” e depois em “Baixar PDF”. Mesmo que você marque a página 8 antes da 2, a página 2 virá antes da 8 em Extracted.pdf." }
+    ],
+    "about": "Como escolher as páginas",
+    "questions": [
+      { "title": "Posso extrair páginas que não estão em sequência?", "answer": "Sim. Escolha duas páginas quaisquer do mesmo PDF. Em um relatório mensal, você pode salvar os totais das páginas 2 e 5 sem incluir as planilhas que ficam entre elas." },
+      { "title": "Como salvo cada página separadamente?", "answer": "Para criar um arquivo para cada página, use “Dividir PDF” com uma página por arquivo. Para separar só as páginas que você selecionar, abra “Extrair páginas” na extensão e ative “PDFs separados”." }
+    ],
+    "guideLabel": "Extrair páginas de um relatório no Chrome",
+    "relatedLabel": "Separar todas as páginas"
+  },
+  "combine": {
+    "label": "Unir PDF e JPG",
+    "title": "Juntar PDF e JPG em um só PDF grátis online | Combine PDF",
+    "description": "Junte um PDF e uma foto JPG ou JPEG em um único arquivo. Coloque a imagem no início ou no fim e baixe o PDF grátis. Os arquivos ficam no seu dispositivo.",
+    "lead": "Juntar", "accent": "PDF e JPG",
+    "summary": "Adicione uma foto JPG no início ou no fim de um PDF.",
+    "intro": "Adicione uma foto JPG ou JPEG ao início ou ao fim de um PDF de graça. Os dois arquivos ficam no seu dispositivo.",
+    "features": ["Juntar um PDF e uma foto JPEG", "Posicionar a foto no início ou no fim", "Baixar um único PDF"],
+    "howTo": "Como juntar um PDF e um JPG em um só arquivo",
+    "steps": [
+      { "title": "Escolha um PDF e um JPG", "description": "Arraste os dois arquivos juntos ou selecione um de cada vez. Uma foto da câmera com a extensão .jpeg funciona da mesma forma que um arquivo .jpg." },
+      { "title": "Posicione a foto", "description": "Confira a lista numerada. Use “Inverter ordem” para pôr a capa no início ou um recibo depois da última página do relatório." },
+      { "title": "Salve o arquivo", "description": "Clique em “Unir PDF e JPG” e depois em “Baixar PDF”. Um relatório de duas páginas e um recibo viram um arquivo de três páginas chamado Combined.pdf." }
+    ],
+    "about": "Como incluir fotos em um PDF",
+    "questions": [
+      { "title": "Posso inserir uma foto JPG entre duas páginas do PDF?", "answer": "Aqui a foto fica antes ou depois do documento inteiro. Para inseri-la no meio, abra “Organizar páginas” na extensão do Chrome e arraste a foto para o espaço entre as duas páginas." },
+      { "title": "A foto vai ocupar a página toda?", "answer": "A página nova segue as proporções da foto para mostrar a imagem inteira, sem cortes. As páginas do PDF mantêm o tamanho e a orientação originais." }
+    ],
+    "example": "Teste a ordem de três arquivos como na extensão",
+    "exampleIntro": "Coloque os dois recibos de exemplo ao lado do relatório de despesas. A extensão aceita várias fotos e PDFs juntos.",
+    "guideLabel": "Inserir uma foto entre páginas no Chrome",
+    "relatedLabel": "Juntar dois PDFs"
+  },
+  "jpeg": {
+    "label": "JPG para PDF",
+    "title": "Converter JPG para PDF grátis online – JPG e JPEG | Combine PDF",
+    "description": "Converta uma foto JPG ou JPEG em PDF no navegador. Confira a orientação e baixe um PDF de uma página grátis, sem enviar a foto.",
+    "lead": "Converter", "accent": "JPG para PDF",
+    "summary": "Salve uma foto JPG ou JPEG como PDF.",
+    "intro": "Converta uma foto JPG ou JPEG em um PDF de uma página de graça. A foto fica no seu dispositivo.",
+    "features": ["Converter uma foto JPG ou JPEG", "Aplicar a orientação da câmera", "Baixar um PDF de uma página"],
+    "howTo": "Como converter uma foto JPG para PDF",
+    "steps": [
+      { "title": "Escolha uma foto", "description": "Selecione um arquivo JPG ou JPEG, como a foto de um recibo. A conversão começa automaticamente." },
+      { "title": "Confira a orientação", "description": "A prévia segue a orientação que a câmera gravou na foto. Verifique se a data e o valor estão na posição certa para leitura." },
+      { "title": "Salve o recibo em PDF", "description": "Clique em “Baixar PDF” para salvar Image.pdf. Dê ao arquivo um nome que identifique a compra antes de anexá-lo ao pedido de reembolso." }
+    ],
+    "about": "De foto para PDF",
+    "questions": [
+      { "title": "Preciso mudar a extensão .jpeg para .jpg?", "answer": "Não. As duas extensões identificam imagens JPEG. Selecione a foto como está. Uma foto vertical gera uma página em modo retrato e uma foto horizontal, em modo paisagem." },
+      { "title": "Posso adicionar a foto a um PDF existente?", "answer": "Sim. Use “Unir PDF e JPG” para colocar um recibo antes ou depois de um relatório. Para inserir vários recibos entre as páginas, use “Organizar páginas” na extensão." },
+      { "title": "O tamanho ou a qualidade vão mudar?", "answer": "A página mantém as proporções da foto. O conversor codifica o JPEG de novo e reduz o lado maior para 4.096 pixels se ele ultrapassar esse tamanho. Guarde o original para editar." }
+    ],
+    "guideLabel": "Unir um PDF e um JPG",
+    "relatedLabel": "Juntar dois PDFs"
+  },
+  "png": {
+    "label": "PNG para PDF",
+    "title": "Converter PNG para PDF grátis online | Combine PDF",
+    "description": "Transforme uma captura de tela ou um gráfico PNG em PDF grátis. Confira as áreas transparentes sobre fundo branco e baixe o PDF sem enviar a imagem.",
+    "lead": "Converter", "accent": "PNG para PDF",
+    "summary": "Crie um PDF com uma captura de tela ou um gráfico PNG.",
+    "intro": "Converta uma imagem PNG sem animação em PDF de graça. As áreas transparentes ficam brancas. A imagem permanece no seu dispositivo.",
+    "features": ["Converter um PNG sem animação", "Conferir as transparências sobre fundo branco", "Baixar um PDF de uma página"],
+    "howTo": "Como converter PNG para PDF",
+    "steps": [
+      { "title": "Escolha um PNG", "description": "Arraste uma captura de tela, um gráfico ou um diagrama para a área acima. O conversor lê a imagem no seu dispositivo e cria uma página no formato dela." },
+      { "title": "Confira o fundo", "description": "Veja se os textos e as linhas claras ficam visíveis na página branca. Se as letras brancas sumirem, coloque um fundo escuro na imagem original antes de converter." },
+      { "title": "Baixe o documento", "description": "Clique em “Baixar PDF” para salvar Image.pdf. Abra o arquivo no tamanho em que pretende compartilhá-lo e confira se dá para ler até as menores legendas." }
+    ],
+    "about": "Como salvar capturas de tela e gráficos",
+    "questions": [
+      { "title": "O PNG mantém a transparência?", "answer": "Não. O conversor coloca a imagem sobre um fundo branco antes de criar a página. A prévia mostra como ela vai ficar no PDF." },
+      { "title": "Uma captura de tela comprida cabe em uma página?", "answer": "Sim. A página se adapta ao formato da imagem para exibir a captura inteira, sem cortes. Se o lado maior passar de 4.096 pixels, a imagem é reduzida." },
+      { "title": "Posso colocar várias capturas de tela no mesmo PDF?", "answer": "Esta ferramenta converte um PNG sem animação por vez. Na extensão do Chrome, selecione várias capturas de tela, organize as imagens na ordem de leitura e salve tudo em um PDF." }
+    ],
+    "guideLabel": "Inserir capturas de tela entre páginas no Chrome",
+    "relatedLabel": "Juntar dois PDFs"
+  },
+  "webp": {
+    "label": "WebP para PDF",
+    "title": "Converter WebP para PDF grátis online | Combine PDF",
+    "description": "Converta uma imagem WebP sem animação em um PDF de uma página grátis no navegador. Mantenha as proporções e baixe o PDF sem enviar a imagem.",
+    "lead": "Converter", "accent": "WebP para PDF",
+    "summary": "Transforme uma imagem WebP sem animação em um PDF de uma página.",
+    "intro": "Converta uma imagem WebP sem animação em um PDF de uma página de graça. A imagem fica no seu dispositivo.",
+    "features": ["Converter um WebP sem animação", "Manter as proporções da imagem", "Baixar um PDF de uma página"],
+    "howTo": "Como converter WebP para PDF",
+    "steps": [
+      { "title": "Escolha uma imagem WebP", "description": "Selecione uma imagem sem animação ou arraste o arquivo para a área acima. A conversão começa assim que você escolhe o arquivo." },
+      { "title": "Confira a prévia", "description": "A página segue o formato da imagem. Uma foto horizontal gera uma página em modo paisagem e uma foto vertical, em modo retrato. As áreas transparentes ficam brancas." },
+      { "title": "Baixe o PDF", "description": "Clique em “Baixar PDF” para salvar Image.pdf. Escolha “Recomeçar” para converter outra imagem. O WebP original fica intacto." }
+    ],
+    "about": "Conversão de imagens WebP",
+    "questions": [
+      { "title": "A imagem WebP vai ser cortada?", "answer": "Não. A imagem inteira cabe na página. Se a largura ou a altura passar de 4.096 pixels, a imagem é reduzida proporcionalmente antes da conversão." },
+      { "title": "Posso pesquisar o texto de uma captura de tela convertida?", "answer": "O PDF contém uma imagem do texto. Para selecionar ou pesquisar palavras, você precisa de reconhecimento óptico de caracteres (OCR)." }
+    ],
+    "example": "Compare PDFs em modo paisagem, retrato e quadrado",
+    "exampleIntro": "Escolha uma imagem de exemplo e abra o PDF para ver como o tamanho da página muda.",
+    "guideLabel": "Adicionar um JPG a um PDF existente",
+    "relatedLabel": "Juntar dois PDFs"
+  },
+  "addGuide": {
+    "label": "Adicionar páginas a um PDF",
+    "title": "Como inserir páginas e imagens em um PDF no Chrome | Combine PDF",
+    "heading": "Como adicionar páginas a um PDF no Chrome",
+    "description": "Insira uma página de outro PDF ou anexe recibos em JPG, PNG e WebP a um relatório de despesas. Aprenda a ordenar, girar e conferir as páginas antes de salvar.",
+    "summary": "Insira uma página digitalizada no meio do PDF ou anexe fotos de recibos a um relatório de despesas.",
+    "intro": "Para inserir uma página no meio de um PDF, abra os dois arquivos em “Organizar páginas” e arraste a nova página para onde quiser. Também funciona com fotos. Cada imagem vira uma página do PDF.",
+    "tool": "Organizar páginas",
+    "alt": "No editor, o relatório de despesas aparece antes de um recibo verde de materiais e de um recibo laranja de entrega.",
+    "caption": "O relatório mostra primeiro os materiais e depois a entrega. Os recibos seguem a mesma ordem.",
+    "howTo": "Como anexar dois recibos a um relatório de despesas",
+    "steps": [
+      { "title": "Adicione o relatório e os recibos", "description": "Abra o Combine PDF na barra de ferramentas do Chrome. Arraste o relatório em PDF, uma foto JPG e um recibo PNG para o painel lateral. Se aparecer o aviso sobre imagens, escolha “Tentar converter” para incluir as duas." },
+      { "title": "Posicione os recibos", "description": "Escolha “Organizar páginas”. Arraste o recibo de materiais para logo depois da tabela de despesas e coloque o de entrega em seguida. Se a foto estiver de lado, gire até conseguir ler o valor." },
+      { "title": "Confira o total e salve", "description": "Clique em “Unir”. Na prévia, confira se os recibos de US$ 68 e US$ 34 somam os US$ 102 do relatório. Mude o nome do arquivo para “Despesas de abril” e clique em “Baixar”." }
+    ],
+    "variations": [
+      { "title": "E se a página nova fizer parte de um PDF maior?", "description": "Imagine que um fornecedor reenviou um orçamento de cinco páginas com uma correção na página 3. Adicione as duas versões e arraste a página corrigida para o lado da original. Confira a data da revisão antes de apagar a página antiga e as outras quatro da nova versão. No fim, o PDF ainda deve ter cinco páginas." },
+      { "title": "Como insiro uma página em branco?", "description": "Clique no sinal de mais entre duas miniaturas. Se for imprimir frente e verso, conte a partir da capa. Se a próxima seção começar na página 6, insira uma página em branco antes dela para que comece na página 7." }
+    ]
+  },
+  "splitGuide": {
+    "label": "Separar um PDF",
+    "title": "Como dividir um PDF a cada 2 páginas ou manualmente | Combine PDF",
+    "heading": "Como dividir um PDF no Chrome",
+    "description": "Separe um documento digitalizado em intervalos fixos ou marque cada corte à mão. Siga o exemplo de 12 páginas e confira os seis PDFs no ZIP.",
+    "summary": "Separe 12 páginas digitalizadas em seis faturas ou marque o início de cada documento.",
+    "intro": "Use “Dividir a cada” se todos os documentos tiverem o mesmo número de páginas. Se o tamanho variar, use a tesoura entre as miniaturas para marcar cada corte. Cada parte vira um PDF dentro do mesmo ZIP.",
+    "tool": "Dividir PDF",
+    "alt": "O intervalo é de duas páginas. A tela mostra seis grupos, de 1–2 até 11–12, e a contagem de seis PDFs em um ZIP.",
+    "caption": "Cada cor identifica uma fatura e sua lista de itens. Os cortes em azul aparecem a cada duas páginas.",
+    "howTo": "Como separar seis faturas de uma única digitalização",
+    "steps": [
+      { "title": "Confira as primeiras páginas", "description": "Adicione o documento de 12 páginas ao Combine PDF. Escolha “Editar páginas” e depois “Dividir PDF”. Confira se a página 1 mostra a primeira fatura e a 2, a lista de itens. Uma capa deslocaria todos os pares em uma página." },
+      { "title": "Defina o intervalo", "description": "Ative “Dividir a cada” e escolha 2 páginas. Confira se os intervalos começam com 1–2 e 3–4 e terminam em 11–12. O ZIP deve conter seis PDFs." },
+      { "title": "Revise os arquivos", "description": "Clique em “Dividir” e confira a lista de PDFs. Clique em “Baixar”, abra o ZIP e veja se o número de cada fatura bate com o da lista de itens antes de enviar os arquivos aos clientes." }
+    ],
+    "variations": [
+      { "title": "Como separar um PDF em páginas individuais?", "description": "Em “Dividir a cada”, escolha 1 página. O mesmo documento de 12 páginas vai gerar 12 PDFs. Use essa opção quando cada folha for um documento. Se a fatura continuar na próxima página, mantenha as duas juntas." },
+      { "title": "E se houver uma capa?", "description": "Se a digitalização tiver 13 páginas, com uma capa e seis faturas de duas páginas, clique em “Limpar divisões”. Marque os cortes depois das páginas 1, 3, 5, 7, 9 e 11. A capa ficará em um PDF separado e a última fatura incluirá as páginas 12 e 13." },
+      { "title": "Como dividir em intervalos diferentes?", "description": "Considere uma proposta de oito páginas com uma carta de uma página, um orçamento de quatro e um anexo de três. Clique na tesoura depois das páginas 1 e 5. Antes de salvar, verifique se os três intervalos são 1, 2–5 e 6–8." }
+    ]
+  },
+  "extractGuide": {
+    "label": "Extrair páginas de um PDF",
+    "title": "Como extrair páginas específicas de um PDF no Chrome | Combine PDF",
+    "heading": "Como extrair páginas de um PDF no Chrome",
+    "description": "Selecione as páginas 2, 5 e 8 de um relatório no Chrome. Salve tudo em um único PDF ou baixe um ZIP com um PDF para cada página selecionada.",
+    "summary": "Reúna os totais de três relatórios mensais em um único anexo.",
+    "intro": "Em “Extrair páginas”, selecione as páginas que você quer. Deixe “PDFs separados” desativado para criar um único documento ou ative essa opção para baixar um ZIP com um arquivo por página selecionada.",
+    "tool": "Extrair páginas",
+    "alt": "As páginas 2, 5 e 8 estão marcadas. O contador indica três de oito páginas selecionadas e a opção de PDFs separados está desativada.",
+    "caption": "Só as três páginas de totais estão marcadas. O contador azul confirma que três das oito páginas serão salvas.",
+    "howTo": "Como enviar os totais de três meses em um PDF",
+    "steps": [
+      { "title": "Localize os totais", "description": "Abra o Combine PDF e adicione o relatório de oito páginas. Escolha “Editar páginas” e depois “Extrair páginas”. Use os números das miniaturas para achar os totais de abril, maio e junho." },
+      { "title": "Selecione as páginas 2, 5 e 8", "description": "Marque a caixa de cada uma das três páginas de totais. Se a contagem passar de três, desmarque as páginas extras. Deixe “PDFs separados” desativado." },
+      { "title": "Revise as três páginas", "description": "Clique em “Extrair”. Confira se a prévia começa em abril, termina em junho e não inclui listas de pedidos. Clique em “Baixar” para salvar um novo PDF. O relatório original mantém as oito páginas." }
+    ],
+    "variations": [
+      { "title": "Posso salvar uma única página de um PDF?", "description": "Sim. Selecione só a página que você quer e deixe “PDFs separados” desativado. Para compartilhar o total de maio, marque apenas a página 5. Confira se o contador mostra uma página selecionada e clique em “Extrair” e “Baixar”." },
+      { "title": "Posso enviar cada mês a uma pessoa diferente?", "description": "Mantenha as três páginas selecionadas e ative “PDFs separados” antes de clicar em “Extrair”. Abra o ZIP que você baixou e confira o mês em cada página. Anexe só o PDF correspondente a cada mensagem." },
+      { "title": "Por que a página 2 não bate com o número impresso?", "description": "O editor conta as páginas a partir do início do PDF, incluindo capas e folhas sem numeração. Se o relatório tiver capa, a página com o número 1 impresso pode ser a miniatura 2. Confira o título e o mês antes de extrair." }
+    ]
+  },
+  "page": {
+    "pdfQuestion": "Que tipo de PDF posso usar?",
+    "pdfAnswer": "Use um PDF que abra sem senha e não tenha campos de formulário preenchíveis. Confira o novo arquivo antes de compartilhar, principalmente se o original tiver marcadores ou assinatura.",
+    "repeatQuestion": "Posso usar esta ferramenta mais de uma vez?",
+    "repeatAnswer": "Sim. O limite vale por operação. Recomece para usar outro arquivo de graça. As ferramentas do site não consomem as exportações da extensão.",
+    "privacy": "Como tratamos os arquivos",
+    "related": "Tarefas relacionadas",
+    "all": "Todas as ferramentas de PDF",
+    "terms": "Na extensão Combine PDF para Chrome",
+    "plans": "Ver planos",
+    "fullSize": "Ver em tamanho real",
+    "more": "Outras tarefas com PDF",
+    "tryTool": "Teste “{tool}” com seus arquivos"
+  }
+}

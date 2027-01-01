@@ -1,0 +1,38 @@
+{
+  "merge": {
+    "lead": "Merge", "accent": "PDF files",
+    "intro": "Combine two complete PDFs for free in your browser. Both files stay on your device.",
+    "about": "Before you merge",
+    "questions": [
+      { "title": "Can I include only part of the second PDF?", "answer": "This tool joins both documents in full. First [extract|extract one or two pages] from the second PDF, then merge that new file with the first PDF." },
+      { "title": "Can I merge a PDF with a photo?", "answer": "Yes. Use [combine|Combine PDF and JPG] to place a photo first or last. You can also convert a [jpeg|JPG], [png|PNG] or [webp|WebP] to a PDF before merging." },
+      { "title": "Does this count toward my free extension exports?", "answer": "No. The two-file web merger is free and separate from the [pricing|extension plans]. You don’t need an account to download the result." },
+      { "title": "What happens to my documents?", "answer": "Your browser combines the pages locally. Start over or leave the page to clear the selection and result. Your originals and any copies you downloaded stay on your device. [privacy|Privacy policy]" }
+    ]
+  },
+  "split": {
+    "lead": "Split", "accent": "PDF",
+    "intro": "Split one PDF into multiple files on your device. Download all parts in one ZIP for free.",
+    "about": "Before you split",
+    "questions": [
+      { "title": "Can I split a PDF in half?", "answer": "Yes. Set the interval to half the page count, rounded up. For a 15-page file, enter 8. The PDF splitter will put pages 1–8 in the first file and 9–15 in the second." },
+      { "title": "What if the documents have different lengths?", "answer": "Use the Chrome extension to [splitGuide|place breaks between individual pages]. For example, cut after pages 2 and 5 to separate a two-page invoice, a three-page invoice and the rest of a scan." },
+      { "title": "Can I keep only a few pages?", "answer": "Splitting keeps every page. To save just the pages you need, use [extract|Extract PDF pages]. You can select one or two pages at a time for free." },
+      { "title": "What happens to my file?", "answer": "Your browser reads one PDF locally. Use an ordinary PDF without passwords or form fields. Start over or leave the page to clear the selection and result. [privacy|Privacy policy]" }
+    ]
+  },
+  "page": {
+    "pdfQuestion": "What kind of PDF can I use?",
+    "pdfAnswer": "Use a PDF that opens without a password and has no interactive form fields. Check the new file before sharing it, especially if the original has bookmarks or a signature.",
+    "repeatQuestion": "Can I use this tool more than once?",
+    "repeatAnswer": "Yes. The limit applies to each operation. Start over to use another file for free. Web tools don’t use any of your extension exports.",
+    "privacy": "How we handle files",
+    "related": "Related PDF tasks",
+    "all": "All PDF tools",
+    "terms": "In the Combine PDF Chrome extension",
+    "plans": "See plans",
+    "fullSize": "View full size",
+    "more": "More PDF tasks",
+    "tryTool": "Try {tool} on your own files"
+  }
+}
