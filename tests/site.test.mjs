@@ -42,6 +42,15 @@ test('six static pages keep their metadata and indexing rules', () => {
   assert.match(read('/uninstall/index.html'), /docs.google.com\/forms\/d\/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM\/viewform/)
 })
 
+test('session replay is disclosed and excludes the feedback form', () => {
+  const policy = text(pages.get('/privacypolicy/').querySelector('main'))
+  assert.match(policy, /session replay feature \(Webvisor\)/)
+  assert.ok(pages.get('/uninstall/').querySelector('.ym-hide-content iframe[src^="https://docs.google.com/forms/"]'))
+  for (const [path, doc] of pages) {
+    assert.equal(doc.querySelector('.ym-record-keys'), null, path)
+  }
+})
+
 test('links, sections, local assets and social image exist in the build', () => {
   for (const [path, doc] of pages) {
     for (const el of doc.querySelectorAll('a[href], link[href], [src]')) {

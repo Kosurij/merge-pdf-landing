@@ -77,7 +77,7 @@ export function startAnalytics() {
   }
 
   window.ym(counterId, 'init', {
-    ssr: true, trackLinks: true, accurateTrackBounce: true, clickmap: true, webvisor: false,
+    ssr: true, trackLinks: true, accurateTrackBounce: true, clickmap: true, webvisor: true,
   })
   document.addEventListener('click', trackClick)
   document.addEventListener('auxclick', trackClick)

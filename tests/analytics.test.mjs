@@ -45,7 +45,7 @@ test('store clicks and example events share the page and language', async () => 
   memory.clear()
   const home = await open('/')
   assert.equal(document.querySelector('script').src, 'https://mc.yandex.ru/metrika/tag.js?id=123')
-  assert.equal(window.ym.a[0][2].webvisor, false)
+  assert.equal(window.ym.a[0][2].webvisor, true)
   home.click('span')
   home.click('[data-placement="footer"]', 2)
   home.click('[data-placement="footer"]', 1)
