@@ -62,7 +62,7 @@
   "combine": {
     "label": "PDF 및 JPG 파일",
     "limit": "파일을 3개 이상 합치고 싶으세요?",
-    "explanation": "여기서는 PDF 1개와 JPG 1장를 합칠 수 있습니다. Chrome용 Combine PDF에서 문서와 사진을 더 추가하고 한꺼번에 순서를 정하세요.",
+    "explanation": "여기서는 PDF 1개와 JPG 1장을 합칠 수 있습니다. Chrome용 Combine PDF에서 문서와 사진을 더 추가하고 한꺼번에 순서를 정하세요.",
     "back": "여기서 PDF와 JPG 하나씩 합치기",
     "prompt": "영수증을 여러 장 추가하시나요?",
     "offer": "Chrome용 Combine PDF에서는 PDF 페이지 사이에 JPG, PNG, WebP 사진을 넣을 수 있습니다. 각 영수증을 해당 지출 내역 옆으로 드래그하세요."
@@ -72,7 +72,7 @@
     "hint": "또는 변환할 {format} 파일 1개를 여기로 끌어다 놓으세요",
     "label": "{format} 이미지",
     "limit": "여러 이미지를 하나의 PDF로 만들고 싶으세요?",
-    "explanation": "여기서는 한 번에 {format} 이미지 1장를 변환할 수 있습니다. Chrome용 Combine PDF에서는 여러 이미지를 추가하고 페이지 순서를 정한 뒤 저장할 수 있습니다.",
+    "explanation": "여기서는 한 번에 {format} 이미지 1장을 변환할 수 있습니다. Chrome용 Combine PDF에서는 여러 이미지를 추가하고 페이지 순서를 정한 뒤 저장할 수 있습니다.",
     "back": "여기서 {format} 1장만 변환하기",
     "offer": "Chrome용 Combine PDF에 WebP, JPG, PNG 이미지를 추가하고 원하는 순서로 정리하세요. 이미지 한 장이 PDF 한 페이지가 됩니다."
   },
@@ -84,7 +84,7 @@
   "captions": {
     "merge": "확장 프로그램에서 사무용품 영수증을 배송비 영수증 앞으로 옮깁니다.",
     "split": "확장 프로그램에서 두 번째 페이지 뒤를 잘라 4월과 5월 보고서를 별도의 PDF로 저장합니다.",
-    "extract": "확장 프로그램에서 월간 보고서에서 미리 보기 3개를 선택해 해당 페이지를 추출합니다.",
+    "extract": "확장 프로그램에서 월간 보고서의 페이지 미리 보기 3개를 선택해 해당 페이지를 추출합니다.",
     "convert": "확장 프로그램에서 WebP 이미지 3개를 PDF 페이지로 변환하고 세로 이미지를 정사각형 이미지 앞으로 옮깁니다."
   },
   "formats": {
@@ -92,9 +92,9 @@
     "split": "나눌 PDF 파일 1개를 선택하세요.",
     "extract": "페이지를 추출할 PDF 파일 1개를 선택하세요.",
     "combine": "PDF 1개와 JPG 또는 JPEG 사진 1장을 선택하세요. PDF 2개를 합치려면 ‘PDF 합치기’를 사용하세요.",
-    "webp": "움직이지 않는 WebP 이미지 1장를 선택하세요.",
+    "webp": "움직이지 않는 WebP 이미지 1장을 선택하세요.",
     "jpeg": "JPG 또는 JPEG 사진 1장을 선택하세요.",
-    "png": "움직이지 않는 PNG 이미지 1장를 선택하세요."
+    "png": "움직이지 않는 PNG 이미지 1장을 선택하세요."
   },
   "client": {
     "play": "확장 프로그램 데모 재생",
