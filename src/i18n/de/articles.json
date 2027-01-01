@@ -52,7 +52,7 @@
   },
   "extract": {
     "label": "PDF-Seiten extrahieren",
-    "title": "PDF-Seiten extrahieren – Kostenlos online speichern | Combine PDF",
+    "title": "PDF-Seiten extrahieren – Kostenlos im Browser | Combine PDF",
     "description": "Wähle eine oder zwei Seiten einer PDF nach Nummer oder Vorschaubild aus. Speichere sie zusammen in der ursprünglichen Reihenfolge, ohne Upload.",
     "lead": "PDF-Seiten", "accent": "extrahieren",
     "summary": "Speichere eine oder zwei ausgewählte Seiten einer PDF.",
@@ -214,7 +214,7 @@
     "title": "Ausgewählte PDF-Seiten in Chrome extrahieren | Combine PDF",
     "heading": "So extrahierst du in Chrome bestimmte Seiten aus einer PDF",
     "description": "Wähle in Chrome die Seiten 2, 5 und 8 eines Berichts aus. Speichere sie als eine PDF oder lade eine ZIP-Datei mit einer eigenen PDF pro Seite herunter.",
-    "summary": "Fasse nur die Summen aus drei Monatsberichten in einem Anhang zusammen.",
+    "summary": "Fasse die Summen für drei Monate in einem Anhang zusammen.",
     "intro": "Markiere in „Seiten extrahieren“ die gewünschten Seiten. Lass „Einzelne PDFs“ für ein gemeinsames Dokument ausgeschaltet. Schaltest du die Option ein, erhältst du eine ZIP-Datei mit einer PDF pro ausgewählter Seite.",
     "tool": "Seiten extrahieren",
     "alt": "Die Seiten 2, 5 und 8 sind markiert. Der Zähler zeigt drei von acht Seiten an. Die Option für einzelne PDFs ist ausgeschaltet.",

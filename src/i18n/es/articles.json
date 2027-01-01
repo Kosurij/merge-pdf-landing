@@ -210,10 +210,10 @@
     ]
   },
   "extractGuide": {
-    "label": "Extraer páginas de un PDF",
+    "label": "Cómo extraer páginas en Chrome",
     "title": "Cómo extraer páginas concretas de un PDF en Chrome | Combine PDF",
     "heading": "Cómo extraer páginas de un PDF en Chrome",
-    "description": "Selecciona las páginas 2, 5 y 8 de un informe en Chrome. Guárdalas juntas en un PDF o descarga un ZIP con un PDF por cada página elegida.",
+    "description": "Con la extensión para Chrome, extrae las páginas 2, 5 y 8 de un informe. Guárdalas juntas en un PDF o descarga un ZIP con un PDF por página.",
     "summary": "Reúne los totales de tres meses en un solo archivo adjunto.",
     "intro": "Selecciona las páginas que necesitas en «Extraer páginas». Deja «PDF separados» desactivado para crear un solo documento o actívalo para descargar un ZIP con un archivo por página seleccionada.",
     "tool": "Extraer páginas",
