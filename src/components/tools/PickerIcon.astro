@@ -1,0 +1,58 @@
+---
+import type { Mode } from '../../merge/files'
+interface Props { mode: Mode }
+const { mode } = Astro.props
+---
+{mode === 'split' || mode === 'extract' ? (
+  <svg id="empty" aria-hidden="true" width="154" height="106" viewBox="0 0 154 106" fill="none">
+    <path d="M48 6H93L115 28V90Q115 98 107 98H48Q40 98 40 90V14Q40 6 48 6Z" fill="white" stroke="#bfd3f1"/>
+    <path d="M93 6V21Q93 28 100 28H115Z" fill="#c6ddff"/>
+    <rect x="32" y="18" width="44" height="23" rx="4" fill="#f93a43"/>
+    <text x="54" y="34" font-size="15" fill="white" font-weight="800" text-anchor="middle">PDF</text>
+    {mode === 'extract' ? (
+      <g>
+        <path d="M56 54H96M56 65H96M56 76H81" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="111" cy="74" r="18" fill="#125ee8" stroke="white" stroke-width="3"/>
+        <path d="m103 74 5 5 11-11" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    ) : <g>
+      <path d="M27 56H128" stroke="#125ee8" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M56 72H97M56 82H84" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="112" cy="56" r="17" fill="#125ee8" stroke="white" stroke-width="3"/>
+      <g stroke="white" stroke-width="2" stroke-linecap="round">
+        <circle cx="106" cy="50" r="3"/><circle cx="106" cy="62" r="3"/>
+        <path d="M108 52L119 63M108 60L119 49"/>
+      </g>
+    </g>}
+  </svg>
+) : (
+  <svg id="empty" aria-hidden="true" width="154" height="106" viewBox="0 0 154 106" fill="none">
+    <g transform={mode === "convert" ? "translate(72 8) rotate(12 32 41)" : "translate(22 16) rotate(-12 35 40)"}>
+      <path d="M8 0H43L64 21V75Q64 83 56 83H8Q0 83 0 75V8Q0 0 8 0Z" fill="white" stroke="#bfd3f1"/>
+      <path d="M43 0V14Q43 21 50 21H64Z" fill="#c6ddff"/>
+      <rect x="-4" y="15" width="42" height="22" rx="4" fill="#f93a43"/>
+      <text x="17" y="31" font-size="15" fill="white" font-weight="800" text-anchor="middle">PDF</text>
+      <path d="M12 50H50M12 59H50M12 68H39" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform={mode === "convert" ? "translate(22 16) rotate(-12 35 40)" : "translate(72 8) rotate(12 32 41)"}>
+      <path d="M8 0H43L64 21V75Q64 83 56 83H8Q0 83 0 75V8Q0 0 8 0Z" fill="white" stroke="#bfd3f1"/>
+      <path d="M43 0V14Q43 21 50 21H64Z" fill="#c6ddff"/>
+      {mode === 'merge' ? <g>
+        <path d="M12 17H30" stroke="#1b65ee" stroke-width="6" stroke-linecap="round"/>
+        <path d="M12 32H50M12 41H41" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+        <path d="M17 69V59M32 69V50M47 69V55" stroke-width="9" stroke="#358bff"/>
+      </g> : <g>
+        <rect x="6" y="29" width="52" height="45" rx="4" fill="#dcecff"/>
+        <path d="m6 61 15-18 15 18 9-12 13 13v8q0 4-4 4H10q-4 0-4-4Z" fill="#488dff"/>
+        <circle cx="38" cy="41" r="6" fill="#ffb12e"/>
+        <text x="23" y="20" font-size="13" font-weight="800" fill="#125ee8" text-anchor="middle">{mode === 'convert' ? 'WebP' : 'JPG'}</text>
+      </g>}
+    </g>
+    <circle cx="76" cy="61" r="17" fill="#125ee8" stroke="white" stroke-width="3"/>
+    <path d={mode === "convert" ? "M69 61H83M77 55L83 61 77 67" : "M76 54V68M69 61H83"} stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+)}
+<style>
+#empty { display: block; margin: 0 auto 21px; filter: drop-shadow(0 6px 6px #143d911a); }
+#empty[hidden] { display: none; }
+</style>

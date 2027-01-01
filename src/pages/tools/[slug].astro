@@ -1,44 +1,51 @@
 ---
 import ToolPage from '../../layouts/ToolPage.astro'
-import InstallButton from '../../components/InstallButton.astro'
+import PdfTool from '../../components/PdfTool.astro'
 import ExtractExample from '../../components/tools/ExtractExample.astro'
 import OrderExample from '../../components/tools/OrderExample.astro'
 import ConvertExample from '../../components/tools/ConvertExample.astro'
-import { samples } from '../../data/tools'
+import { additionalTools } from '../../data/tools'
 
 export function getStaticPaths() {
-  return samples.map(tool => ({ params: { slug: tool.path.split('/')[2] }, props: { tool } }))
+  return additionalTools.map(tool => ({ params: { slug: tool.path.split('/')[2] }, props: { tool } }))
 }
 const { tool } = Astro.props
 const Example = { extract: ExtractExample, combine: OrderExample, convert: ConvertExample }[tool.key]
 ---
 <ToolPage tool={tool} intro={tool.intro}>
   <Fragment slot="heading">{tool.lead + ' '}<span>{tool.accent}</span></Fragment>
-  <div class="example">
-    <Example />
-  </div>
-  <aside>
-    <div>
-      <h2>{tool.prompt}</h2>
-      <p>{tool.offer} <a href="/#pricing">See plans</a></p>
-    </div>
-    <InstallButton placement="tool" compact />
-  </aside>
+  <PdfTool mode={tool.key} />
   <Fragment slot="details">
-    <h2>Working with your files</h2>
-    <p>{tool.tip}</p>
+    <h2>{tool.about}</h2>
+    {tool.questions.map(question => (
+      <Fragment><h3>{question.title}</h3><p>{question.answer}</p></Fragment>
+    ))}
+    {tool.key !== 'convert' && (
+      <Fragment>
+        <h3>What kind of PDF can I use?</h3>
+        <p>Use a PDF that opens without a password and has no interactive form fields. Check the new file before sharing it, especially if the original has bookmarks or a signature.</p>
+      </Fragment>
+    )}
+    <h3>Can I use this tool more than once?</h3>
+    <p>Yes. The limit applies to each operation. Start over to use another file for free. Web tools don’t use any of your extension exports. <a href="/legal/privacy/">How we handle files</a></p>
+    <details>
+      <summary>{tool.example}</summary>
+      <div class="example">
+        <p>{tool.exampleIntro}</p>
+        <Example />
+      </div>
+    </details>
     <nav aria-label="Related PDF tasks">
+      <a href={tool.related.path}>{tool.related.label} →</a>
       <a href={tool.guide}>{tool.guideLabel} →</a>
       <a href="/tools/">All PDF tools →</a>
     </nav>
   </Fragment>
 </ToolPage>
 <style>
-.example { border-radius: 22px; background: var(--color-background-secondary); border: 1px solid var(--color-border); padding: clamp(20px, 3vw, 32px) clamp(12px, 2.5vw, 32px); }
-aside { margin-top: 30px; display: flex; align-items: center; text-align: left; justify-content: space-between; gap: 22px; }
-aside h2 { font-size: 24px; margin-bottom: 6px; }
-aside p { max-width: 56ch; }
-aside p a { text-decoration: underline; white-space: nowrap; }
-nav { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 28px; font-weight: 550; }
-@media (max-width: 680px) { aside { flex-direction: column; text-align: center; gap: 16px; } }
+details { margin-top: 30px; border-radius: 16px; background: var(--color-background-secondary); border: 1px solid var(--color-border); }
+summary { cursor: pointer; font-weight: 600; padding: 18px; }
+.example { padding: 0 clamp(10px, 2.5vw, 24px) 22px; text-align: center; }
+.example > p { text-align: left; margin-bottom: 20px; }
+nav { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-weight: 550; }
 </style>

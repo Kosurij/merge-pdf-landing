@@ -1,7 +1,16 @@
 import { setupDemo } from './demo.ts'
 import { track } from '../analytics.ts'
-import type { MergeResult } from './merge'
-import type { SplitResult } from './split'
+import { fileRules, nextInput, validTypes, type Mode } from './files.ts'
+import { setupSelection } from './selection.ts'
+import type { Request, Result } from './pdf.worker'
+
+const formatMessages = {
+  merge: 'Choose two PDF files. For photos, use Combine PDF and JPG or the Chrome extension.',
+  split: 'Choose one PDF to split.',
+  extract: 'Choose one PDF to extract pages from.',
+  combine: 'Choose one PDF and one JPG or JPEG photo. For two PDFs, use Merge PDF.',
+  convert: 'Choose one still WebP image.',
+}
 
 export function setupPicker(root: HTMLElement) {
   const get = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!
@@ -9,10 +18,14 @@ export function setupPicker(root: HTMLElement) {
   const rows = [...root.querySelectorAll<HTMLLIElement>('#files li')]
   const zone = get('drop-area')
   const status = get('notice')
-  const split = root.dataset.pdfTool === 'split'
+  const mode = root.dataset.pdfTool as Mode
+  const split = mode === 'split'
+  const inspectPages = split || mode === 'extract'
+  const { count: maxFiles, output } = fileRules[mode]
+  const selection = mode === 'extract' ? setupSelection(root, showLimit) : undefined
+  const preview = get<HTMLImageElement>('image-preview')
   const interval = get<HTMLInputElement>('interval')
   const showDemo = setupDemo(get('promotion'))
-  const maxFiles = split ? 1 : 2
   const files: File[] = []
   let total = 0
   let worker: Worker | undefined
@@ -44,10 +57,14 @@ export function setupPicker(root: HTMLElement) {
     get('picker').hidden = count === maxFiles
     if (split) {
       get('interval-actions').hidden = !count
-    } else {
+    } else if (selection) {
+      get('page-actions').hidden = !count
+    } else if (mode === 'merge' || mode === 'combine') {
       get('pair-actions').hidden = count !== 2
-      get('choose-text').textContent = count ? 'Choose second PDF' : 'Choose PDF files'
-      get('hint').textContent = count ? 'or drop your second PDF here' : 'or drop two PDFs here'
+      const next = nextInput(mode, files[0])
+      input.accept = next.accept
+      get('choose-text').textContent = next.button
+      get('hint').textContent = next.hint
     }
     rows.forEach((row, i) => {
       row.hidden = !files[i]
@@ -84,33 +101,52 @@ export function setupPicker(root: HTMLElement) {
   function add(incoming: FileList) {
     if (!incoming.length || get('select').hidden) return
     if (files.length + incoming.length > maxFiles) return showLimit()
-    if (Array.from(incoming).some(file => !/\.pdf$/i.test(file.name) && file.type !== 'application/pdf')) {
-      status.textContent = 'Choose PDF files here. To include a JPG, PNG or WebP, use the Chrome extension.'
+    if (!validTypes(mode, [...files, ...incoming])) {
+      status.textContent = formatMessages[mode]
+      status.focus()
       return
     }
     files.push(...incoming)
-    if (split) return run(true)
+    if (inspectPages || mode === 'convert') return run({ mode, files })
     select()
-    get(files.length === 2 ? 'merge' : 'choose').focus()
+    focusAction()
+  }
+
+  function focusAction() {
+    if (files.length < maxFiles) get('choose').focus()
+    else if (selection) selection.focus()
+    else get(split ? 'interval' : 'merge').focus()
+  }
+
+  function clearSource() {
+    files.length = 0
+    for (const row of rows) row.querySelector('bdi')!.textContent = ''
+    if (split) {
+      interval.value = '1'
+      interval.removeAttribute('max')
+      get('ranges').textContent = ''
+    }
+    total = 0
+    selection?.open(0)
   }
 
   function reset() {
     stop()
     if (result) URL.revokeObjectURL(result)
     result = undefined
-    total = 0
-    files.length = 0
-    input.value = ''
-    if (split) {
-      interval.value = '1'
-      get('ranges').textContent = ''
+    if (preview?.hasAttribute('src')) {
+      URL.revokeObjectURL(preview.src)
+      preview.removeAttribute('src')
+      preview.hidden = true
     }
+    input.value = ''
+    clearSource()
     get('page-total').textContent = ''
     select()
   }
 
   function failed(message: string) {
-    if (split) reset()
+    if (maxFiles === 1) reset()
     else {
       stop()
       select()
@@ -119,12 +155,17 @@ export function setupPicker(root: HTMLElement) {
     status.focus()
   }
 
-  function finish(data: MergeResult | SplitResult) {
+  function finish(data: Result) {
     window.clearTimeout(timer)
     if ('error' in data) {
       const file = 'position' in data && data.position ? 'PDF ' + data.position : 'The document'
       const messages = {
-        count: split ? 'Choose one PDF to split.' : 'Choose two PDFs to merge.',
+        count: formatMessages[mode],
+        format: formatMessages[mode],
+        selection: 'Choose one or two different pages from your PDF.',
+        image: mode === 'convert' ? 'Could not read this WebP. Choose a valid WebP image.' : 'Could not read this photo. Choose a valid JPG or JPEG.',
+        animated: 'Animated WebP files are not supported. Choose a still image.',
+        unsupported: 'This browser cannot convert images locally. Try a recent version of Chrome.',
         protected: file + ' is protected. Choose a PDF that opens without a password or access restrictions.',
         form: file + ' contains interactive fields. Choose a regular PDF to avoid losing form data or signatures.',
         invalid: file + ' could not be read. Check that it opens in a PDF viewer, then replace it.',
@@ -137,54 +178,55 @@ export function setupPicker(root: HTMLElement) {
     }
     if ('count' in data) {
       total = data.count
-      interval.max = String(total - 1)
-      interval.value = '1'
-      updateRanges()
+      if (selection) selection.open(total)
+      else {
+        interval.max = String(total - 1)
+        interval.value = '1'
+        updateRanges()
+      }
       select()
-      interval.focus()
+      focusAction()
       return
     }
     stop()
     result = URL.createObjectURL('pdf' in data ? data.pdf : data.zip)
-    files.length = 0
-    for (const row of rows) row.querySelector('bdi')!.textContent = ''
-    get('page-total').textContent = 'pdf' in data ? data.pages + ' pages' : data.parts + ' PDFs'
+    clearSource()
+    if ('preview' in data && data.preview) {
+      preview.src = URL.createObjectURL(data.preview)
+      preview.hidden = false
+    }
+    get('page-total').textContent = 'pdf' in data ? data.pages + (data.pages === 1 ? ' page' : ' pages') : data.parts + ' PDFs'
     show('ready')
     get('download').focus()
     track('preview_succeeded')
   }
 
-  function run(inspect = false) {
+  function run(request: Request) {
     if (files.length !== maxFiles || !get('busy').hidden) return
-    if (split && !inspect && !interval.reportValidity()) return
-    get('progress').textContent = inspect ? 'Reading page count…' : split ? 'Splitting on your device…' : 'Merging on your device…'
+    const inspect = inspectPages && 'files' in request
+    get('progress').textContent = inspect ? 'Reading page count…' : 'Processing on your device…'
     show('busy')
     get('cancel').focus()
     if (!inspect) track('preview_started')
-    const onError = () => failed('Could not process this PDF. Reload this page and try again.')
+    const onError = () => failed('Could not process this file. Reload the page and try again.')
     try {
-      // A split reuses the worker that read the page count. The document
-      // never crosses back to the main thread.
       if (!worker) {
-        worker = split
-          ? new Worker(new URL('./split.worker.ts', import.meta.url), { type: 'module' })
-          : new Worker(new URL('./merge.worker.ts', import.meta.url), { type: 'module' })
+        worker = new Worker(new URL('./pdf.worker.ts', import.meta.url), { type: 'module' })
         const current = worker
-        worker.onmessage = (event: MessageEvent<MergeResult | SplitResult>) => {
+        worker.onmessage = (event: MessageEvent<Result>) => {
           if (current === worker) finish(event.data)
         }
         worker.onerror = worker.onmessageerror = () => { if (current === worker) onError() }
       }
-      worker.postMessage(split && !inspect ? interval.valueAsNumber : files)
-      timer = window.setTimeout(() => failed('Processing took too long. Try smaller documents.'), 90000)
+      worker.postMessage(request)
+      timer = window.setTimeout(() => failed('Processing took too long. Try smaller files.'), 90000)
     } catch { onError() }
   }
 
-  get(split ? 'split' : 'merge').addEventListener('click', () => run())
   get('download').addEventListener('click', () => {
     if (!result) return
     const download = document.createElement('a')
-    download.download = split ? 'Split.zip' : 'Combined.pdf'
+    download.download = output
     download.href = result
     download.click()
     track('preview_download')
@@ -196,7 +238,7 @@ export function setupPicker(root: HTMLElement) {
     input.value = ''
   })
   rows.forEach((row, i) => row.querySelector('button')!.addEventListener('click', () => {
-    if (split) reset()
+    if (maxFiles === 1) reset()
     else {
       files.splice(i, 1)
       select()
@@ -205,7 +247,13 @@ export function setupPicker(root: HTMLElement) {
   }))
   if (split) {
     interval.addEventListener('input', updateRanges)
-  } else {
+    get('split').addEventListener('click', () => {
+      if (interval.reportValidity()) run({ mode: 'split', interval: interval.valueAsNumber })
+    })
+  } else if (selection) {
+    get('extract-pages').addEventListener('click', () => run({ mode: 'extract', pages: selection.numbers() }))
+  } else if (maxFiles === 2) {
+    get('merge').addEventListener('click', () => run({ mode, files }))
     get('more').addEventListener('click', showLimit)
     get('swap').addEventListener('click', () => {
       files.reverse()
@@ -215,15 +263,15 @@ export function setupPicker(root: HTMLElement) {
   }
   get('back').addEventListener('click', () => {
     select()
-    get(files.length === maxFiles ? (split ? 'interval' : 'merge') : 'choose').focus()
+    focusAction()
   })
   get('cancel').addEventListener('click', () => {
-    if (split) reset()
+    if (maxFiles === 1) reset()
     else {
       stop()
       select()
     }
-    get(split ? 'choose' : 'merge').focus()
+    focusAction()
   })
   get('reset').addEventListener('click', () => {
     reset()

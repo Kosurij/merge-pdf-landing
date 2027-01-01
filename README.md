@@ -1,6 +1,6 @@
 # Combine PDF
 
-[combinepdf.now](https://combinepdf.now/) is the static Astro site for the Combine PDF Chrome extension. The [tools directory](https://combinepdf.now/tools/) distinguishes local file processing from the three sample-only pages. Merge accepts two complete PDFs. Split accepts one PDF with at least two pages. The Chrome extension handles larger batches, photos and custom page editing.
+[combinepdf.now](https://combinepdf.now/) is the static Astro site for the Combine PDF Chrome extension. All five [web tools](https://combinepdf.now/tools/) process the visitor’s files in browser memory. Limits apply per operation. There is no daily quota, account check or shared allowance with the extension. The Chrome extension supports larger batches, more image formats, page editing and custom breaks.
 
 ## Local development
 
@@ -21,9 +21,9 @@ npm run preview
 - After production deployment, check that [the privacy policy](https://combinepdf.now/legal/privacy/) returns 200 and that the previous URLs redirect there. Then update the Privacy Policy URL in the Chrome Web Store developer dashboard to `https://combinepdf.now/legal/privacy/`.
 - The extension opens `/welcome` on installation and `/uninstall` on removal. Keep both paths working. Crawlers must be able to read their noindex tags. Omit these pages and the redirect from the sitemap.
 - The homepage, store listing facts, plans, instructions and FAQ use `src/data/product.ts`. Check the public rating and prices before updating these values. The demo in `DocumentPreview.astro` has keyboard controls and uses no personal files.
-- The Tools menu and directory use the same groups in `src/data/tools.ts`. The footer and section indexes use `src/data/sections.ts`. For the three guides, see `src/data/workflows.ts`. The example pages use synthetic receipts, a fictional monthly report and illustrations paired with static sample PDFs.
+- The Tools menu and directory use the same groups in `src/data/tools.ts`. The footer and section indexes use `src/data/sections.ts`. For the three guides, see `src/data/workflows.ts`. Optional examples below the file tools use synthetic receipts, a fictional report and illustrations paired with sample PDFs.
 - The Demo page loads its YouTube player on click. Local clips in `src/assets/demos/` show the extension with synthetic documents. The file tools request their respective clips only after a selection. Playback respects reduced motion and the visitor can pause or replay the clip.
-- For a new landing page, register its route and campaign in `src/data/paths.ts`. Keep the rendered content, `src/data/structuredData.ts`, social card, `public/sitemap.xml`, `public/llms.txt` and route tests in sync.
+- For a new landing page, register its route and campaign in `src/data/paths.ts`. Keep the rendered content, `src/data/structuredData.ts`, social card, `public/sitemap.xml`, `src/pages/llms.txt.ts` and route tests in sync.
 - Netlify builds with Node 22 and serves `dist/`. Only hashed files under `/_astro/` receive an immutable cache policy.
 
 ## Local file tools
@@ -38,26 +38,42 @@ For a browser check, use two PDFs with different page counts. Reverse their orde
 
 ### Split PDF
 
-The split picker accepts a single PDF. A separate worker reads the page count on selection, holds the parsed source and waits for a valid interval. It copies consecutive page ranges into numbered PDFs and uses fflate to package them into one ZIP. The intervals must create at least two parts. A second file opens the Chrome extension prompt without replacing the first file. Reset, cancellation and page exit release the worker and any result URL.
+The split picker accepts a single PDF. The worker reads the page count on selection, holds the parsed source and waits for a valid interval. It copies consecutive page ranges into numbered PDFs and uses fflate to package them into one ZIP. The intervals must create at least two parts. A second file opens the Chrome extension prompt without replacing the first file. Reset, cancellation and page exit release the worker and any result URL.
 
 For a browser check, split an eight-page document every three pages. Expect three PDFs of three, three and two pages. Confirm that the last page and rotations survive. Test an invalid interval, one page, a form, multiple files dropped at once and another file dropped after selection.
 
+### Extract PDF pages
+
+Choose a single PDF, then select one or two page numbers. For longer documents the picker renders 12 buttons at a time. The source stays in the worker until export or reset. The worker rejects duplicates and out-of-range selections and copies the selected pages in source order. A third selection shows the extension prompt. Returning keeps the previous two pages.
+
+### Combine PDF and JPG
+
+Add a PDF and a JPG or JPEG together or in either order. Swap the files to put the photo first or last. Both the picker and worker check the pair. Verify a rotated camera image and a multi-page PDF in both orders.
+
+### WebP to PDF
+
+One still WebP converts on selection. The preview uses the same image as the output PDF. Animated WebP is rejected. Both image tools decode the image locally, apply its orientation, render it on white, limit its longest edge to 4,096 pixels and preserve its proportions. Start over or leave the page to release the preview and download URLs.
+
+### Build and privacy checks
+
+The worker and extension videos load on demand. Run `npm test` to build, check document handling, compare titles and instructions with the five WebApplication and HowTo entries, and verify the generated `/llms.txt` against indexable URLs. Use a browser for the image checks and confirm no input data appears in the network requests or storage.
+
 ## Measuring the installation path
 
-Store links use `utm_source=site`, `utm_medium=referral`, `utm_campaign=install_<page>` and the link placement in `utm_content`. The homepage retains `install_home`. The local trials use `install_merge_pdf` and `install_tool_split_pdf`. The guide uses `install_split_pdf`. Compare the `tool`, `limit` and `result` placements separately.
+Store links use `utm_source=site`, `utm_medium=referral`, `utm_campaign=install_<page>` and the link placement in `utm_content`. The homepage retains `install_home`. The five tools use `install_merge_pdf`, `install_tool_split_pdf`, `install_tool_extract_pages`, `install_tool_combine_pdf_jpg` and `install_tool_webp_to_pdf`. The split guide uses `install_split_pdf`. Compare the `tool`, `limit` and `result` placements separately.
 
 [Yandex Metrica counter 116694959](https://metrika.yandex.ru/stat/conversion_rate?id=116694959&goalsConversionViewKind=List) runs only on `combinepdf.now`. Local and hosted previews skip analytics. Set `VITE_METRIKA_ID=0` to disable tracking at build time or supply another counter with matching goals.
 
-Keep field recording off in [Metrica settings](https://metrika.yandex.ru/settings?tab=common&id=116694959). Webvisor, click maps and automatic link tracking are disabled on both local file tools. Both file areas and the embedded feedback form on `/uninstall/` use `ym-hide-content`. Only send fixed event names and approved page and placement values. Keep file names, file contents, result URLs and raw errors out of event parameters.
+Keep field recording off in [Metrica settings](https://metrika.yandex.ru/settings?tab=common&id=116694959). Webvisor, click maps and automatic link tracking are disabled on all five local file tools. All file areas and the embedded feedback form on `/uninstall/` use `ym-hide-content`. Only send fixed event names and approved page and placement values. Keep file names, file contents, result URLs and raw errors out of event parameters.
 
 | Goal | Meaning |
 | --- | --- |
 | `sample_page` | Turned a page in the example, with `page_number` |
 | `video_click` | Opened the demo from the homepage or started the tutorial from the demo page. Filter by page |
-| `preview_started` | Requested a merge or split |
+| `preview_started` | Started a local export or WebP conversion |
 | `preview_succeeded` | The browser produced a PDF or ZIP |
 | `preview_download` | Clicked Download PDF or Download ZIP. The site cannot confirm the save |
-| `preview_limit` | Saw the prompt after selecting too many files or choosing Merge 3+ files |
+| `preview_limit` | Saw the prompt after selecting too many files or pages, or choosing Merge 3+ files |
 | `cws_install_click` | Clicked a store link, with `placement` |
 | `welcome_open` | Navigated to the welcome page, excluding reloads and history traversal |
 | `cws_welcome_24h` | Opened welcome from outside the site within 24 hours of a store click, with the last clicked `placement` and `source_page` |

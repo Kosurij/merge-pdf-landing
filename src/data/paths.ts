@@ -1,6 +1,6 @@
 export const mergerPath = '/tools/merge-pdf/'
 export const splitterPath = '/tools/split-pdf/'
-export const samplePaths = {
+export const toolPaths = {
   extract: '/tools/extract-pdf-pages/',
   combine: '/tools/combine-pdf-and-jpg/',
   convert: '/tools/webp-to-pdf/',
@@ -17,9 +17,9 @@ export const landingPages = {
   '/legal/refund/': 'refund',
   '/tools/': 'tools',
   [splitterPath]: 'tool_split_pdf',
-  [samplePaths.extract]: 'tool_extract_pages',
-  [samplePaths.combine]: 'tool_combine_pdf_jpg',
-  [samplePaths.convert]: 'tool_webp_to_pdf',
+  [toolPaths.extract]: 'tool_extract_pages',
+  [toolPaths.combine]: 'tool_combine_pdf_jpg',
+  [toolPaths.convert]: 'tool_webp_to_pdf',
   '/': 'home',
   [mergerPath]: 'merge_pdf',
   '/guides/add-pages-to-pdf/': 'add_pages',

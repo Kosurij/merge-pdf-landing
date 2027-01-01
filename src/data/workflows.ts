@@ -4,10 +4,12 @@ import totals from '../assets/guides/totals.webp'
 import { mergerPath } from './paths'
 
 export const webMerger = {
+  key: 'merge' as const,
+  features: ['Combine two complete PDF files', 'Swap file order', 'Download one PDF'],
   path: mergerPath,
-  label: 'Combine two PDFs',
-  title: 'Combine Two PDFs into One Online for Free | Combine PDF',
-  heading: 'Combine two PDFs',
+  label: 'Merge PDF',
+  title: 'Merge PDF Files Online Free – Join Two PDFs | Combine PDF',
+  heading: 'Merge PDF files',
   description: 'Merge two PDF files for free in your browser. Choose the order, combine all pages and download a new PDF. No uploads or installation required.',
   howTo: 'How to merge two PDFs into one',
   steps: [

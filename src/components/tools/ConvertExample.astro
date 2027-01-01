@@ -18,7 +18,7 @@ const scenes = [
   <div aria-live="polite">
     {scenes.map(({ image, name, pdf }, i) => (
       <figure hidden={i !== 0}>
-        <div><img src={image.src} width={image.width} height={image.height} alt={name + ' illustration'} /></div>
+        <div><img loading="lazy" decoding="async" src={image.src} width={image.width} height={image.height} alt={name + ' illustration'} /></div>
         <figcaption>
           <span>{name}.webp · {image.width} × {image.height} px</span>
           <a href={pdf} target="_blank" rel="noopener">Open sample PDF <span aria-hidden="true">↗</span></a>

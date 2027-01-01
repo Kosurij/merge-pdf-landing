@@ -2,7 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { degrees, PDFDocument } from 'pdf-lib'
 import { unzipSync } from 'fflate'
-import { openSingle, split } from '../src/merge/split.ts'
+import { openSingle as openPDF } from '../src/merge/source.ts'
+import { split } from '../src/merge/split.ts'
+
+const openSingle = files => openPDF(files, 'split')
 
 async function sample(count, form = false) {
   const source = await PDFDocument.create()

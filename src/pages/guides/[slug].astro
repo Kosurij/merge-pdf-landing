@@ -4,13 +4,13 @@ import InstallButton from '../../components/InstallButton.astro'
 import WorkflowSteps from '../../components/WorkflowSteps.astro'
 import Breadcrumbs from '../../components/Breadcrumbs.astro'
 import { guides, webMerger } from '../../data/workflows'
-import { samples, webSplitter } from '../../data/tools'
+import { additionalTools, webSplitter } from '../../data/tools'
 
 export function getStaticPaths() {
   return guides.map(guide => ({ params: { slug: guide.path.split('/')[2] }, props: { guide } }))
 }
 const { guide } = Astro.props
-const example = [webSplitter, ...samples].find(item => item.guide === guide.path)
+const tool = [webSplitter, ...additionalTools].find(item => item.guide === guide.path)
 ---
 <Layout title={guide.title} description={guide.description}>
   <Breadcrumbs label={guide.label} />
@@ -43,7 +43,7 @@ const example = [webSplitter, ...samples].find(item => item.guide === guide.path
         ))}
         <nav aria-label="More PDF tasks">
           <h2>More PDF tasks</h2>
-          {example && <a href={example.path}>{example.key === 'split' ? 'Split one PDF here for free' : 'Try the ' + example.label + ' example'} <span aria-hidden="true">→</span></a>}
+          {tool && <a href={tool.path}>Try {tool.label} on your own files <span aria-hidden="true">→</span></a>}
           {[webMerger, ...guides].filter(item => item.path !== guide.path).map(item => (
             <a href={item.path}>{item.label} <span aria-hidden="true">→</span></a>
           ))}

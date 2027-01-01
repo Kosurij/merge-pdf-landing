@@ -8,8 +8,8 @@ const tool = '/tools/merge-pdf/'
 const guides = ['/guides/add-pages-to-pdf/', '/guides/split-pdf/', '/guides/extract-pages-from-pdf/']
 const hub = '/tools/'
 const split = '/tools/split-pdf/'
-const samples = ['/tools/extract-pdf-pages/', '/tools/combine-pdf-and-jpg/', '/tools/webp-to-pdf/']
-const tools = [tool, split, ...samples]
+const addedTools = ['/tools/extract-pdf-pages/', '/tools/combine-pdf-and-jpg/', '/tools/webp-to-pdf/']
+const tools = [tool, split, ...addedTools]
 const indexed = ['/', '/demo/', '/company/', '/company/about/', '/company/contact/', '/legal/', '/legal/terms/', '/legal/privacy/', '/legal/refund/', hub, ...tools, ...guides]
 const hidden = ['/welcome/', '/uninstall/']
 const read = file => readFileSync('dist' + file, 'utf8')
@@ -122,6 +122,18 @@ test('public URLs agree across robots, sitemap, llms, metadata and social cards'
   assert.match(robots, /^Allow: \/$/m)
   assert.doesNotMatch(robots, /^Disallow:/m)
   const llms = read('/llms.txt')
+  assert.match(llms, /^# Combine PDF\n\n> .{1,199}\n/)
+  assert.doesNotMatch(llms, /sample files|sample documents|Interactive examples/)
+  assert.match(llms, /no daily quota/)
+  for (const [, href] of llms.matchAll(/^- \[.+?\]\((.+?)\)/gm)) {
+    const url = new URL(href)
+    if (url.origin !== origin) {
+      assert.equal(url.hostname, 'chromewebstore.google.com')
+      continue
+    }
+    assert.ok(indexed.includes(url.pathname), href)
+    if (url.hash) assert.ok(pages.get(url.pathname).getElementById(url.hash.slice(1)), href)
+  }
   for (const path of indexed) assert.ok(llms.includes('(' + origin + path + ')'), path)
   for (const path of hidden) assert.ok(!llms.includes(origin + path), path)
   const seen = new Set()
@@ -154,8 +166,8 @@ test('the free app has its own instructions, safe file picker and install paths'
   assert.ok(doc.querySelector('.ym-hide-content input[type=file][multiple][accept*="application/pdf"]'))
   assert.equal(doc.querySelector('form, iframe'), null)
   for (const [path, page] of pages) {
-    if (path !== tool && path !== split) assert.equal(page.querySelector('input[type=file]'), null)
-    assert.doesNotMatch(read(path + 'index.html'), /(merge|split)\.worker-.*\.js/)
+    if (!tools.includes(path)) assert.equal(page.querySelector('input[type=file]'), null)
+    assert.doesNotMatch(read(path + 'index.html'), /\.worker-.*\.js/)
   }
   const limits = doc.querySelector('#limit')
   assert.match(text(limits.querySelector('p')), /two PDFs/)
@@ -166,7 +178,7 @@ test('the free app has its own instructions, safe file picker and install paths'
 
 test('guide and tool links, breadcrumbs, schema and campaigns match the actual content', () => {
   const campaigns = ['merge_pdf', 'add_pages', 'split_pdf', 'extract_pages', 'tool_split_pdf', 'tool_extract_pages', 'tool_combine_pdf_jpg', 'tool_webp_to_pdf']
-  for (const [i, path] of [tool, ...guides, split, ...samples].entries()) {
+  for (const [i, path] of [tool, ...guides, split, ...addedTools].entries()) {
     const doc = pages.get(path)
     const howTo = graph(doc).find(n => n['@type'] === 'HowTo')
     assert.equal(howTo.name, text(doc.querySelector('#instructions h2')))
@@ -195,7 +207,7 @@ test('guide and tool links, breadcrumbs, schema and campaigns match the actual c
   }
 })
 
-test('the catalog describes exactly the five tools and separates examples from web apps', () => {
+test('the catalog groups five web tools by task and keeps optional examples below the picker', () => {
   const catalog = pages.get(hub)
   const list = graph(catalog).find(node => node['@type'] === 'ItemList')
   assert.equal(graph(catalog).find(node => node['@type'] === 'CollectionPage').mainEntity['@id'], list['@id'])
@@ -209,29 +221,45 @@ test('the catalog describes exactly the five tools and separates examples from w
     if (doc.querySelector('.navbar')) assert.ok(doc.querySelector('#main-nav a[href="/tools/"]'), path)
     if (!hidden.includes(path)) for (const route of tools) assert.ok(doc.querySelector('footer a[href="' + route + '"]'))
   }
-  for (const path of samples) {
+  for (const path of addedTools) {
     const doc = pages.get(path)
-    assert.equal(graph(doc).some(node => node['@type'] === 'WebApplication'), false)
-    assert.match(text(doc.querySelector('.lead')), /sample/)
+    assert.ok(doc.querySelector('details .example'))
+    assert.doesNotMatch(text(doc.querySelector('.lead')), /sample/)
+    assert.match(text(doc.querySelector('.lead')), /free/)
     assert.doesNotMatch(text(doc.querySelector('h1')), /[a-z](?:PDF|WebP)|pagesfrom/)
   }
 })
 
-test('only Merge and Split accept personal files and defer worker and demo requests', () => {
-  for (const path of [tool, split]) {
+test('all five tools use local pickers and defer worker and demo requests', () => {
+  const formats = ['application/pdf', 'application/pdf', 'application/pdf', 'image/jpeg', 'image/webp']
+  for (const [i, path] of tools.entries()) {
     const doc = pages.get(path)
     const app = graph(doc).find(n => n['@type'] === 'WebApplication')
     assert.equal(app.name, text(doc.querySelector('h1')))
     assert.equal(app.offers.price, 0)
     assert.equal(app.url, origin + path)
     const file = doc.querySelector('.ym-hide-content input[type=file]')
-    assert.equal(file.hasAttribute('multiple'), path === tool)
+    assert.equal(file.hasAttribute('multiple'), path === tool || path === '/tools/combine-pdf-and-jpg/')
+    assert.ok(file.getAttribute('accept').split(',').includes(formats[i]))
+    assert.equal(app['@id'], origin + path + '#' + doc.querySelector('[data-pdf-tool]').id)
+    const webPage = graph(doc).find(n => n['@type'] === 'WebPage')
+    assert.equal(webPage.mainEntity['@id'], app['@id'])
+    assert.equal(app.mainEntityOfPage['@id'], webPage['@id'])
+    assert.equal(app.description, doc.querySelector('meta[name=description]').content)
+    assert.equal(app.isAccessibleForFree, true)
+    assert.ok(app.featureList.includes('On-device processing'))
+    assert.ok(read('/llms.txt').includes('(' + app.url + ') — ' + app.description))
+    const how = graph(doc).find(n => n['@type'] === 'HowTo')
+    assert.equal(how.about['@id'], app['@id'])
+    assert.equal(app.softwareHelp['@id'], how['@id'])
+    assert.equal(how.tool.name, app.name)
+    assert.equal(how.tool.url, app.url)
     assert.ok(doc.querySelector('#limit [data-placement=limit]'))
     assert.ok(doc.querySelector('#promotion [data-placement=result]'))
     assert.equal(doc.querySelector('form, iframe, video[src], source[src]'), null)
     const demo = doc.querySelector('video[muted][playsinline][preload=none]')
     assert.ok(existsSync('dist' + demo.dataset.src))
-    assert.doesNotMatch(read(path + 'index.html'), /(merge|split)\.worker-/)
+    assert.doesNotMatch(read(path + 'index.html'), /\.worker-/)
   }
 })
 

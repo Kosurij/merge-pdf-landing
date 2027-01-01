@@ -111,8 +111,15 @@ test('preview builds stay silent and blocked storage does not break tracking', a
 })
 
 test('each local tool excludes replay and attributes the install prompt without including file data', async () => {
-  for (const path of ['/tools/merge-pdf/', '/tools/merge-pdf', '/tools/merge-pdf/index.html', '/tools/split-pdf/', '/tools/split-pdf', '/tools/split-pdf/index.html']) {
-    const source = path.includes('split') ? 'tool_split_pdf' : 'merge_pdf'
+  const sources = {
+    'merge-pdf': 'merge_pdf',
+    'split-pdf': 'tool_split_pdf',
+    'extract-pdf-pages': 'tool_extract_pages',
+    'combine-pdf-and-jpg': 'tool_combine_pdf_jpg',
+    'webp-to-pdf': 'tool_webp_to_pdf',
+  }
+  for (const [slug, source] of Object.entries(sources)) for (const ending of ['/', '', '/index.html']) {
+    const path = '/tools/' + slug + ending
     memory.clear()
     const tool = await open(path + '?file=private.pdf')
     const init = window.ym.a[0][2]

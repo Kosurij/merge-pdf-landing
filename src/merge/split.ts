@@ -1,18 +1,11 @@
 import { Zip, ZipPassThrough } from 'fflate'
 import { PDFDocument } from 'pdf-lib'
-import { readPDF, type SourceError } from './source.ts'
+import type { SourceError } from './source.ts'
 
 export type SplitResult =
   | { count: number }
   | { zip: Blob; parts: number }
   | { error: SourceError | 'count' | 'short' | 'interval' | 'tooLarge' }
-
-export async function openSingle(files: File[]) {
-  if (files.length !== 1) return 'count'
-  const pdf = await readPDF(files[0])
-  if (typeof pdf !== 'string' && pdf.getPageCount() < 2) return 'short'
-  return pdf
-}
 
 export async function split(pdf: PDFDocument, interval: number): Promise<SplitResult> {
   const total = pdf.getPageCount()

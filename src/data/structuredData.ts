@@ -1,5 +1,7 @@
 import logo from '../assets/logo.png'
-import { directory, samples, webSplitter } from './tools'
+import panel from '../assets/guides/side-panel.webp'
+import { picker } from './picker'
+import { directory, additionalTools, webSplitter } from './tools'
 import { company, demo, parentSection, sections } from './sections'
 import { faqs, operatorName, plans, postalAddress, steps, storeUrl, supportEmail } from './product'
 import { guides, workflows, webMerger } from './workflows'
@@ -25,9 +27,9 @@ export function socialPreview(path: string) {
     return { image: siteUrl + 'social/demo.png', imageAlt: 'Combine PDF — How it works.' }
   }
   if (path === directory.path) {
-    return { image: siteUrl + 'social/tools.png', imageAlt: 'PDF tools for Chrome. Merge or split PDFs, or explore sample files.' }
+    return { image: siteUrl + 'social/tools.png', imageAlt: 'Five free tools to merge, split and extract PDF pages or convert images on your device.' }
   }
-  const tool = [webSplitter, ...samples].find(item => item.path === path)
+  const tool = [webSplitter, ...additionalTools].find(item => item.path === path)
   if (tool) {
     return { image: siteUrl + 'social/tool-' + path.split('/')[2] + '.png', imageAlt: tool.label + '. ' + tool.summary }
   }
@@ -35,7 +37,7 @@ export function socialPreview(path: string) {
   if (workflow) {
     return {
       image: new URL('/social/' + path.split('/')[2] + '.png', siteUrl).href,
-      imageAlt: workflow === webMerger ? 'Combine two PDFs online for free in your browser.' : workflow.heading + ' with Combine PDF.',
+      imageAlt: workflow === webMerger ? 'Merge two PDF files online for free in your browser.' : workflow.heading + ' with Combine PDF.',
     }
   }
   return {
@@ -50,12 +52,12 @@ export function structuredData(url: string, title: string, description: string) 
   const section = sections.find(item => item.path === path)
   const parent = parentSection(path)
   const isDemo = path === demo.path
-  const app = [webMerger, webSplitter].find(item => item.path === path)
+  const app = [webMerger, webSplitter, ...additionalTools].find(item => item.path === path)
   const guide = guides.find(item => item.path === path)
-  const workflow = app ?? guide ?? samples.find(item => item.path === path)
+  const workflow = app ?? guide
   const label = section?.label ?? workflow?.label ?? parent?.pages.find(page => page.path === path)?.label
     ?? (isDemo ? demo.label : title.split(' | ')[0])
-  const appId = url + (app === webSplitter ? '#splitter' : '#merger')
+  const appId = app && url + '#' + picker[app.key].id
   const mainEntity = isHome ? software
     : isDemo ? { '@id': url + '#video' }
     : section ? { '@id': url + '#items' }
@@ -72,8 +74,11 @@ export function structuredData(url: string, title: string, description: string) 
       },
       {
         '@type': 'Organization', ...publisher, name: operatorName, legalName: operatorName,
+        url: siteUrl + 'company/about/',
+        description: 'Kobaltstack LLC develops the Combine PDF Chrome extension and its browser-based PDF tools.',
+        knowsAbout: ['PDF merging', 'PDF page extraction', 'Image to PDF conversion'],
         address: { '@type': 'PostalAddress', ...postalAddress },
-        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail, url: siteUrl + 'company/contact/' },
       },
       {
         '@type': pageType(path), '@id': url + '#webpage', url, name: title, description, image,
@@ -87,6 +92,8 @@ export function structuredData(url: string, title: string, description: string) 
           '@type': 'SoftwareApplication', ...software, name: 'Combine PDF', description, url, publisher,
           applicationCategory: 'UtilitiesApplication', operatingSystem: ['Windows', 'macOS', 'ChromeOS', 'Linux'],
           softwareRequirements: 'Google Chrome on desktop', image: new URL(logo.src, siteUrl).href,
+          sameAs: [storeUrl], screenshot: new URL(panel.src, siteUrl).href,
+          mainEntityOfPage: { '@id': url + '#webpage' },
           downloadUrl: storeUrl, installUrl: storeUrl, softwareHelp: { '@type': 'WebPageElement', '@id': url + '#support', url: url + '#support' },
           featureList: ['Quick Merge', 'Organize Pages', 'Rotate and remove pages', 'Convert JPG, PNG and WebP to PDF', 'Extract selected pages', 'Split PDFs into a ZIP archive', 'Local PDF processing'],
           offers: plans.map(plan => ({
@@ -119,16 +126,19 @@ export function structuredData(url: string, title: string, description: string) 
       }] : []),
       ...(app ? [{
         '@type': 'WebApplication', '@id': appId, name: app.heading, url, description, publisher, image,
-        applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'JavaScript and Web Workers',
+        applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en',
+        mainEntityOfPage: { '@id': url + '#webpage' }, softwareHelp: { '@id': url + '#instructions' },
+        browserRequirements: app.key === 'combine' || app.key === 'convert'
+          ? 'JavaScript, Web Workers, createImageBitmap and OffscreenCanvas'
+          : 'JavaScript and Web Workers',
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url },
-        featureList: app === webSplitter
-          ? ['Split one PDF at regular intervals', 'Preview page ranges', 'Download a ZIP of PDFs', 'On-device processing']
-          : ['Combine two complete PDF files', 'Swap file order', 'Download one PDF', 'On-device processing'],
+        featureList: [...app.features, 'On-device processing'],
       }] : []),
       ...(isHome || workflow ? [{
         '@type': 'HowTo', '@id': url + (isHome ? '#how-it-works' : '#instructions'),
         name: workflow?.howTo ?? 'How to combine PDF files in Chrome', inLanguage: 'en', publisher,
         isPartOf: { '@id': url + '#webpage' },
+        about: app ? { '@id': appId } : software,
         image: guide ? new URL(guide.image.src, siteUrl).href : image,
         tool: { '@type': 'HowToTool', name: app?.heading ?? 'Combine PDF for Chrome', url: app ? url : siteUrl },
         step: (workflow?.steps ?? steps).map((step, index) => ({
