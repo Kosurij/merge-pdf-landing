@@ -2,10 +2,15 @@
 import Layout from './Layout.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
 import WorkflowSteps from '../components/WorkflowSteps.astro'
-import type { webMerger } from '../data/workflows'
 
 interface Props {
-  tool: Pick<typeof webMerger, 'title' | 'description' | 'label' | 'howTo'> & { steps: Readonly<typeof webMerger.steps> }
+  tool: {
+    title: string
+    description: string
+    label: string
+    howTo: string
+    steps: readonly { title: string; description: string }[]
+  }
   intro: string
 }
 const { tool, intro } = Astro.props

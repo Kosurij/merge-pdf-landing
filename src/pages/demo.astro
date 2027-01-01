@@ -3,32 +3,34 @@ import Layout from '../layouts/Layout.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
 import InstallButton from '../components/InstallButton.astro'
 import WorkflowSteps from '../components/WorkflowSteps.astro'
-import { demo } from '../data/sections'
-import { steps } from '../data/product'
+import { pageText } from '../i18n/messages'
+import { siteSections } from '../data/sections'
+const { locale, steps, meta, ui, copy, link } = pageText(Astro.url.pathname)
+const { demo } = siteSections(locale)
 ---
 <Layout title={demo.title} description={demo.description}>
   <main class="wrap">
     <header>
-      <p>Video demo · <time datetime={'PT' + demo.seconds + 'S'}>0:{demo.seconds}</time></p>
+      <p>{ui.demoLabel} · <time datetime={'PT' + demo.seconds + 'S'}>0:{demo.seconds}</time></p>
       <h1>{demo.heading}</h1>
     </header>
     <div class="columns">
       <figure>
-        <a id="video" href={demo.watchUrl} data-embed={demo.embedUrl} aria-label="Play the 44-second Combine PDF tutorial on YouTube">
-          <img src={demo.thumbnail} alt="Combine PDF — How it works" width="1280" height="720"/>
+        <a id="video" href={demo.watchUrl} data-embed={demo.embedUrl} aria-label={ui.play + ' · ' + demo.heading} data-heading={demo.heading}>
+          <img src={demo.thumbnail} alt={demo.heading} width="1280" height="720"/>
           <span aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6 3l15 9-15 9Z"/></svg>
-            Play video
+            {ui.play}
           </span>
         </a>
-        <figcaption><a href={demo.watchUrl} target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+        <figcaption><a href={demo.watchUrl} target="_blank" rel="noopener">{ui.youtube} ↗</a>{locale !== 'en' && ' · ' + meta.videoLanguage}</figcaption>
       </figure>
       <section>
-        <h2>Try it in Chrome</h2>
+        <h2>{ui.tryChrome}</h2>
         <WorkflowSteps steps={steps} stacked />
         <div class="actions">
           <InstallButton placement="video" compact />
-          <a href="/tools/merge-pdf/">Merge two PDFs online</a>
+          <a href={link('/tools/merge-pdf/')}>{copy.freeMerge}</a>
         </div>
       </section>
     </div>
@@ -46,7 +48,7 @@ import { steps } from '../data/product'
     player.allow = 'autoplay; encrypted-media; picture-in-picture'
     player.allowFullscreen = true
     player.referrerPolicy = 'strict-origin-when-cross-origin'
-    player.title = 'How to combine PDF files in Chrome'
+    player.title = clip.dataset.heading!
     clip.replaceWith(player)
     player.focus()
     track('video_click')

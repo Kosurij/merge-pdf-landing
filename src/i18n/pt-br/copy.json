@@ -1,0 +1,108 @@
+{
+  "hero": "Junte vários PDFs",
+  "accent": "no Chrome",
+  "intro": "Junte PDFs e imagens em um só documento. Mude a ordem das páginas, gire ou exclua páginas no Chrome. Os arquivos ficam no seu dispositivo.",
+  "pricingIntro": "Onde está disponível, o plano grátis inclui {count} exportações. Todos os planos pagos permitem salvar PDFs sem limite.",
+  "seePlans": "Ver planos da extensão",
+  "freeMerge": "Juntar dois PDFs grátis",
+  "twoOnly": "Só tem dois PDFs?",
+  "allSeven": "Conhecer as sete ferramentas grátis",
+  "faqTitle": "Perguntas frequentes",
+  "support": "Ainda tem dúvidas?",
+  "contact": "Falar com o suporte",
+  "cta": "Junte seus arquivos no Chrome",
+  "monthly": "Mensal",
+  "month": "mês",
+  "monthlyBilling": "Renovação mensal",
+  "yearly": "Anual",
+  "year": "ano",
+  "yearlyBilling": "Renovação anual",
+  "lifetime": "Vitalício",
+  "once": "Pagamento único",
+  "usd": "Preços em dólares americanos. Escolha um plano na extensão.",
+  "howTitle": "Como juntar arquivos PDF no Chrome",
+  "panelAlt": "Painel lateral com um relatório de despesas, dois recibos e os botões Organizar páginas e União rápida",
+  "toolsIntro": "Seus arquivos são processados no navegador. Os limites valem por operação. Você pode recomeçar de graça quantas vezes quiser por dia, sem cadastro nem envio de arquivos.",
+  "extensionTitle": "Trabalhe com vários arquivos no Chrome",
+  "extensionText": "Organize páginas, junte fotos e PDFs ou escolha onde dividir o documento com a extensão.",
+  "footer": "Junte PDFs e imagens, organize as páginas e salve o documento no Chrome.",
+  "localProcessing": "Processamento no dispositivo",
+  "organization": "A Kobaltstack LLC desenvolve a extensão Combine PDF para Chrome e as ferramentas de PDF para o navegador.",
+  "aboutHeading": "Sobre o Combine PDF",
+  "maker": "A Kobaltstack LLC desenvolve o Combine PDF, uma extensão que junta documentos e imagens em um único PDF. Ela abre no painel lateral do Chrome para você organizar os arquivos sem perder de vista a aba atual.",
+  "receiptHeading": "Um relatório com todos os recibos",
+  "receiptText": "Imagine um relatório de despesas em PDF e duas fotos de recibos no celular. Passe as fotos para o computador e abra os três arquivos juntos. Arraste cada recibo para perto da página correspondente e gire as fotos de lado.",
+  "receiptLink": "Ver exemplo com recibos",
+  "webHeading": "O que dá para fazer no site",
+  "webText": "Junte dois PDFs, divida um PDF, extraia até duas páginas, combine um PDF com um JPG ou converta uma imagem JPG, PNG ou WebP. Os limites valem por operação.",
+  "larger": "Na extensão você pode trabalhar com mais arquivos, editar páginas e escolher os pontos de divisão.",
+  "documentHeading": "Onde ficam seus documentos",
+  "documentText": "As ferramentas usam a memória do navegador. A extensão mantém cópias locais para você continuar a edição mais tarde.",
+  "contactHeading": "Fale com o Combine PDF",
+  "contactIntro": "Se precisar de ajuda com a extensão ou as ferramentas da web, escreva para",
+  "helpHeading": "Ajuda com um PDF",
+  "helpText": "Informe a ferramenta usada, a versão do navegador e a etapa em que surgiu o problema. Inclua a mensagem de erro exata. Não envie documentos privados ou nomes de arquivos que identifiquem você.",
+  "payHeading": "Pagamentos e acesso",
+  "payText": "Informe o e-mail usado na compra e a data aproximada do pagamento. Para pedir um reembolso, explique o motivo. Não envie senhas nem números de cartão.",
+  "companyAddress": "Endereço da empresa",
+  "welcome": "Boas-vindas ao Combine PDF",
+  "welcomeIntro": "A extensão está instalada. Abra pela barra do Chrome para juntar os primeiros arquivos.",
+  "chromeExtensions": "Extensões",
+  "pinHeading": "Fixe a extensão",
+  "pinText": "Clique no ícone de quebra-cabeça no canto superior direito do Chrome. Em Extensões, clique no alfinete ao lado de Combine PDF.",
+  "pinAlt": "Barra do Chrome com o quebra-cabeça e o alfinete ao lado de Combine PDF",
+  "startHeading": "Junte seus primeiros arquivos",
+  "startText": "Clique no ícone azul do Combine PDF. Arraste dois arquivos para o painel, organize e escolha “União rápida”. Para ver a prévia, use “Organizar páginas”, “Unir” e “Baixar”.",
+  "startAlt": "Ícone fixado ao lado de Extensões",
+  "uninstall": "Opinião sobre a desinstalação",
+  "feedback": "Conte como foi usar o Combine PDF depois de desinstalar a extensão.",
+  "guideLabel": "Guias do Chrome",
+  "unlimited": "Salve PDFs sem limite",
+  "software": "Extensão do Chrome",
+  "desktop": "Chrome para computador",
+  "extensionFeatures": ["União rápida", "Organizar páginas", "Girar e remover páginas", "Converter JPG, PNG e WebP para PDF", "Extrair páginas selecionadas", "Dividir um PDF e salvar as partes em um ZIP", "Processar PDFs no dispositivo"],
+  "steps": [
+    {
+      "title": "Adicione os arquivos",
+      "description": "Abra o Combine PDF na barra do Chrome. Arraste os PDFs para o painel lateral ou clique em “Adicionar arquivos”. Para incluir uma foto, selecione “Tentar converter” se essa opção aparecer."
+    },
+    {
+      "title": "Defina a ordem",
+      "description": "Arraste os arquivos para a ordem de leitura. Em uma prestação de contas, comece pelo relatório e coloque os recibos na mesma ordem das despesas."
+    },
+    {
+      "title": "Salve um único PDF",
+      "description": "Use “União rápida” para salvar todas as páginas. Para mover ou excluir páginas antes de salvar, escolha “Organizar páginas”, clique em “Unir”, confira a prévia e clique em “Baixar”."
+    }
+  ],
+  "faqs": [
+    {
+      "title": "Posso juntar PDFs sem enviar os arquivos para um servidor?",
+      "description": "Sim. A extensão processa os PDFs e as imagens no seu dispositivo. O conteúdo não é enviado para juntar, dividir ou converter arquivos. A verificação de acesso, os pagamentos e a análise de uso podem precisar de internet."
+    },
+    {
+      "title": "Posso juntar dois PDFs sem instalar a extensão?",
+      "description": "Sim. A ferramenta grátis junta dois PDFs completos no navegador. Para três ou mais arquivos ou para reordenar páginas, use a extensão do Chrome."
+    },
+    {
+      "title": "Quantas exportações grátis a extensão oferece?",
+      "description": "Onde está disponível, o plano grátis inclui {count} exportações concluídas. Você pode ver a prévia e reordenar as páginas antes de baixar. Depois, escolha o plano mensal, anual ou vitalício."
+    },
+    {
+      "title": "Dá para juntar só algumas páginas de dois PDFs?",
+      "description": "Sim. Adicione os dois arquivos, abra “Organizar páginas” e escolha “Extrair páginas”. Marque as páginas e clique em “Extrair”. Para obter um único arquivo, deixe “PDFs separados” desativado."
+    },
+    {
+      "title": "Quais imagens posso adicionar?",
+      "description": "Cada imagem JPG, PNG ou WebP vira uma página. Você pode misturar fotos e PDFs ou criar um PDF só com imagens."
+    },
+    {
+      "title": "Posso usar no Mac ou Chromebook?",
+      "description": "Sim. Use o Chrome para computador no macOS, ChromeOS, Windows ou Linux. No celular, use as ferramentas grátis no navegador."
+    },
+    {
+      "title": "Meus arquivos originais mudam?",
+      "description": "Não. A extensão salva um novo PDF ou ZIP. Mesmo que você exclua, gire ou mova páginas, os originais ficam intactos."
+    }
+  ]
+}

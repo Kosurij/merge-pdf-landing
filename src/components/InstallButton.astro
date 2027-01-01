@@ -1,14 +1,16 @@
 ---
+import { pageText } from '../i18n/messages'
 import ChromeIcon from '../assets/chrome.svg'
 import { storeLink } from '../data/store'
 import type { Placement } from '../data/paths'
 
 interface Props { placement: Placement; compact?: boolean }
+const { ui } = pageText(Astro.url.pathname)
 const { placement, compact } = Astro.props
 ---
 <a href={storeLink(placement, Astro.url.pathname)} target="_blank" rel="noopener" class:list={['install', { compact }]} data-placement={placement}>
   <ChromeIcon viewBox="0 0 24 24" />
-  <span class="desktop">Add to Chrome</span><span class="mobile">Chrome Web Store</span>
+  <span class="desktop">{ui.install}</span><span class="mobile">{ui.store}</span>
 </a>
 
 <style>

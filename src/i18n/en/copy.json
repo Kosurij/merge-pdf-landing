@@ -1,0 +1,108 @@
+{
+  "hero": "Combine PDF",
+  "accent": "files in Chrome",
+  "intro": "Merge PDFs and images into one document. Reorder, rotate or remove pages in Chrome. Your files stay on your device.",
+  "pricingIntro": "Where the free plan applies, you get {count} exports. All paid plans include unlimited PDF saves.",
+  "seePlans": "View extension plans",
+  "freeMerge": "Merge two PDFs online",
+  "twoOnly": "Only two PDFs?",
+  "allSeven": "Try all seven free PDF tools",
+  "faqTitle": "Frequently asked questions",
+  "support": "Still have questions?",
+  "contact": "Contact support",
+  "cta": "Combine your files in Chrome",
+  "monthly": "Monthly",
+  "month": "month",
+  "monthlyBilling": "Renews monthly",
+  "yearly": "Yearly",
+  "year": "year",
+  "yearlyBilling": "Renews annually",
+  "lifetime": "Lifetime",
+  "once": "One payment",
+  "usd": "Prices in USD. Choose a plan inside the extension.",
+  "howTitle": "How to combine PDF files in Chrome",
+  "panelAlt": "Combine PDF side panel with an expense report, two receipts and the Organize Pages and Quick Merge buttons",
+  "toolsIntro": "Work with your own files in your browser. Each limit applies to one operation. You can start over for free without signing up or uploading files.",
+  "extensionTitle": "Work with all your files in Chrome",
+  "extensionText": "Organize pages, combine photos and PDFs, or set custom breaks in the extension.",
+  "footer": "Merge PDFs and images, change page order and save your document in Chrome.",
+  "localProcessing": "On-device processing",
+  "organization": "Kobaltstack LLC develops the Combine PDF Chrome extension and its browser-based PDF tools.",
+  "aboutHeading": "About Combine PDF",
+  "maker": "Kobaltstack LLC makes Combine PDF, a Chrome extension for turning separate documents and images into a single PDF. The extension opens in Chrome’s side panel, so you can keep the tab you’re working in visible while you put your files in order.",
+  "receiptHeading": "From a few receipts to one report",
+  "receiptText": "An expense claim might start with a PDF from your accounting software and two photos on your phone. Once the photos are on your computer, open them alongside the report. Drag each receipt next to the page that mentions it and rotate any sideways scans.",
+  "receiptLink": "See the receipt example",
+  "webHeading": "What you can do on the website",
+  "webText": "Merge two PDFs, split one document, extract up to two pages, combine one PDF with one JPG, or convert one JPG, PNG or WebP image. The limits apply to each operation.",
+  "larger": "The Chrome extension handles larger batches, individual page editing and custom breaks.",
+  "documentHeading": "Where your documents go",
+  "documentText": "The web tools process files in browser memory. The extension keeps local working copies so you can resume an editing session.",
+  "contactHeading": "Contact Combine PDF",
+  "contactIntro": "For help with the Chrome extension or the web tools, email",
+  "helpHeading": "Help with a PDF",
+  "helpText": "Tell us which tool you used, your browser version and the step where you got stuck. Include the exact error message if you saw one. Leave private documents and any identifying file names out of your email.",
+  "payHeading": "Payments and access",
+  "payText": "Include the email address you used at checkout and the approximate payment date. For a refund, tell us why you’re requesting it. Please leave out passwords and card numbers.",
+  "companyAddress": "Company address",
+  "welcome": "Welcome to Combine PDF",
+  "welcomeIntro": "Your extension is installed. Open it from the Chrome toolbar to merge your first files.",
+  "chromeExtensions": "Extensions",
+  "pinHeading": "Pin the extension",
+  "pinText": "Click the puzzle piece in the top right of Chrome. Find Combine PDF in the Extensions menu and click the pin beside it.",
+  "pinAlt": "Chrome toolbar with the Extensions puzzle piece and the pin next to Combine PDF highlighted",
+  "startHeading": "Merge your first two files",
+  "startText": "Click the blue Combine PDF icon. Drag two files into the side panel, put them in order and choose Quick Merge to save the result. For a preview first, choose Organize Pages, then Merge and Download.",
+  "startAlt": "Pinned Combine PDF icon next to the Extensions button",
+  "uninstall": "Uninstall feedback",
+  "feedback": "Share your feedback after uninstalling the Combine PDF extension.",
+  "guideLabel": "Chrome guides",
+  "unlimited": "Unlimited PDF saves",
+  "software": "Chrome extension",
+  "desktop": "Desktop Chrome",
+  "extensionFeatures": ["Quick Merge", "Organize Pages", "Rotate and remove pages", "Convert JPG, PNG and WebP to PDF", "Extract selected pages", "Split PDFs into a ZIP archive", "Local PDF processing"],
+  "steps": [
+    {
+      "title": "Add your files",
+      "description": "Open Combine PDF from the Chrome toolbar. Drop your PDFs into the side panel or click Add Files. To include a photo, choose Try converting if prompted."
+    },
+    {
+      "title": "Put them in order",
+      "description": "Drag the files into reading order. For an expense claim, start with the report and put the receipts in the same order as the charges."
+    },
+    {
+      "title": "Save one PDF",
+      "description": "Choose Quick Merge to save all pages immediately. To rearrange or remove pages first, choose Organize Pages, click Merge, check the preview and click Download."
+    }
+  ],
+  "faqs": [
+    {
+      "title": "Can I combine PDF files without uploading them?",
+      "description": "Yes. The Chrome extension processes your PDFs and images on your device. It doesn’t upload their contents for merging, splitting or conversion. Access checks, payments and analytics may need an internet connection."
+    },
+    {
+      "title": "Can I merge two PDFs without installing the extension?",
+      "description": "Yes. The free web merger combines two complete PDF files in your browser. For three or more files or to rearrange individual pages, use the Chrome extension."
+    },
+    {
+      "title": "How many free exports does the extension include?",
+      "description": "Where the free plan applies, it includes {count} completed exports. You can preview and rearrange pages before downloading. After the third export, choose a monthly, yearly or lifetime plan for unlimited saves."
+    },
+    {
+      "title": "Can I combine just a few pages from two PDFs?",
+      "description": "Yes. Add both files, open Organize Pages and choose Extract pages. Check the pages you need, then click Extract. Leave Separate PDFs off if you want a single attachment."
+    },
+    {
+      "title": "Which images can I add to a PDF?",
+      "description": "JPG, PNG and WebP files each become a separate page. You can mix them with PDFs or use Convert to PDF to make a document from images alone."
+    },
+    {
+      "title": "Can I use Combine PDF on a Mac or Chromebook?",
+      "description": "Yes. Use desktop Chrome on macOS, ChromeOS, Windows or Linux. On a phone, try the free web tools in your browser."
+    },
+    {
+      "title": "Will my original documents change?",
+      "description": "No. The extension saves a new PDF or ZIP file. Removing, rotating or moving pages in the editor leaves the original files on your device unchanged."
+    }
+  ]
+}

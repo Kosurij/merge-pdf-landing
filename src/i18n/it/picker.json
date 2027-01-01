@@ -136,6 +136,7 @@
     "fallback": "Le anteprime non sono disponibili. Seleziona le pagine in base al numero.",
     "invalidJump": "Inserisci un numero di pagina intero da 1 a {total}."
   },
+  "exampleNames": {"expenses": "Spese", "supplies": "Materiale", "courier": "Corriere", "lake": "Lago", "peaks": "Cime", "valley": "Valle"},
   "examples": {
     "shape": "Formato dell’immagine di esempio",
     "landscape": "Orizzontale",

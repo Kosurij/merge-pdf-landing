@@ -1,14 +1,16 @@
 ---
 import CompanyPage from '../../layouts/CompanyPage.astro'
 import { legalAddress, supportEmail } from '../../data/product'
+import { pageText } from '../../i18n/messages'
+const { meta, copy, link } = pageText(Astro.url.pathname)
 ---
-<CompanyPage heading="Contact Combine PDF">
-  <p>For help with the Chrome extension or the web tools, email <a href={'mailto:' + supportEmail}>{supportEmail}</a>.</p>
-  <h2>Help with a PDF</h2>
-  <p>Tell us which tool you used, your browser version and the step where you got stuck. Include the exact error message if you saw one. Leave private documents and any identifying file names out of your email.</p>
-  <h2>Payments and access</h2>
-  <p>Include the email address you used at checkout and the approximate payment date. For a refund, tell us why you’re requesting it. Please leave out passwords and card numbers. <a href="/legal/refund/">Read the refund policy</a>.</p>
-  <h2>Company address</h2>
+<CompanyPage heading={copy.contactHeading}>
+  <p>{copy.contactIntro} <a href={'mailto:' + supportEmail}>{supportEmail}</a></p>
+  <h2>{copy.helpHeading}</h2>
+  <p>{copy.helpText}</p>
+  <h2>{copy.payHeading}</h2>
+  <p>{copy.payText} <a href={link('/legal/refund/')}>{meta.refund}</a></p>
+  <h2>{copy.companyAddress}</h2>
   <address>{legalAddress}</address>
-  <p><a href="/company/about/">About Combine PDF</a> · <a href="/#faq">Frequently asked questions</a></p>
+  <p><a href={link('/company/about/')}>{copy.aboutHeading}</a> · <a href={link('/#faq')}>{copy.faqTitle}</a></p>
 </CompanyPage>

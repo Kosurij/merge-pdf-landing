@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "social": "node --experimental-strip-types scripts/localized-social.mjs",
+    "test:browser": "node --experimental-strip-types scripts/check-locales.mjs",
     "preview": "astro preview",
     "type-check": "astro check",
     "lint": "astro check",
@@ -25,6 +27,8 @@
     "@types/canvas-confetti": "1.9.0",
     "@types/node": "^22.16.5",
     "linkedom": "0.18.12",
+    "playwright": "1.58.2",
+    "sharp": "0.35.6",
     "typescript": "5.9.3"
   }
 }

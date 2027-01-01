@@ -136,6 +136,7 @@
     "fallback": "Die Vorschau ist nicht verfügbar. Wähle die Seiten über ihre Nummer aus.",
     "invalidJump": "Gib eine ganze Seitenzahl zwischen 1 und {total} ein."
   },
+  "exampleNames": {"expenses": "Spesen", "supplies": "Material", "courier": "Versand", "lake": "See", "peaks": "Gipfel", "valley": "Tal"},
   "examples": {
     "shape": "Format des Beispielbilds",
     "landscape": "Querformat",

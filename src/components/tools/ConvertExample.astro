@@ -2,7 +2,8 @@
 import { scenes } from '../../data/examples'
 import { localeFromPath } from '../../i18n/locale'
 import { pickerStrings } from '../../i18n/picker'
-const { examples } = pickerStrings[localeFromPath(Astro.url.pathname)]
+const { examples, exampleNames } = pickerStrings[localeFromPath(Astro.url.pathname)]
+const names = [exampleNames.lake, exampleNames.valley, exampleNames.peaks]
 const labels = [examples.landscape, examples.portrait, examples.square]
 const descriptions = [examples.lake, examples.valley, examples.peaks]
 ---
@@ -11,11 +12,11 @@ const descriptions = [examples.lake, examples.valley, examples.peaks]
     {labels.map((label, i) => <button type="button" aria-pressed={i === 0}>{label}</button>)}
   </div>
   <div aria-live="polite">
-    {scenes.map(({ image, name, pdf }, i) => (
+    {scenes.map(({ image, pdf }, i) => (
       <figure hidden={i !== 0}>
         <div><img loading="lazy" decoding="async" src={image.src} width={image.width} height={image.height} alt={descriptions[i]} /></div>
         <figcaption>
-          <span>{name}.webp · {image.width} × {image.height} px</span>
+          <span>{names[i]}.webp · {image.width} × {image.height} px</span>
           <a href={pdf} target="_blank" rel="noopener">{examples.open} <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>

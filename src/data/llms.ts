@@ -1,31 +1,44 @@
-import { faqs, freeExports, legalAddress, plans, steps, storeUrl, supportEmail } from './product'
-import { company, demo, legal } from './sections'
-import { directory, webSplitter, additionalTools } from './tools'
-import { guides, webMerger } from './workflows'
+import { freeExports, legalAddress, storeUrl, supportEmail } from './product'
+import { siteSections } from './sections'
+import { languages, locales, translations, type Locale } from '../i18n/locale'
+import { messages } from '../i18n/messages'
+import { answerParts, articleCopy, catalog } from '../i18n/catalog'
 
+const { plans } = messages('en')
+const { company, demo, legal } = siteSections('en')
+const { directory, webMerger, webSplitter, additionalTools, guides } = catalog('en')
 const apps = [webMerger, webSplitter, ...additionalTools]
 
 function instructions(items: ReadonlyArray<{ title: string; description: string }>) {
   return items.map((step, i) => `${i + 1}. **${step.title}** — ${step.description}`)
 }
 
-function details(site: URL) {
+function details(site: URL, locale: Locale) {
+  const { link, copy, steps, faqs } = messages(locale)
+  const { directory, webMerger, webSplitter, additionalTools, guides } = catalog(locale)
+  const text = articleCopy(locale)
+  const apps = [
+    { ...webMerger, questions: text.merge.questions },
+    { ...webSplitter, questions: text.split.questions },
+    ...additionalTools,
+  ]
+  const visible = (s: string) => answerParts(s, locale).map(part => part.text).join('')
   return [
-    '## Using the web tools',
+    '## ' + (locale === 'en' ? 'Using the web tools' : directory.label),
     '',
-    ...apps.flatMap(app => [
-      `### [${app.howTo}](${new URL(app.path, site)})`,
+    ...apps.filter(app => translations(app.path).includes(locale)).flatMap(app => [
+      `### [${app.howTo}](${new URL(link(app.path), site)})`,
       '',
       ...instructions(app.steps),
       '',
-      ...('questions' in app ? app.questions.flatMap(q => [`**${q.title}** ${q.answer}`, '']) : []),
+      ...app.questions.flatMap(q => [`**${q.title}** ${visible(q.answer)}`, '']),
     ]),
-    '## Using Combine PDF in Chrome',
+    '## ' + (locale === 'en' ? 'Using Combine PDF in Chrome' : copy.howTitle),
     '',
     ...instructions(steps),
     '',
-    ...guides.flatMap(guide => [
-      `### [${guide.heading}](${new URL(guide.path, site)})`,
+    ...guides.filter(guide => translations(guide.path).includes(locale)).flatMap(guide => [
+      `### [${guide.heading}](${new URL(link(guide.path), site)})`,
       '',
       guide.intro,
       '',
@@ -35,9 +48,29 @@ function details(site: URL) {
       '',
       ...guide.variations.flatMap(item => [`**${item.title}** ${item.description}`, '']),
     ]),
-    '## Extension questions',
+    '## ' + (locale === 'en' ? 'Extension questions' : copy.faqTitle),
     '',
     ...faqs.flatMap(faq => [`**${faq.title}** ${faq.description}`, '']),
+  ]
+}
+
+function localizedPages(site: URL, locale: Locale, full: boolean) {
+  const { meta, copy, link, pricingIntro } = messages(locale)
+  const { demo, company, legal } = siteSections(locale)
+  const { directory, webMerger, webSplitter, additionalTools, guides } = catalog(locale)
+  const pages = [
+    { label: meta.homeTitle, path: '/', description: meta.description },
+    directory, webMerger, webSplitter, ...additionalTools, demo, ...guides,
+    company, ...company.pages, legal, ...legal.pages,
+  ]
+  return [
+    '## ' + languages[locale].label,
+    '',
+    copy.toolsIntro, '', pricingIntro, '',
+    ...pages.filter(page => translations(page.path).includes(locale)).map(page =>
+      `- [${page.label}](${new URL(link(page.path), site)}) — ${page.description}`),
+    '',
+    ...(full ? details(site, locale) : []),
   ]
 }
 
@@ -78,7 +111,7 @@ export function llms(site: URL, full = false) {
     '- The extension keeps working copies locally. Access checks, billing and analytics can require a network connection.',
     '- The extension runs in desktop Chrome on Windows, macOS, ChromeOS and Linux.',
     '',
-    ...(full ? details(site) : [
+    ...(full ? details(site, 'en') : [
       '## Detailed instructions',
       '',
       link('Full reference', '/llms-full.txt', 'Read step-by-step instructions for each web tool, Chrome workflows and answers to common questions.'),
@@ -96,6 +129,7 @@ export function llms(site: URL, full = false) {
     entry(legal),
     ...legal.pages.map(entry),
     '',
+    ...locales.filter(key => key !== 'en').flatMap(locale => localizedPages(site, locale, full)),
   ]
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
 }

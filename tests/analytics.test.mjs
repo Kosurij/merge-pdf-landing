@@ -1,3 +1,4 @@
+import { locales, languages, localPath } from '../src/i18n/locale.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { parseHTML } from 'linkedom'
@@ -13,8 +14,8 @@ const storage = {
 }
 const origin = 'https://combinepdf.now'
 
-async function open(path, { host = origin, id = 123, navigation = 'navigate', referrer = '', blocked = false } = {}) {
-  const { document, Element, Event } = parseHTML(`<html lang="en"><head></head><body data-counter="${id}">
+async function open(path, { lang = 'en', host = origin, id = 123, navigation = 'navigate', referrer = '', blocked = false } = {}) {
+  const { document, Element, Event } = parseHTML(`<html lang="${lang}"><head></head><body data-counter="${id}">
     <a data-placement="hero"><span>Install</span></a>
     <a data-placement="footer">Install</a>
     <a data-tutorial>Video</a>
@@ -67,16 +68,27 @@ test('only the last click gets credit, once, on a fresh external welcome navigat
   const home = await open('/')
   home.click('span')
   home.click('[data-placement="footer"]')
-  assert.deepEqual(Object.keys(JSON.parse(memory.get(key))).sort(), ['at', 'page', 'placement'])
+  assert.deepEqual(Object.keys(JSON.parse(memory.get(key))).sort(), ['at', 'locale', 'page', 'placement'])
   const params = { locale: 'en', page: 'welcome' }
   const welcome = ['welcome_open', params]
   assert.deepEqual((await open('/welcome/', { navigation: 'reload' })).goals(), [])
   assert.deepEqual((await open('/welcome/', { referrer: origin + '/' })).goals(), [welcome])
   assert.deepEqual((await open('/welcome')).goals(), [
-    welcome, ['cws_welcome_24h', { ...params, placement: 'footer', source_page: 'home' }],
+    welcome, ['cws_welcome_24h', { ...params, placement: 'footer', source_page: 'home', source_locale: 'en' }],
   ])
   assert.equal(memory.size, 0)
   assert.deepEqual((await open('/welcome/')).goals(), [welcome])
+})
+
+test('a translated welcome keeps its own language and consumes the original language once', async () => {
+  memory.clear()
+  const guide = await open('/ko/guides/split-pdf/', { lang: 'ko' })
+  guide.click('[data-placement="guide"]')
+  const welcome = await open('/pt-br/welcome/', { lang: 'pt-BR' })
+  assert.deepEqual(welcome.goals().at(-1), ['cws_welcome_24h', {
+    locale: 'pt-BR', page: 'welcome', source_page: 'split_pdf', placement: 'guide', source_locale: 'ko',
+  }])
+  assert.equal(memory.size, 0)
 })
 
 test('invalid or expired click markers never generate attributed goals', async () => {
@@ -85,6 +97,7 @@ test('invalid or expired click markers never generate attributed goals', async (
     JSON.stringify({ at: Date.now() - 86400001, placement: 'hero' }),
     JSON.stringify({ at: Date.now() + 60000, placement: 'hero' }),
     JSON.stringify({ at: Date.now(), placement: 'unknown' }),
+    JSON.stringify({ at: Date.now(), placement: 'limit', locale: 'private.pdf' }),
     JSON.stringify({ at: Date.now(), placement: 'limit', page: 'private.pdf' }),
   ]) {
     memory.set(key, raw)
@@ -120,26 +133,29 @@ test('each local tool excludes replay and attributes the install prompt without 
     'png-to-pdf': 'tool_png_to_pdf',
     'webp-to-pdf': 'tool_webp_to_pdf',
   }
-  for (const [slug, source] of Object.entries(sources)) for (const ending of ['/', '', '/index.html']) {
-    const path = '/tools/' + slug + ending
-    memory.clear()
-    const tool = await open(path + '?file=private.pdf')
-    const init = window.ym.a[0][2]
-    for (const flag of ['webvisor', 'clickmap', 'trackLinks']) assert.equal(init[flag], false)
-    const goals = ['preview_started', 'preview_succeeded', 'preview_download', 'preview_limit']
-    for (const name of goals) tool.track(name)
-    tool.click('[data-placement="limit"]')
-    const params = { locale: 'en', page: source }
-    assert.deepEqual(tool.goals(), [
-      ...goals.map(name => [name, params]),
-      ['cws_install_click', { ...params, placement: 'limit' }],
-    ])
-    const { at, ...payload } = JSON.parse(memory.get(key))
-    assert.ok(Number.isInteger(at))
-    assert.deepEqual(payload, { placement: 'limit', page: source })
-    assert.deepEqual((await open('/welcome/')).goals().at(-1), [
-      'cws_welcome_24h', { locale: 'en', page: 'welcome', placement: 'limit', source_page: source },
-    ])
+  for (const [slug, source] of Object.entries(sources)) for (const locale of locales) {
+    const lang = languages[locale].tag
+    for (const ending of ['/', '', '/index.html']) {
+      const path = '/tools/' + slug + ending
+      memory.clear()
+      const tool = await open(localPath(path, locale) + '?file=private.pdf', { lang })
+      const init = window.ym.a[0][2]
+      for (const flag of ['webvisor', 'clickmap', 'trackLinks']) assert.equal(init[flag], false)
+      const goals = ['preview_started', 'preview_succeeded', 'preview_download', 'preview_limit']
+      for (const name of goals) tool.track(name)
+      tool.click('[data-placement="limit"]')
+      const params = { locale: lang, page: source }
+      assert.deepEqual(tool.goals(), [
+        ...goals.map(name => [name, params]),
+        ['cws_install_click', { ...params, placement: 'limit' }],
+      ])
+      const { at, ...payload } = JSON.parse(memory.get(key))
+      assert.ok(Number.isInteger(at))
+      assert.deepEqual(payload, { placement: 'limit', page: source, locale: lang })
+      assert.deepEqual((await open('/welcome/')).goals().at(-1), [
+        'cws_welcome_24h', { locale: 'en', page: 'welcome', placement: 'limit', source_page: source, source_locale: lang },
+      ])
+    }
   }
 })
 

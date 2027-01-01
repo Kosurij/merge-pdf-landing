@@ -1,32 +1,35 @@
 ---
 import logo from '../assets/logo.png'
 import { legalAddress, supportEmail } from '../data/product'
-import { sections } from '../data/sections'
+import { pageText } from '../i18n/messages'
+import { siteSections } from '../data/sections'
+const { copy, ui, link, locale } = pageText(Astro.url.pathname)
+const { sections } = siteSections(locale)
 ---
 <footer>
   <div class="wrap">
     <div class="columns">
       <div>
-        <a class="brand" href="/"><img src={logo.src} width="30" height="30" alt=""> Combine PDF</a>
-        <p>Merge PDFs and images, change page order and save your document in Chrome.</p>
+        <a class="brand" href={link('/')}><img src={logo.src} width="30" height="30" alt=""> Combine PDF</a>
+        <p>{copy.footer}</p>
       </div>
-      <nav aria-label="Product">
-        <strong>Product</strong>
-        <a href="/demo/">Video demo</a>
-        <a href="/#features">Features</a>
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#pricing">Pricing</a>
-        <a href="/#faq">FAQ</a>
+      <nav aria-label={ui.product}>
+        <strong>{ui.product}</strong>
+        <a href={link('/demo/')}>{ui.demoLabel}</a>
+        <a href={link('/#features')}>{ui.features}</a>
+        <a href={link('/#how-it-works')}>{ui.how}</a>
+        <a href={link('/#pricing')}>{ui.pricing}</a>
+        <a href={link('/#faq')}>{ui.faq}</a>
       </nav>
       {sections.map(section => (
         <nav aria-label={section.label}>
-          <strong><a href={section.path}>{section.label}</a></strong>
-          {section.pages.map(page => <a href={page.path}>{page.label}</a>)}
+          <strong><a href={link(section.path)}>{section.label}</a></strong>
+          {section.pages.map(page => <a href={link(page.path)}>{page.label}</a>)}
         </nav>
       ))}
     </div>
     <div class="bottom">
-      <p>© {new Date().getFullYear()} Combine PDF. All rights reserved.</p>
+      <p>© {new Date().getFullYear()} Combine PDF. {ui.rights}</p>
       <address>{legalAddress}<br/><a href={'mailto:' + supportEmail}>{supportEmail}</a></address>
     </div>
   </div>

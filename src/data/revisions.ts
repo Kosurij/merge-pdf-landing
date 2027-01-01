@@ -1,3 +1,4 @@
+import { localeFromPath } from '../i18n/locale'
 import { landingPage, type landingPages } from './paths'
 
 // Editorial dates survive shallow checkouts and rebuilds that only change assets.
@@ -30,5 +31,5 @@ const revised: Record<Page, string> = {
 export function dateModified(path: string) {
   const page = landingPage(path)
   if (!page) throw new Error('Missing public route for ' + path)
-  return revised[page]
+  return localeFromPath(path) === 'en' ? revised[page] : launch
 }

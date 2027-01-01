@@ -4,22 +4,23 @@ import { localeFromPath } from '../../i18n/locale'
 import { pickerStrings } from '../../i18n/picker'
 import { fill } from '../../i18n/pickerText'
 const locale = localeFromPath(Astro.url.pathname)
-const { examples } = pickerStrings[locale]
+const { examples, exampleNames } = pickerStrings[locale]
 const keys = ['expenses', 'courier', 'supplies'] as const
+const items = files.map((file, i) => ({ ...file, name: exampleNames[keys[i]] + file.name.slice(file.name.lastIndexOf('.')) }))
 ---
 <ol aria-label={examples.order} id="order">
-  {files.map(({ thumb, name }, i) => (
+  {items.map(({ thumb, name }, i) => (
     <li data-name={name}>
       <img loading="lazy" decoding="async" src={locale === 'en' ? thumb.src : `/examples/${locale}/${keys[i]}.webp`} width={thumb.width} height={thumb.height} alt={examples[keys[i]]} />
       <b>{name}</b>
       <div>
         <button type="button" aria-label={fill(examples.earlier, { name })} disabled={!i}>←</button>
-        <button type="button" aria-label={fill(examples.later, { name })} disabled={i === files.length - 1}>→</button>
+        <button type="button" aria-label={fill(examples.later, { name })} disabled={i === items.length - 1}>→</button>
       </div>
     </li>
   ))}
 </ol>
-<p id="order-result" role="status">{files.map(file => file.name).join(' → ')}</p>
+<p id="order-result" role="status">{items.map(file => file.name).join(' → ')}</p>
 <script>
   const list = document.querySelector<HTMLOListElement>('#order')
   list?.addEventListener('click', event => {

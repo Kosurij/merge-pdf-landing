@@ -1,13 +1,15 @@
 ---
-import { faqs } from '../data/product'
+import { pageText } from '../i18n/messages'
+
 import { mergerPath } from '../data/paths'
 import Arrow from '../assets/arrow.svg'
+const { faqs, copy, link } = pageText(Astro.url.pathname)
 ---
-{faqs.map(item => (
+{faqs.map((item, index) => (
   <details>
     <summary>{item.title}<Arrow aria-hidden="true" /></summary>
     <p>{item.description}</p>
-    {item.link && <a href={mergerPath}>Merge two PDFs online →</a>}
+    {index === 1 && <a href={link(mergerPath)}>{copy.freeMerge} →</a>}
   </details>
 ))}
 

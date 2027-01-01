@@ -1,22 +1,24 @@
 ---
+import { pageText } from '../i18n/messages'
 import Layout from '../layouts/Layout.astro'
 import PuzzleIcon from '../assets/puzzle.svg'
 import logo from '../assets/logo.png'
+const { copy } = pageText(Astro.url.pathname)
 ---
-<Layout title="Welcome | Combine PDF" description="Pin Combine PDF to your Chrome toolbar and open the extension to merge your first PDF files." noindex>
+<Layout title={copy.welcome} description={copy.welcomeIntro} noindex>
   <main class="wrap">
-    <h1>Welcome to Combine PDF</h1>
-    <p class="intro">Your extension is installed. Open it from the Chrome toolbar to merge your first files.</p>
+    <h1>{copy.welcome}</h1>
+    <p class="intro">{copy.welcomeIntro}</p>
 
     <section>
-      <div class="browser" role="img" aria-label="Chrome toolbar with the Extensions puzzle piece and the pin next to Combine PDF highlighted">
+      <div class="browser" role="img" aria-label={copy.pinAlt}>
         <div class="toolbar">
           <span class="address"></span>
           <span class="highlight"><PuzzleIcon width="24" height="24" /></span>
           <span>⋮</span>
         </div>
         <div class="popup">
-          <strong>Extensions</strong>
+          <strong>{copy.chromeExtensions}</strong>
           <div class="extension">
             <img src={logo.src} alt="" width="24" height="24" />
             Combine PDF
@@ -29,13 +31,13 @@ import logo from '../assets/logo.png'
         </div>
       </div>
       <div>
-        <h2>Pin the extension</h2>
-        <p>Click the puzzle piece in the top right of Chrome. Find <strong>Combine PDF</strong> in the Extensions menu and click the pin beside it.</p>
+        <h2>{copy.pinHeading}</h2>
+        <p>{copy.pinText}</p>
       </div>
     </section>
 
     <section>
-      <div class="browser" role="img" aria-label="Pinned Combine PDF icon next to the Extensions button">
+      <div class="browser" role="img" aria-label={copy.startAlt}>
         <div class="toolbar">
           <span class="address"></span>
           <span class="highlight"><img src={logo.src} alt="" width="26" height="26" /></span>
@@ -49,8 +51,8 @@ import logo from '../assets/logo.png'
         </div>
       </div>
       <div>
-        <h2>Merge your first two files</h2>
-        <p>Click the blue <strong>Combine PDF</strong> icon. Drag two files into the side panel, put them in order and choose <strong>Quick Merge</strong> to save the result. For a preview first, choose <strong>Organize Pages</strong>, then <strong>Merge</strong> and <strong>Download</strong>.</p>
+        <h2>{copy.startHeading}</h2>
+        <p>{copy.startText}</p>
       </div>
     </section>
   </main>

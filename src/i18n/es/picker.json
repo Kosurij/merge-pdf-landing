@@ -136,6 +136,7 @@
     "fallback": "No se pueden mostrar las miniaturas. Elige las páginas por número.",
     "invalidJump": "Introduce un número de página entero entre 1 y {total}."
   },
+  "exampleNames": {"expenses": "Gastos", "supplies": "Material", "courier": "Envío", "lake": "Lago", "peaks": "Cumbres", "valley": "Valle"},
   "examples": {
     "shape": "Formato de la imagen de ejemplo",
     "landscape": "Horizontal",

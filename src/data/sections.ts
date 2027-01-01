@@ -1,43 +1,34 @@
-import { directory, tools } from './tools'
+import { catalog } from '../i18n/catalog'
+import { type Locale } from '../i18n/locale'
+import { messages } from '../i18n/messages'
 
-export const demo = {
-  path: '/demo/',
-  label: 'Video demo',
-  heading: 'How to combine PDF files in Chrome',
-  title: 'How to Combine PDF Files in Chrome – Video Demo | Combine PDF',
-  description: 'Watch the 44-second Combine PDF tutorial. Follow the steps to add files, arrange pages and save a single PDF from the Chrome side panel.',
-  watchUrl: 'https://www.youtube.com/watch?v=TR6j5O9A4x0',
-  embedUrl: 'https://www.youtube-nocookie.com/embed/TR6j5O9A4x0',
-  thumbnail: '/demo-cover.webp',
-  uploadDate: '2025-10-15T04:44:47-07:00',
-  seconds: 44,
-}
-
-export const company = {
-  path: '/company/',
-  label: 'Company',
-  title: 'Combine PDF Company Information and Support',
-  description: 'Learn about Kobaltstack LLC, the company behind Combine PDF, and find the right contact for the Chrome extension, web tools and billing.',
-  pages: [
-    { path: '/company/about/', label: 'About us', title: 'About Combine PDF and Kobaltstack LLC', description: 'Who makes Combine PDF, which features run on your device and how the Chrome extension differs from the web tools.' },
-    { path: '/company/contact/', label: 'Contact', title: 'Contact Combine PDF Support – Files, Access and Billing', description: 'Contact Combine PDF support for help with files, Chrome installation, payments, subscription access or refunds.' },
-  ],
-}
-
-export const legal = {
-  path: '/legal/',
-  label: 'Legal',
-  title: 'Privacy, Terms and Refunds | Combine PDF',
-  description: 'Find the privacy policy, terms of service and refund policy for Combine PDF, its web tools and the Chrome extension.',
-  pages: [
-    { path: '/legal/privacy/', label: 'Privacy Policy', description: 'How the web tools and extension handle documents, account information and analytics.' },
-    { path: '/legal/terms/', label: 'Terms of Service', description: 'The terms for using Combine PDF, including account access, licensing and subscriptions.' },
-    { path: '/legal/refund/', label: 'Refund Policy', description: 'How to request a refund, when to expect it and when a subscription cancellation takes effect.' },
-  ],
-}
-
-export const sections = [{ ...directory, pages: tools }, company, legal]
-
-export function parentSection(path: string) {
-  return sections.find(section => section.pages.some(page => page.path === path))
+export function siteSections(locale: Locale) {
+  const { directory, tools } = catalog(locale)
+  const { meta, ui } = messages(locale)
+  const demo = {
+    path: '/demo/', label: ui.demoLabel, heading: meta.videoHeading, title: meta.videoTitle, description: meta.videoDescription,
+    watchUrl: 'https://www.youtube.com/watch?v=TR6j5O9A4x0',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/TR6j5O9A4x0',
+    thumbnail: locale === 'en' ? '/demo-cover.webp' : '/social/' + locale + '/demo-cover.webp',
+    uploadDate: '2025-10-15T04:44:47-07:00',
+    seconds: 44,
+  }
+  const company = {
+    path: '/company/', label: meta.company, title: meta.companyTitle, description: meta.companyDescription,
+    pages: [
+      { path: '/company/about/', label: meta.about, title: meta.aboutTitle, description: meta.aboutDescription },
+      { path: '/company/contact/', label: meta.contactLabel, title: meta.contactTitle, description: meta.contactDescription },
+    ],
+  }
+  const legal = {
+    path: '/legal/', label: meta.legal, title: meta.legalTitle, description: meta.legalDescription,
+    pages: [
+      { path: '/legal/privacy/', label: meta.privacy, description: meta.privacyDescription },
+      { path: '/legal/terms/', label: meta.terms, description: meta.termsDescription },
+      { path: '/legal/refund/', label: meta.refund, description: meta.refundDescription },
+    ],
+  }
+  const sections = [{ ...directory, pages: tools }, company, legal]
+  const parentSection = (path: string) => sections.find(section => section.pages.some(page => page.path === path))
+  return { sections, parentSection, demo, company, legal }
 }

@@ -2,9 +2,12 @@
 import Layout from './Layout.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
 import InstallButton from '../components/InstallButton.astro'
-import { company } from '../data/sections'
+import { pageText } from '../i18n/messages'
+import { localPath } from '../i18n/locale'
+import { siteSections } from '../data/sections'
 interface Props { heading: string }
-const page = company.pages.find(page => page.path === Astro.url.pathname)!
+const { copy, locale } = pageText(Astro.url.pathname)
+const page = siteSections(locale).company.pages.find(page => page.path === localPath(Astro.url.pathname, 'en'))!
 ---
 <Layout title={page.title} description={page.description}>
   <main>
@@ -15,7 +18,7 @@ const page = company.pages.find(page => page.path === Astro.url.pathname)!
     </article>
     <aside>
       <div class="wrap">
-        <h2>Combine your files in Chrome</h2>
+        <h2>{copy.cta}</h2>
         <InstallButton placement="footer" />
       </div>
     </aside>

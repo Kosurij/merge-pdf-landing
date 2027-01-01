@@ -17,14 +17,25 @@ npm run preview
 
 ## Content and routing
 
-- The site builds 22 English pages. The sitemap lists 20, with no redirects or installation lifecycle pages. The old `/privacy`, `/privacypolicy/`, `/terms/` and `/refund/` URLs redirect directly to their counterparts under `/legal/`. Netlify and Vercel use HTTP 301. Static preview servers use the HTML redirects emitted by Astro.
+- The site builds 176 pages across eight languages. The sitemap lists 160 canonical pages, excluding redirects and the 16 installation lifecycle pages. The old `/privacy`, `/privacypolicy/`, `/terms/` and `/refund/` URLs redirect directly to their counterparts under `/legal/`. Netlify and Vercel use HTTP 301. Static preview servers use the HTML redirects emitted by Astro.
 - After production deployment, check that [the privacy policy](https://combinepdf.now/legal/privacy/) returns 200 and that the previous URLs redirect there. Then update the Privacy Policy URL in the Chrome Web Store developer dashboard to `https://combinepdf.now/legal/privacy/`.
 - The extension opens `/welcome` on installation and `/uninstall` on removal. Keep both paths working. Crawlers must be able to read their noindex tags. Omit these pages and the redirect from the sitemap.
-- The homepage, store listing facts, plans, instructions and FAQ use `src/data/product.ts`. Check the public rating and prices before updating these values. The demo in `DocumentPreview.astro` has keyboard controls and uses no personal files.
+- Store facts, prices and the free export count live in `src/data/product.ts`. Translated instructions, plan labels and FAQ live in the per-language `copy.json` files. Check the public rating and prices before updating these values. The demo in `DocumentPreview.astro` has keyboard controls and uses no personal files.
 - The Tools menu and directory use the same groups in `src/data/tools.ts`. The footer and section indexes use `src/data/sections.ts`. For the three guides, see `src/data/workflows.ts`. The examples use synthetic receipts, an eight-page report and illustrations paired with sample PDFs.
 - The Demo page loads its YouTube player on click. Local clips in `src/assets/demos/` show the extension with synthetic documents. The file tools request their respective clips only after a selection. Playback respects reduced motion and the visitor can pause or replay the clip.
 - For a new public landing page, register its route and campaign in `src/data/paths.ts`. Include the content in `src/data/structuredData.ts`, the social card, the text references and route tests.
 - Netlify builds with Node 22 and serves `dist/`. Only hashed files under `/_astro/` receive an immutable cache policy.
+
+## Languages and content
+
+English stays at the root. Spanish, Korean, Japanese, German, Brazilian Portuguese, Italian and French use `/es/`, `/ko/`, `/ja/`, `/de/`, `/pt-br/`, `/it/` and `/fr/`. Keep English slugs, trailing slashes and placement IDs stable. The language switcher opens the same route. There is no automatic language redirect. All public pages have self-referencing canonicals and reciprocal alternates with English as `x-default`.
+
+- Review [the keyword map and launch metadata](docs/research/localization/README.md) before translating a new market. Check Semrush in the user’s browser for the relevant country and keep missing values explicit.
+- `src/i18n/locale.ts` defines route prefixes, HTML tags and social locales. `src/pages/[locale]/[...path].astro` renders only released translations. Register any English-only route in the availability map and keep links to it in English until it ships elsewhere.
+- Use `ui.json` for navigation and shared controls, `meta.json` for page metadata, `copy.json` for product copy and `articles.json` for tools and guides. The English catalog still uses `src/data/tools.ts` and `src/data/workflows.ts`. Preserve the real button names in the extension and picker. Check both numbered placeholders and plural forms in `picker.json`. The client receives only the current tool’s messages.
+- Keep translated policy bodies and dates aligned with `src/pages/legal/`. The extension still opens the original English lifecycle URLs. The uninstall form is hosted externally and receives a language hint. The YouTube demo uses the original English interface with translated instructions alongside it.
+- Put local sample reports, receipts, extension screenshots and silent clips in `public/examples/<locale>/`. The eight-page sample report has monthly totals on pages 2, 5 and 8. The browser tool selects up to two pages. The extension guide shows how to select all three.
+- After installing the Playwright browser with `npx playwright install chromium`, run `npm run build` then `npm run test:browser`. The browser test serves the build from disk, blocks external services and downloads a synthetic PDF in every language. To refresh localized preview images after a heading change, run `npm run social` after building, then rebuild and rerun tests. Use a system with Korean and Japanese fonts.
 
 ## Search and AI discovery
 
@@ -78,7 +89,7 @@ The worker and extension videos load on demand. Run `npm test` to build, check d
 
 ## Measuring the installation path
 
-Store links use `utm_source=site`, `utm_medium=referral`, `utm_campaign=install_<page>` and the link placement in `utm_content`. The homepage retains `install_home`. The seven tools use `install_merge_pdf`, `install_tool_split_pdf`, `install_tool_extract_pages`, `install_tool_combine_pdf_jpg`, `install_tool_jpg_to_pdf`, `install_tool_png_to_pdf` and `install_tool_webp_to_pdf`. The split guide uses `install_split_pdf`. Compare the `tool`, `limit` and `result` placements separately.
+Store links use the page language in `hl`, `utm_source=site`, `utm_medium=referral`, `utm_campaign=install_<page>` and the link placement in `utm_content`. The homepage retains `install_home`. The seven tools use `install_merge_pdf`, `install_tool_split_pdf`, `install_tool_extract_pages`, `install_tool_combine_pdf_jpg`, `install_tool_jpg_to_pdf`, `install_tool_png_to_pdf` and `install_tool_webp_to_pdf`. The split guide uses `install_split_pdf`. Compare the `tool`, `limit` and `result` placements separately.
 
 [Yandex Metrica counter 116694959](https://metrika.yandex.ru/stat/conversion_rate?id=116694959&goalsConversionViewKind=List) runs only on `combinepdf.now`. Local and hosted previews skip analytics. Set `VITE_METRIKA_ID=0` to disable tracking at build time or supply another counter with matching goals.
 
@@ -94,8 +105,8 @@ Keep field recording off in [Metrica settings](https://metrika.yandex.ru/setting
 | `preview_limit` | Saw the prompt after selecting too many files or pages, or choosing Merge 3+ files |
 | `cws_install_click` | Clicked a store link, with `placement` |
 | `welcome_open` | Navigated to the welcome page, excluding reloads and history traversal |
-| `cws_welcome_24h` | Opened welcome from outside the site within 24 hours of a store click, with the last clicked `placement` and `source_page` |
+| `cws_welcome_24h` | Opened welcome from outside the site within 24 hours of a store click, with the last clicked `placement`, `source_page` and `source_locale` |
 
-Every goal includes `page` and `locale`. Extract adds `example: true` to the four preview events only while working with the supplied report. The two welcome goals overlap. The attributed goal is a subset of fresh opens. The browser stores only the most recent source page, link placement and timestamp for attribution. A qualifying visit consumes that marker once. The next visit clears expired markers. Blocked storage prevents attribution but general click and welcome goals still work.
+Every goal includes `page` and `locale`. Extract adds `example: true` to the four preview events only while working with the supplied report. The two welcome goals overlap. The attributed goal is a subset of fresh opens. The browser stores only the most recent source page, its language, link placement and timestamp for attribution. A qualifying visit consumes that marker once. The next visit clears expired markers. Blocked storage prevents attribution but general click and welcome goals still work.
 
 Record the release date and compare equal windows before and after deployment. Group historical `site / cpc` and current `site / referral` traffic under source `site`. Compare store `page_view` and `install` events in the [Chrome Web Store GA4 property](https://developer.chrome.com/docs/webstore/google-analytics). Compare activation separately using the extension’s `first_export_completed` event.

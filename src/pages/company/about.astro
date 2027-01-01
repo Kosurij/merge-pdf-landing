@@ -1,13 +1,16 @@
 ---
 import CompanyPage from '../../layouts/CompanyPage.astro'
-import { operatorName } from '../../data/product'
+import { pageText } from '../../i18n/messages'
+
+const { meta, ui, copy, link } = pageText(Astro.url.pathname)
 ---
-<CompanyPage heading="About Combine PDF">
-  <p>{operatorName} makes Combine PDF, a Chrome extension for turning separate documents and images into a single PDF. The extension opens in Chrome’s side panel, so you can keep the tab you’re working in visible while you put your files in order.</p>
-  <h2>From a few receipts to one report</h2>
-  <p>An expense claim might start with a PDF from your accounting software and two photos on your phone. Once the photos are on your computer, open them alongside the report. Drag each receipt next to the page that mentions it and rotate any sideways scans. <a href="/guides/add-pages-to-pdf/">See the receipt example</a>.</p>
-  <h2>What you can do on the website</h2>
-  <p>Our <a href="/tools/">seven free web tools</a> let you merge two PDFs, split one document, extract up to two pages, combine one PDF with one JPG, or convert one JPG, PNG or WebP image. The limits apply to each operation. The <a href="/demo/">Chrome extension</a> handles larger batches, individual page editing and custom breaks. <a href="/#pricing">View extension plans</a>.</p>
-  <h2>Where your documents go</h2>
-  <p>The web tools process files in browser memory. The extension keeps local working copies so you can resume an editing session. Read the <a href="/legal/privacy/">privacy policy</a> for details about storage and analytics, or <a href="/company/contact/">contact our team</a>.</p>
+<CompanyPage heading={copy.aboutHeading}>
+  <p>{copy.maker}</p>
+  <h2>{copy.receiptHeading}</h2>
+  <p>{copy.receiptText} <a href={link('/guides/add-pages-to-pdf/')}>{copy.receiptLink}</a></p>
+  <h2>{copy.webHeading}</h2>
+  <p>{copy.webText} <a href={link('/tools/')}>{ui.toolsTitle}</a></p>
+  <p>{copy.larger} <a href={link('/demo/')}>{ui.demoLabel}</a> · <a href={link('/#pricing')}>{copy.seePlans}</a></p>
+  <h2>{copy.documentHeading}</h2>
+  <p>{copy.documentText} <a href={link('/legal/privacy/')}>{meta.privacy}</a> · <a href={link('/company/contact/')}>{copy.contact}</a></p>
 </CompanyPage>

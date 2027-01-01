@@ -1,44 +1,56 @@
 ---
+import { pageText } from '../i18n/messages'
 import { storeStats } from '../data/product'
 import { storeLink } from '../data/store'
 import InstallButton from './InstallButton.astro'
 import DocumentPreview from './DocumentPreview.astro'
+
+const { copy, ui, tag, link, locale } = pageText(Astro.url.pathname)
+const rating = storeStats.rating.toLocaleString(tag, { minimumFractionDigits: 1 })
+const units = locale === 'ko' || locale === 'ja' ? '' : ' '
+const users = storeStats.users.toLocaleString(tag) + '+'
 ---
 <section class="hero wrap" aria-labelledby="main-title">
   <div class="copy">
-    <h1 id="main-title">Combine PDF <br/><span>files in Chrome</span></h1>
-    <p class="intro">Merge PDFs and images into one document. Reorder, rotate or remove pages in Chrome. Your files stay on your device.</p>
+    <h1 id="main-title">{copy.hero} <br/><span>{copy.accent}</span></h1>
+    <p class="intro">{copy.intro}</p>
     <div class="actions">
       <InstallButton placement="hero" />
-      <a class="watch" data-tutorial href="/demo/">
+      <a class="watch" data-tutorial href={link('/demo/')}>
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M10 7.5 17 12l-7 4.5Z" fill="currentColor"/></svg>
-        Watch video
+        {ui.watch}
       </a>
     </div>
-    <a class="rating" href={storeLink('rating')} data-placement="rating" target="_blank" rel="noopener">
+    <a class="rating" href={storeLink('rating', Astro.url.pathname)} data-placement="rating" target="_blank" rel="noopener">
       <span class="stars" aria-hidden="true">★★★★★</span>
-      <strong>{storeStats.rating}</strong> ({storeStats.ratings} ratings)
-      <span class="users">{storeStats.users} users</span>
+      <strong>{rating}</strong> ({storeStats.ratings + units + ui.ratings})
+      <span class="users">{users + units + ui.users}</span>
     </a>
   </div>
   <DocumentPreview />
 </section>
 
 <style>
+:global(html:not([lang=en])) h1 { font-size: clamp(36px, 5vw, 72px); text-wrap: balance; }
+:global(html:is([lang=fr], [lang=pt-BR])) h1 { font-size: clamp(30px, 9.1vw, 58px); }
+@media (min-width: 941px) {
+  :global(html:is([lang=fr], [lang=pt-BR])) h1 { font-size: min(4.3vw, 59px); }
+}
+:global(html[lang=ko]) h1, :global(html[lang=ja]) h1 { font-size: clamp(34px, 4vw, 57px); line-height: 1.18; }
 h1 span { color: var(--color-accent); font-weight: 700; }
 @supports (background-clip: text) {
   h1 span { background: var(--heading-gradient); background-clip: text; color: transparent; }
 }
 @media (forced-colors: active) { h1 span { color: CanvasText; } }
 .hero { display: grid; grid-template-columns: 1fr 1.06fr; align-items: center; gap: 4%; padding-block: clamp(62px, 6vw, 92px) clamp(70px, 7vw, 108px); }
-.rating { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; color: var(--color-text-secondary); }
+.rating { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; font-size: 15px; color: var(--color-text-secondary); }
 .rating:hover { text-decoration: underline; }
 .rating strong { color: var(--color-text-primary); }
 .stars { color: var(--color-star); font-size: 20px; letter-spacing: 1px; line-height: 1; margin-right: 4px; }
 .users { border-left: 1px solid var(--color-border); margin-left: 9px; padding-left: 14px; }
 h1 { margin: 0 0 24px; font-size: clamp(48px, 5.55vw, 78px); font-weight: 800; letter-spacing: -.048em; line-height: 1.02; }
 .intro { text-wrap: pretty; max-width: 500px; font-size: clamp(18px, 1.43vw, 20px); line-height: 1.6; letter-spacing: -.015em; }
-.actions { display: flex; gap: 14px; margin: 32px 0 26px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 32px 0 26px; }
 .watch { display: inline-flex; gap: 9px; align-items: center; justify-content: center; color: inherit; border: 1px solid var(--color-border); padding: 0 21px; border-radius: 12px; font-size: 17px; font-weight: 600; letter-spacing: -.025em; }
 .watch svg { color: var(--color-accent); }
 .watch:hover { border-color: var(--color-accent); color: var(--color-accent); }

@@ -136,6 +136,7 @@
     "fallback": "Previews are unavailable. Select pages by number.",
     "invalidJump": "Enter a whole page number from 1 to {total}."
   },
+  "exampleNames": {"expenses": "Expenses", "supplies": "Supplies", "courier": "Courier", "lake": "Lake", "peaks": "Peaks", "valley": "Valley"},
   "examples": {
     "shape": "Sample image shape",
     "landscape": "Landscape",

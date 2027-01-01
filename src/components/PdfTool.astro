@@ -105,7 +105,7 @@ const sample = locale === 'en' ? report : `/examples/${locale}/monthly-report.pd
       <div id="after-merge" hidden><InstallButton placement="result" compact /></div>
     </div>
     <button id="demo-control" type="button" hidden aria-label={messages.play} aria-describedby="demo-caption">
-      <video data-src={demo} width="904" height="526" muted playsinline preload="none" aria-hidden="true"></video>
+      <video data-src={locale === 'en' ? demo : '/examples/' + locale + '/' + caption + '.mp4'} width="904" height="526" muted playsinline preload="none" aria-hidden="true"></video>
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="white">
         <circle cx="16" cy="16" r="16" fill="#102344" fill-opacity=".83"/>
         <path class="play" d="m12 9 11 7-11 7z"/>

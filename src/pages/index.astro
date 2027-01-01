@@ -2,72 +2,74 @@
 import Layout from '../layouts/Layout.astro'
 import panel from '../assets/guides/side-panel.webp'
 import WorkflowSteps from '../components/WorkflowSteps.astro'
-import { guides, webMerger } from '../data/workflows'
+import { catalog } from '../i18n/catalog'
+import { pageText, formatPrice } from '../i18n/messages'
 import HomeHero from '../components/HomeHero.astro'
 import FAQ from '../components/FAQ.astro'
 import InstallButton from '../components/InstallButton.astro'
-import { freeExports, plans, steps } from '../data/product'
+const { locale, tag, ui, meta, copy, plans, steps, pricingIntro, link } = pageText(Astro.url.pathname)
+const { guides, webMerger } = catalog(locale)
 ---
-<Layout title="Combine PDF – Merge PDFs and Images in Chrome" description="Combine PDF files and images in Chrome. Merge multiple documents, reorder, rotate, split or extract pages on your device. Try free tools in your browser.">
+<Layout title={meta.homeTitle} description={meta.description}>
   <main>
     <HomeHero />
 
     <section id="how-it-works" class="guide band">
       <div class="wrap">
-        <h2>How to combine PDF files in Chrome</h2>
+        <h2>{copy.howTitle}</h2>
         <div class="walkthrough">
           <div>
             <WorkflowSteps steps={steps} stacked />
-            <p class="try">Only two PDFs? <a href={webMerger.path}>Merge them here for free <span aria-hidden="true">→</span></a></p>
+            <p class="try">{copy.twoOnly} <a href={link(webMerger.path)}>{copy.freeMerge} <span aria-hidden="true">→</span></a></p>
           </div>
           <figure>
-            <img src={panel.src} width={panel.width} height={panel.height} alt="Combine PDF side panel with an expense report, two receipts and the Organize Pages and Quick Merge buttons" loading="lazy" decoding="async" />
+            <img src={locale === 'en' ? panel.src : '/examples/' + locale + '/panel.webp'} width={panel.width} height={panel.height} alt={copy.panelAlt} loading="lazy" decoding="async" />
           </figure>
         </div>
       </div>
     </section>
 
     <section id="features" class="tools wrap">
-      <h2>Combine PDF features in Chrome</h2>
+      <h2>{locale === 'en' ? 'Combine PDF features in Chrome' : copy.guideLabel}</h2>
       <div class="guides">
         {guides.map(guide => (
-          <a href={guide.path}>
+          <a href={link(guide.path)}>
             <span>{guide.tool} <span aria-hidden="true">↗</span></span>
             <h3>{guide.label}</h3>
             <p>{guide.summary}</p>
           </a>
         ))}
       </div>
-      <p class="all-tools"><a href="/tools/">Try all seven free PDF tools <span aria-hidden="true">→</span></a></p>
+      <p class="all-tools"><a href={link('/tools/')}>{copy.allSeven} <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="pricing" class="pricing band" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">Pricing</h2>
-        <p>Where the free plan applies, you get {freeExports} exports. All paid plans include unlimited PDF saves.</p>
+        <h2 id="pricing-title">{ui.pricing}</h2>
+        <p>{pricingIntro}</p>
         <div class="plans">
           {plans.map(plan => (
             <article>
               <h3>{plan.name}</h3>
-              <p><strong>${plan.price}</strong> {plan.period ? '/ ' + plan.period : ''}</p>
+              <p><strong>{formatPrice(plan.price, tag)}</strong> {plan.period ? '/ ' + plan.period : ''}</p>
               <p>{plan.billing}</p>
             </article>
           ))}
         </div>
         <InstallButton placement="pricing" />
-        <p class="terms">Prices in USD. Choose a plan inside the extension. <a href="/legal/refund/">Refund policy</a></p>
+        <p class="terms">{copy.usd} <a href={link('/legal/refund/')}>{meta.refund}</a></p>
       </div>
     </section>
 
     <section id="faq" class="faq wrap">
-      <h2>Frequently asked questions</h2>
+      <h2>{copy.faqTitle}</h2>
       <FAQ />
-      <p id="support">Still have questions? <a href="/company/contact/">Contact support</a></p>
+      <p id="support">{copy.support} <a href={link('/company/contact/')}>{copy.contact}</a></p>
     </section>
 
     <section class="cta band">
       <div class="wrap">
-        <h2>Combine your files in Chrome</h2>
+        <h2>{copy.cta}</h2>
         <InstallButton placement="footer" />
       </div>
     </section>
@@ -82,7 +84,7 @@ import { freeExports, plans, steps } from '../data/product'
 h2 { text-align: center; text-wrap: balance; }
 .walkthrough { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(42px, 6vw, 88px); max-width: 1000px; margin: 46px auto 0; align-items: center; }
 .try { margin: 30px 0 0 48px; color: var(--color-text-primary); }
-.try a { font-weight: 600; white-space: nowrap; }
+.try a { font-weight: 600; text-wrap: pretty; }
 .try a:hover { text-decoration: underline; }
 figure { display: grid; justify-items: center; }
 figure img { width: min(100%, 288px); height: auto; border: 1px solid var(--color-border); border-radius: 17px; box-shadow: 0 16px 42px #2046921a, var(--shadow-md); }

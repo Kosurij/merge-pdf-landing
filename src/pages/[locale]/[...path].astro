@@ -1,0 +1,31 @@
+---
+import { landingPages } from '../../data/paths'
+import { catalog } from '../../i18n/catalog'
+import { translations } from '../../i18n/locale'
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<{ default: typeof import('../index.astro').default }>([
+    '../*.astro', '../company/*.astro', '../tools/*.astro', '../guides/*.astro', '../legal/index.astro',
+    '../../i18n/*/*.astro',
+  ])
+  return [...Object.keys(landingPages), '/welcome/', '/uninstall/'].flatMap(path =>
+    translations(path).filter(locale => locale !== 'en').map(locale => {
+      const { guides, additionalTools } = catalog(locale)
+      const guide = guides.find(page => page.path === path)
+      const tool = additionalTools.find(page => page.path === path)
+      const policy = path.match(/^\/legal\/(privacy|terms|refund)\/$/)?.[1]
+      const slug = path.slice(1, -1)
+      const file = guide ? '../guides/[slug].astro'
+        : tool ? '../tools/[slug].astro'
+        : policy ? '../../i18n/' + locale + '/' + policy[0].toUpperCase() + policy.slice(1) + '.astro'
+        : '../' + (slug || 'index') + '.astro'
+      const load = pages[file] ?? pages['../' + slug + '/index.astro']
+      if (!load) throw new Error('Missing translation for ' + locale + path)
+      return { params: { locale, path: slug || undefined }, props: { load, tool, guide } }
+    })
+  )
+}
+const { load, tool, guide } = Astro.props
+const { default: Page } = await load()
+---
+<Page tool={tool} guide={guide} />

@@ -1,5 +1,7 @@
 ---
 import SectionIndex from '../../layouts/SectionIndex.astro'
-import { company } from '../../data/sections'
+import { siteSections } from '../../data/sections'
+import { localeFromPath } from '../../i18n/locale'
+const { company } = siteSections(localeFromPath(Astro.url.pathname))
 ---
 <SectionIndex section={company} />

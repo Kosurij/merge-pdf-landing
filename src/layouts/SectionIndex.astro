@@ -2,18 +2,20 @@
 import Layout from './Layout.astro'
 import InstallButton from '../components/InstallButton.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
-import type { legal } from '../data/sections'
+import { pageText } from '../i18n/messages'
+import type { siteSections } from '../data/sections'
 import { directory } from '../data/tools'
 
-interface Props { section: typeof legal | typeof directory }
+const { copy, ui, link } = pageText(Astro.url.pathname)
+interface Props { section: ReturnType<typeof siteSections>['legal'] | typeof directory }
 const { section } = Astro.props
 const isTools = section.path === directory.path
 ---
 <Layout title={section.title} description={section.description}>
   <main>
     <div class:list={['wrap', 'index', { wide: isTools }]}>
-      <h1>{isTools ? 'Free PDF tools' : section.label}</h1>
-      {isTools && <p class="intro">Work with your own files in your browser. Each limit applies to one operation. You can start over for free without signing up or uploading files.</p>}
+      <h1>{isTools ? ui.toolsTitle : section.label}</h1>
+      {isTools && <p class="intro">{copy.toolsIntro}</p>}
       <slot>
         {'pages' in section && (
           <ul>
@@ -21,7 +23,7 @@ const isTools = section.path === directory.path
               <li>
                 <h2>{page.label}</h2>
                 <p>{page.description}</p>
-                <a href={page.path} aria-label={'See details for ' + page.label}>See details →</a>
+                <a href={link(page.path)} aria-label={ui.details + ' · ' + page.label}>{ui.details} →</a>
               </li>
             ))}
           </ul>
@@ -31,8 +33,8 @@ const isTools = section.path === directory.path
     </div>
     <aside>
       <div class="wrap">
-        <h2>Work with all your files in Chrome</h2>
-        <p>Organize pages, combine photos and PDFs, or set custom breaks in the extension.</p>
+        <h2>{copy.extensionTitle}</h2>
+        <p>{copy.extensionText}</p>
         <InstallButton placement={isTools ? 'tool' : 'footer'} />
       </div>
     </aside>

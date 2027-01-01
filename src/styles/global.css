@@ -75,3 +75,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Keep long labels readable without compromising the width of the phone layout. */
+html:not([lang=en]) :where(main, footer) { overflow-wrap: anywhere; }
+html[lang=ko] :where(main, footer, nav) { word-break: keep-all; overflow-wrap: anywhere; }
+html:is([lang=ko], [lang=ja]) :where(h1, h2, h3) { line-height: 1.24; }
+html:not([lang=en]) footer nav { min-width: 0; }

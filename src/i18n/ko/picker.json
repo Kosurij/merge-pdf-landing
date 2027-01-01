@@ -136,6 +136,7 @@
     "fallback": "미리보기를 표시할 수 없습니다. 페이지 번호로 선택하세요.",
     "invalidJump": "1부터 {total} 사이의 정수로 페이지 번호를 입력하세요."
   },
+  "exampleNames": {"expenses": "지출 보고서", "supplies": "사무용품", "courier": "배송비", "lake": "호수", "peaks": "산봉우리", "valley": "계곡"},
   "examples": {
     "shape": "예시 이미지 비율",
     "landscape": "가로형",

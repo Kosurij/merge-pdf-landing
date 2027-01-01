@@ -2,10 +2,13 @@ import logo from '../assets/logo.png'
 import panel from '../assets/guides/side-panel.webp'
 import { isConverter } from '../merge/files'
 import { picker } from './picker'
-import { directory, additionalTools, webSplitter } from './tools'
-import { company, demo, parentSection, sections } from './sections'
-import { faqs, operatorName, plans, postalAddress, steps, storeUrl, supportEmail } from './product'
-import { guides, workflows, webMerger } from './workflows'
+import { catalog } from '../i18n/catalog'
+import { languages, locales, localeFromPath, localPath, translations } from '../i18n/locale'
+import { pageText } from '../i18n/messages'
+import { siteSections } from './sections'
+import { operatorName, postalAddress, supportEmail } from './product'
+import { listing } from './store'
+import { landingPage } from './paths'
 import { dateModified } from './revisions'
 import { origin } from './site.mjs'
 
@@ -13,19 +16,22 @@ const siteUrl = origin + '/'
 const website = { '@id': siteUrl + '#website' }
 const publisher = { '@id': siteUrl + '#organization' }
 const software = { '@id': siteUrl + '#software' }
-function pageType(path: string) {
+function pageType(path: string, sections: { path: string }[]) {
   if (sections.some(section => section.path === path)) return 'CollectionPage'
   if (path === '/company/contact/') return 'ContactPage'
   if (path === '/company/about/') return 'AboutPage'
   return 'WebPage'
 }
 
-const publicPages = [demo, ...guides, ...sections.flatMap(section => [section, ...section.pages])].map(({ path, label }) => {
-  const url = new URL(path, siteUrl).href
-  return { '@type': pageType(path), '@id': url + '#webpage', url, name: label }
-})
-
-export function socialPreview(path: string) {
+export function socialPreview(pathname: string, title: string) {
+  const locale = localeFromPath(pathname)
+  if (locale !== 'en') {
+    const key = landingPage(pathname) ?? 'home'
+    return { image: siteUrl + 'social/' + locale + '/' + key + '.png', imageAlt: title }
+  }
+  const path = pathname
+  const { directory, webSplitter, additionalTools, webMerger, workflows } = catalog('en')
+  const { demo } = siteSections('en')
   if (path === demo.path) {
     return { image: siteUrl + 'social/demo.png', imageAlt: 'Combine PDF — How it works.' }
   }
@@ -50,8 +56,20 @@ export function socialPreview(path: string) {
 }
 
 export function structuredData(url: string, title: string, description: string) {
-  const path = new URL(url).pathname
-  const isHome = url === siteUrl
+  const pathname = new URL(url).pathname
+  const path = localPath(pathname, 'en')
+  const { locale, tag, copy, link, faqs, plans, steps } = pageText(pathname)
+  const { webMerger, webSplitter, additionalTools, guides, tools } = catalog(locale)
+  const { sections, company, parentSection, demo } = siteSections(locale)
+  const absolute = (target: string) => new URL(link(target), siteUrl).href
+  const storeUrl = listing(locale)
+  const isHome = path === '/'
+  const publicPages = isHome ? [demo, ...guides, ...sections.flatMap(section => [section, ...section.pages])]
+    .filter(page => translations(page.path).includes(locale))
+    .map(page => {
+      const url = absolute(page.path)
+      return { '@type': pageType(page.path, sections), '@id': url + '#webpage', url, name: page.label, inLanguage: tag }
+    }) : []
   const section = sections.find(item => item.path === path)
   const parent = parentSection(path)
   const isDemo = path === demo.path
@@ -67,7 +85,7 @@ export function structuredData(url: string, title: string, description: string) 
     : parent === company ? publisher
     : app ? { '@id': appId }
     : workflow ? { '@id': url + '#instructions' } : null
-  const { image, imageAlt } = socialPreview(path)
+  const { image, imageAlt } = socialPreview(pathname, title)
   const primary = guide
     ? { url: new URL(guide.image.src, siteUrl).href, width: guide.image.width, height: guide.image.height, caption: guide.alt }
     : isDemo
@@ -77,22 +95,22 @@ export function structuredData(url: string, title: string, description: string) 
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'WebSite', ...website, url: siteUrl, name: 'Combine PDF', publisher, inLanguage: 'en',
+        '@type': 'WebSite', ...website, url: siteUrl, name: 'Combine PDF', publisher, inLanguage: locales.map(key => languages[key].tag),
         ...(isHome && { hasPart: publicPages.map(page => ({ '@id': page['@id'] })) }),
       },
       {
         '@type': 'Organization', ...publisher, name: operatorName, legalName: operatorName,
-        url: siteUrl + 'company/about/',
-        description: 'Kobaltstack LLC develops the Combine PDF Chrome extension and its browser-based PDF tools.',
-        knowsAbout: ['PDF merging', 'PDF page extraction', 'Image to PDF conversion'],
+        url: absolute('/company/about/'),
+        description: copy.organization,
+        knowsAbout: tools.map(tool => tool.label),
         address: { '@type': 'PostalAddress', ...postalAddress },
-        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail, url: siteUrl + 'company/contact/' },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail, url: absolute('/company/contact/') },
       },
       {
-        '@type': pageType(path), '@id': url + '#webpage', url, name: title, description, image: primary.url,
-        dateModified: dateModified(path),
+        '@type': pageType(path, sections), '@id': url + '#webpage', url, name: title, description, image: primary.url,
+        dateModified: dateModified(pathname),
         primaryImageOfPage: { '@type': 'ImageObject', ...primary },
-        isPartOf: website, publisher, inLanguage: 'en',
+        isPartOf: website, publisher, inLanguage: tag,
         ...(mainEntity && { mainEntity }),
         ...(isHome && { hasPart: [{ '@id': url + '#how-it-works' }, { '@id': url + '#faq' }] }),
         ...(isDemo && { video: mainEntity }),
@@ -103,26 +121,26 @@ export function structuredData(url: string, title: string, description: string) 
         {
           '@type': 'SoftwareApplication', ...software, name: 'Combine PDF', description, url, publisher,
           applicationCategory: 'UtilitiesApplication', operatingSystem: ['Windows', 'macOS', 'ChromeOS', 'Linux'],
-          softwareRequirements: 'Google Chrome on desktop', image: new URL(logo.src, siteUrl).href,
-          sameAs: [storeUrl], screenshot: new URL(panel.src, siteUrl).href,
-          subjectOf: [{ '@id': new URL(demo.path, siteUrl).href + '#video' },
-            ...guides.map(guide => ({ '@id': new URL(guide.path, siteUrl).href + '#instructions' }))],
+          inLanguage: locales.map(key => languages[key].tag), softwareRequirements: copy.desktop, image: new URL(logo.src, siteUrl).href,
+          sameAs: [storeUrl], screenshot: new URL(locale === 'en' ? panel.src : '/examples/' + locale + '/panel.webp', siteUrl).href,
+          subjectOf: [{ '@id': absolute(demo.path) + '#video' },
+            ...guides.map(guide => ({ '@id': absolute(guide.path) + '#instructions' }))],
           mainEntityOfPage: { '@id': url + '#webpage' },
           downloadUrl: storeUrl, installUrl: storeUrl, softwareHelp: { '@type': 'WebPageElement', '@id': url + '#support', url: url + '#support' },
-          featureList: ['Quick Merge', 'Organize Pages', 'Rotate and remove pages', 'Convert JPG, PNG and WebP to PDF', 'Extract selected pages', 'Split PDFs into a ZIP archive', 'Local PDF processing'],
+          featureList: copy.extensionFeatures,
           offers: plans.map(plan => ({
             '@type': 'Offer', name: plan.name, price: plan.price, priceCurrency: 'USD', url: url + '#pricing',
-            description: 'Unlimited PDF saves. ' + plan.billing + '.',
+            description: copy.unlimited + ' · ' + plan.billing,
           })),
         },
         {
-          '@type': 'FAQPage', '@id': url + '#faq', isPartOf: { '@id': url + '#webpage' },
+          '@type': 'FAQPage', inLanguage: tag, '@id': url + '#faq', isPartOf: { '@id': url + '#webpage' },
           mainEntity: faqs.map(faq => ({ '@type': 'Question', name: faq.title, acceptedAnswer: { '@type': 'Answer', text: faq.description } })),
         },
       ] : [{
         '@type': 'BreadcrumbList', '@id': url + '#breadcrumb', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Combine PDF', item: siteUrl },
-          ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent.label, item: new URL(parent.path, siteUrl).href }] : []),
+          { '@type': 'ListItem', position: 1, name: 'Combine PDF', item: absolute('/') },
+          ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent.label, item: absolute(parent.path) }] : []),
           { '@type': 'ListItem', position: parent ? 3 : 2, name: label, item: url },
         ],
       }]),
@@ -135,27 +153,27 @@ export function structuredData(url: string, title: string, description: string) 
       ...(section ? [{
         '@type': 'ItemList', '@id': url + '#items', name: section.label, numberOfItems: section.pages.length,
         itemListElement: section.pages.map((page, index) => ({
-          '@type': 'ListItem', position: index + 1, name: page.label, url: new URL(page.path, siteUrl).href,
+          '@type': 'ListItem', position: index + 1, name: page.label, url: absolute(page.path),
         })),
       }] : []),
       ...(app ? [{
         '@type': 'WebApplication', '@id': appId, name: app.heading, url, description, publisher, image,
-        applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en',
+        applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: tag,
         mainEntityOfPage: { '@id': url + '#webpage' }, softwareHelp: { '@id': url + '#instructions' },
         browserRequirements: app.key === 'combine' || isConverter(app.key)
           ? 'JavaScript, Web Workers, createImageBitmap and OffscreenCanvas'
           : 'JavaScript and Web Workers',
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url },
-        featureList: [...app.features, 'On-device processing'],
+        featureList: [...app.features, copy.localProcessing],
       }] : []),
       ...(isHome || workflow ? [{
         '@type': 'HowTo', '@id': url + (isHome ? '#how-it-works' : '#instructions'),
-        name: workflow?.howTo ?? 'How to combine PDF files in Chrome', inLanguage: 'en', publisher,
+        name: workflow?.howTo ?? copy.howTitle, inLanguage: tag, publisher,
         ...(guide && { mainEntityOfPage: { '@id': url + '#webpage' }, description: guide.intro }),
         isPartOf: { '@id': url + '#webpage' },
         about: app ? { '@id': appId } : software,
         image: guide ? new URL(guide.image.src, siteUrl).href : image,
-        tool: { '@type': 'HowToTool', name: app?.heading ?? 'Combine PDF for Chrome', url: app ? url : siteUrl },
+        tool: { '@type': 'HowToTool', name: app?.heading ?? 'Combine PDF', url: app ? url : absolute('/') },
         step: (workflow?.steps ?? steps).map((step, index) => ({
           '@type': 'HowToStep', position: index + 1, name: step.title, text: step.description,
         })),

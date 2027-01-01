@@ -1,3 +1,5 @@
+import { localPath } from '../i18n/locale.ts'
+
 export const mergerPath = '/tools/merge-pdf/'
 export const splitterPath = '/tools/split-pdf/'
 export const toolPaths = {
@@ -32,7 +34,7 @@ export const landingPages = {
 } as const
 
 export function landingPage(path: string) {
-  const key = path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/') as keyof typeof landingPages
+  const key = localPath(path, 'en').replace(/\/index\.html$/, '/').replace(/\/?$/, '/') as keyof typeof landingPages
   return Object.hasOwn(landingPages, key) ? landingPages[key] : undefined
 }
 

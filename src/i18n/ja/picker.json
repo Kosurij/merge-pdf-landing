@@ -136,6 +136,7 @@
     "fallback": "プレビューを表示できません。番号でページを選んでください。",
     "invalidJump": "ページ番号は1から{total}までの整数で入力してください。"
   },
+  "exampleNames": {"expenses": "経費報告書", "supplies": "備品代", "courier": "配送料", "lake": "湖", "peaks": "山並み", "valley": "谷"},
   "examples": {
     "shape": "サンプル画像の形",
     "landscape": "横長",

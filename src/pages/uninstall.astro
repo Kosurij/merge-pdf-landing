@@ -1,13 +1,15 @@
 ---
+import { pageText } from '../i18n/messages'
 import Layout from '../layouts/Layout.astro'
+const { copy, tag } = pageText(Astro.url.pathname)
 ---
-<Layout title="Uninstall feedback | Combine PDF" description="Share your feedback after uninstalling the Combine PDF extension." noindex showHeader={false}>
+<Layout title={copy.uninstall + " | Combine PDF"} description={copy.feedback} noindex showHeader={false}>
   <main class="uninstall-page">
     <div class="form-container ym-hide-content">
       <iframe
-        src="https://docs.google.com/forms/d/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM/viewform?embedded=true"
+        src={"https://docs.google.com/forms/d/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM/viewform?embedded=true&hl=" + tag}
         class="iframe"
-        title="Combine PDF uninstall feedback"
+        title={copy.uninstall}
       />
     </div>
   </main>

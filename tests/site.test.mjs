@@ -1,3 +1,4 @@
+import { locales, localPath, translations } from '../src/i18n/locale.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -17,6 +18,12 @@ const read = file => readFileSync('dist' + file, 'utf8')
 const pages = new Map([...indexed, ...hidden].map(path => [
   path, parseHTML(read(path + 'index.html')).document,
 ]))
+const allRoutes = routes => routes.flatMap(path => translations(path).map(locale => localPath(path, locale)))
+const allIndexed = allRoutes(indexed)
+const allHidden = allRoutes(hidden)
+const allPages = new Map([...allIndexed, ...allHidden].map(path => [
+  path, pages.get(path) ?? parseHTML(read(path + 'index.html')).document,
+]))
 const home = pages.get('/')
 const text = el => el.textContent.trim().replace(/\s+/g, ' ')
 const graph = doc => JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph']
@@ -24,7 +31,7 @@ const entity = type => graph(home).find(node => node['@type'] === type)
 
 test('static pages keep their metadata and indexing rules', () => {
   const titles = new Set()
-  for (const [path, doc] of pages) {
+  for (const [path, doc] of allPages) {
     const canonical = origin + path
     assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'), canonical)
     assert.equal(doc.querySelector('meta[property="og:url"]').content, canonical)
@@ -33,7 +40,7 @@ test('static pages keep their metadata and indexing rules', () => {
     assert.ok(doc.title && !titles.has(doc.title))
     titles.add(doc.title)
     const robots = doc.querySelector('meta[name=robots]').content
-    if (hidden.includes(path)) {
+    if (allHidden.includes(path)) {
       assert.match(robots, /noindex/)
       assert.equal(doc.querySelector('script[type="application/ld+json"]'), null)
     } else {
@@ -43,7 +50,7 @@ test('static pages keep their metadata and indexing rules', () => {
     }
   }
   const sitemap = Array.from(read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])
-  assert.deepEqual(sitemap.sort(), indexed.map(path => origin + path).sort())
+  assert.deepEqual(sitemap.sort(), allIndexed.map(path => origin + path).sort())
   assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'))
   for (const [old, slug] of [['privacy', 'privacy'], ['privacypolicy', 'privacy'], ['terms', 'terms'], ['refund', 'refund']]) {
     const target = '/legal/' + slug + '/'
@@ -59,7 +66,7 @@ test('session replay is disclosed and excludes the feedback form', () => {
   const policy = text(pages.get('/legal/privacy/').querySelector('main'))
   assert.match(policy, /session replay feature \(Webvisor\)/)
   assert.ok(pages.get('/uninstall/').querySelector('.ym-hide-content iframe[src^="https://docs.google.com/forms/"]'))
-  for (const [path, doc] of pages) {
+  for (const [path, doc] of allPages) {
     assert.equal(doc.querySelector('.ym-record-keys'), null, path)
   }
 })
@@ -69,12 +76,12 @@ test('Bing verifies the root and crawlers can discover the matching short and ex
   assert.ok(read('/llms.txt').includes('(' + origin + '/llms-full.txt)'))
   assert.match(full, /^# Combine PDF\n\n> .{1,199}\n/)
   assert.ok(!full.includes('/llms-full.txt'))
-  for (const [path, doc] of pages) {
+  for (const [path, doc] of allPages) {
     const tags = doc.head.querySelectorAll('meta[name="msvalidate.01"]')
     assert.equal(tags.length, path === '/' ? 1 : 0)
     if (path === '/') assert.match(tags[0].content, /^[A-F0-9]{32}$/)
     const reference = doc.head.querySelector('link[rel="describedby"][type="text/plain"]')
-    if (hidden.includes(path)) {
+    if (allHidden.includes(path)) {
       assert.equal(reference, null)
       assert.ok(!full.includes(origin + path))
       continue
@@ -95,11 +102,11 @@ test('Bing verifies the root and crawlers can discover the matching short and ex
 test('sitemap revisions, public examples and video match the static pages and JSON-LD', () => {
   const xml = new DOMParser().parseFromString(read('/sitemap.xml'), 'text/xml')
   const value = (entry, name) => entry.getElementsByTagName(name)[0].textContent
-  assert.equal(xml.getElementsByTagName('video:video').length, 1)
+  assert.equal(xml.getElementsByTagName('video:video').length, locales.length)
   for (const entry of xml.getElementsByTagName('url')) {
     const url = value(entry, 'loc')
     const path = new URL(url).pathname
-    const doc = pages.get(path)
+    const doc = allPages.get(path)
     const nodes = graph(doc)
     const page = nodes.find(node => node['@id'] === url + '#webpage')
     assert.equal(value(entry, 'lastmod'), page.dateModified)
@@ -109,7 +116,7 @@ test('sitemap revisions, public examples and video match the static pages and JS
     const expected = [...doc.querySelectorAll('main img[src][alt]')]
       .filter(el => el.alt && !el.closest('#video')).map(el => new URL(el.src, url).href)
     assert.deepEqual(images, expected, path)
-    if (path === '/demo/') {
+    if (localPath(path, 'en') === '/demo/') {
       const video = nodes.find(node => node['@type'] === 'VideoObject')
       assert.equal(value(entry, 'video:title'), video.name)
       assert.equal(value(entry, 'video:description'), video.description)
@@ -122,16 +129,16 @@ test('sitemap revisions, public examples and video match the static pages and JS
 })
 
 test('links, sections, local assets and social image exist in the build', () => {
-  for (const [path, doc] of pages) {
+  for (const [path, doc] of allPages) {
     for (const el of doc.querySelectorAll('a[href], link[href], [src]')) {
       const url = new URL(el.getAttribute('href') || el.getAttribute('src'), origin + path)
       if (url.origin !== origin) continue
-      if (el.localName !== 'a' || url.pathname.startsWith('/_astro/')) {
+      if (el.localName !== 'a' || /^\/(?:_astro|examples)\//.test(url.pathname)) {
         assert.ok(existsSync('dist' + url.pathname), url.pathname)
         continue
       }
-      assert.ok(pages.has(url.pathname), url.href)
-      if (url.hash) assert.ok(pages.get(url.pathname).getElementById(url.hash.slice(1)), url.href)
+      assert.ok(allPages.has(url.pathname), url.href)
+      if (url.hash) assert.ok(allPages.get(url.pathname).getElementById(url.hash.slice(1)), url.href)
     }
   }
   const image = readFileSync('dist/social-preview.png')
@@ -193,11 +200,11 @@ test('public URLs agree across robots, sitemap, llms, metadata and social cards'
       assert.ok(existsSync('dist' + url.pathname))
       continue
     }
-    assert.ok(indexed.includes(url.pathname), href)
-    if (url.hash) assert.ok(pages.get(url.pathname).getElementById(url.hash.slice(1)), href)
+    assert.ok(allIndexed.includes(url.pathname), href)
+    if (url.hash) assert.ok(allPages.get(url.pathname).getElementById(url.hash.slice(1)), href)
   }
-  for (const path of indexed) assert.ok(llms.includes('(' + origin + path + ')'), path)
-  for (const path of hidden) assert.ok(!llms.includes(origin + path), path)
+  for (const path of allIndexed) assert.ok(llms.includes('(' + origin + path + ')'), path)
+  for (const path of allHidden) assert.ok(!llms.includes(origin + path), path)
   const seen = new Set()
   const descriptions = new Set()
   for (const [path, doc] of pages) {

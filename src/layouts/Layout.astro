@@ -1,4 +1,5 @@
 ---
+import { languages, localeFromPath, localPath, translations } from '../i18n/locale'
 import NavigationBar from '../components/NavigationBar.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { operatorName } from '../data/product'
@@ -16,12 +17,15 @@ interface Props {
 
 const { title, description, noindex = false, showHeader = true } = Astro.props
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href
-const { image, imageAlt } = socialPreview(new URL(canonical).pathname)
+const locale = localeFromPath(Astro.url.pathname)
+const available = translations(Astro.url.pathname)
+const alternatives = !noindex && available.length > 1 ? [...available, 'x-default' as const] : []
+const { image, imageAlt } = socialPreview(new URL(canonical).pathname, title)
 const schema = noindex ? null : structuredData(canonical, title, description)
 const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
 ---
 <!doctype html>
-<html lang="en">
+<html lang={languages[locale].tag}>
   <head>
     <meta charset="UTF-8" />
     {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="097D15091E5F84BE59B56F74AC6DEB70" />}
@@ -34,6 +38,10 @@ const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
     {showHeader && <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />}
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
+    {alternatives.map(lang => (
+      <link rel="alternate" hreflang={lang === 'x-default' ? lang : languages[lang].tag}
+        href={new URL(localPath(Astro.url.pathname, lang === 'x-default' ? 'en' : lang), Astro.site)} />
+    ))}
     {!noindex && <link rel="describedby" type="text/plain" href={new URL('/llms.txt', Astro.site)} />}
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
@@ -41,7 +49,8 @@ const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
     <meta name="application-name" content="Combine PDF" />
     <meta name="apple-mobile-web-app-title" content="Combine PDF" />
     <meta name="msapplication-TileColor" content="#125ee8" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={languages[locale].og} />
+    {!noindex && available.filter(key => key !== locale).map(key => <meta property="og:locale:alternate" content={languages[key].og} />)}
     <meta property="og:site_name" content="Combine PDF" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />

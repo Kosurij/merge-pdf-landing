@@ -136,6 +136,7 @@
     "fallback": "Les aperçus ne sont pas disponibles. Sélectionnez les pages par numéro.",
     "invalidJump": "Saisissez un numéro de page entier de 1 à {total}."
   },
+  "exampleNames": {"expenses": "Frais", "supplies": "Fournitures", "courier": "Livraison", "lake": "Lac", "peaks": "Sommets", "valley": "Vallée"},
   "examples": {
     "shape": "Format de l’image d’exemple",
     "landscape": "Paysage",

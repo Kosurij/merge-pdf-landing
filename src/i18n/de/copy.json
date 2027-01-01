@@ -1,0 +1,108 @@
+{
+  "hero": "PDFs in Chrome",
+  "accent": "zusammenfügen",
+  "intro": "Füge PDFs und Bilder zu einem Dokument zusammen. Verschiebe, drehe oder lösche Seiten direkt in Chrome. Deine Dateien bleiben auf deinem Gerät.",
+  "pricingIntro": "Sofern verfügbar, umfasst der kostenlose Tarif {count} Exporte. Mit jedem kostenpflichtigen Tarif kannst du unbegrenzt PDFs speichern.",
+  "seePlans": "Tarife der Erweiterung ansehen",
+  "freeMerge": "Zwei PDFs kostenlos verbinden",
+  "twoOnly": "Nur zwei PDFs?",
+  "allSeven": "Alle sieben kostenlosen PDF-Werkzeuge ausprobieren",
+  "faqTitle": "Häufige Fragen",
+  "support": "Noch Fragen?",
+  "contact": "Support kontaktieren",
+  "cta": "Dateien in Chrome zusammenfügen",
+  "monthly": "Monatlich",
+  "month": "Monat",
+  "monthlyBilling": "Monatliche Verlängerung",
+  "yearly": "Jährlich",
+  "year": "Jahr",
+  "yearlyBilling": "Jährliche Verlängerung",
+  "lifetime": "Dauerlizenz",
+  "once": "Einmalige Zahlung",
+  "usd": "Alle Preise in US-Dollar. Den Tarif wählst du in der Erweiterung.",
+  "howTitle": "So fügst du PDF-Dateien in Chrome zusammen",
+  "panelAlt": "Combine PDF in der Seitenleiste mit einer Abrechnung, zwei Belegen und den Schaltflächen „Seiten anordnen“ und „Schnell verbinden“",
+  "toolsIntro": "Deine Dateien bleiben im Browser. Die Grenzen gelten pro Vorgang. Du kannst jeden Tag beliebig oft kostenlos neu starten, ohne Anmeldung und ohne Upload.",
+  "extensionTitle": "Mehrere Dateien in Chrome bearbeiten",
+  "extensionText": "Mit der Erweiterung kannst du Seiten neu anordnen, Fotos mit PDFs verbinden und eigene Trennstellen setzen.",
+  "footer": "Füge PDFs und Bilder zusammen, ordne Seiten neu und speichere dein Dokument in Chrome.",
+  "localProcessing": "Verarbeitung auf dem Gerät",
+  "organization": "Kobaltstack LLC entwickelt die Chrome-Erweiterung Combine PDF und die PDF-Werkzeuge für den Browser.",
+  "aboutHeading": "Über Combine PDF",
+  "maker": "Kobaltstack LLC entwickelt Combine PDF. Die Chrome-Erweiterung fasst Dokumente und Bilder zu einer PDF-Datei zusammen. Sie öffnet sich in der Seitenleiste. So bleibt dein Tab beim Sortieren der Dateien sichtbar.",
+  "receiptHeading": "Eine Abrechnung mit allen Belegen",
+  "receiptText": "Du hast eine Abrechnung als PDF und zwei Fotos von Belegen auf dem Handy. Übertrage die Fotos auf den Computer und öffne sie zusammen mit der Abrechnung. Ziehe jeden Beleg neben die zugehörige Seite und drehe quer liegende Scans.",
+  "receiptLink": "Zum Beispiel mit Belegen",
+  "webHeading": "Was kann die Website?",
+  "webText": "Du kannst zwei PDFs verbinden, ein PDF teilen, bis zu zwei Seiten extrahieren, ein PDF mit einem JPG kombinieren oder ein JPG-, PNG- oder WebP-Bild umwandeln. Die Grenzen gelten pro Vorgang.",
+  "larger": "In der Erweiterung kannst du mehr Dateien und einzelne Seiten bearbeiten und eigene Trennstellen setzen.",
+  "documentHeading": "Wo bleiben die Dokumente?",
+  "documentText": "Die Webtools nutzen den Arbeitsspeicher des Browsers. Die Erweiterung speichert lokale Arbeitskopien, damit du später weiterarbeiten kannst.",
+  "contactHeading": "Kontakt zu Combine PDF",
+  "contactIntro": "Bei Fragen zur Chrome-Erweiterung oder zu den Webtools schreib uns an",
+  "helpHeading": "Hilfe mit einer PDF-Datei",
+  "helpText": "Nenne uns das Werkzeug, die Browserversion und den Schritt, bei dem das Problem auftrat. Füge die genaue Fehlermeldung bei. Sende keine vertraulichen Dokumente oder Dateinamen mit persönlichen Angaben.",
+  "payHeading": "Zahlungen und Zugang",
+  "payText": "Gib die beim Kauf verwendete E-Mail-Adresse und das ungefähre Zahlungsdatum an. Bei einer Erstattung nenne bitte den Grund. Schicke keine Passwörter oder Kartennummern.",
+  "companyAddress": "Firmenanschrift",
+  "welcome": "Willkommen bei Combine PDF",
+  "welcomeIntro": "Die Erweiterung ist installiert. Öffne sie über die Chrome-Symbolleiste, um deine ersten Dateien zu verbinden.",
+  "chromeExtensions": "Erweiterungen",
+  "pinHeading": "Erweiterung anpinnen",
+  "pinText": "Klicke oben rechts in Chrome auf das Puzzleteil und dann im Menü „Erweiterungen“ auf die Stecknadel neben Combine PDF.",
+  "pinAlt": "Chrome-Symbolleiste mit Puzzleteil und Stecknadel neben Combine PDF",
+  "startHeading": "Zwei Dateien verbinden",
+  "startText": "Klicke auf das blaue Combine PDF-Symbol. Ziehe zwei Dateien in die Seitenleiste, ordne sie an und wähle „Schnell verbinden“. Für eine Vorschau wähle „Seiten anordnen“, „Zusammenfügen“ und „Herunterladen“.",
+  "startAlt": "Angepinntes Combine PDF-Symbol neben den Erweiterungen",
+  "uninstall": "Feedback zur Deinstallation",
+  "feedback": "Wie war deine Erfahrung mit Combine PDF?",
+  "guideLabel": "Anleitungen für Chrome",
+  "unlimited": "Unbegrenzt PDFs speichern",
+  "software": "Chrome-Erweiterung",
+  "desktop": "Chrome für Computer",
+  "extensionFeatures": ["Schnell verbinden", "Seiten anordnen", "Seiten drehen und entfernen", "JPG, PNG und WebP in PDF umwandeln", "Ausgewählte Seiten extrahieren", "PDF teilen und als ZIP speichern", "PDFs auf dem Gerät verarbeiten"],
+  "steps": [
+    {
+      "title": "Dateien hinzufügen",
+      "description": "Öffne Combine PDF über die Chrome-Symbolleiste. Ziehe die PDFs in die Seitenleiste oder klicke auf „Dateien hinzufügen“. Wähle bei Fotos auf Nachfrage „Umwandlung versuchen“."
+    },
+    {
+      "title": "Reihenfolge festlegen",
+      "description": "Ziehe die Dateien in die gewünschte Reihenfolge. Lege etwa die Abrechnung zuerst ab und sortiere die Belege wie die Ausgaben auf der Liste."
+    },
+    {
+      "title": "Als ein PDF speichern",
+      "description": "„Schnell verbinden“ speichert sofort alle Seiten. Um einzelne Seiten zu verschieben oder zu löschen, wähle „Seiten anordnen“, dann „Zusammenfügen“. Prüfe die Vorschau und klicke auf „Herunterladen“."
+    }
+  ],
+  "faqs": [
+    {
+      "title": "Kann ich PDFs ohne Upload zusammenfügen?",
+      "description": "Ja. Die Erweiterung verarbeitet PDF-Dateien und Bilder auf deinem Gerät. Sie lädt die Inhalte beim Verbinden, Teilen oder Umwandeln nicht hoch. Zugriffsprüfungen, Zahlungen und Nutzungsanalysen können eine Internetverbindung erfordern."
+    },
+    {
+      "title": "Kann ich zwei PDFs ohne Erweiterung verbinden?",
+      "description": "Ja. Das kostenlose Webtool fügt zwei vollständige PDF-Dateien im Browser zusammen. Für drei oder mehr Dateien oder zum Verschieben einzelner Seiten nutze die Chrome-Erweiterung."
+    },
+    {
+      "title": "Wie oft kann ich kostenlos exportieren?",
+      "description": "Wo der kostenlose Tarif verfügbar ist, umfasst er {count} abgeschlossene Exporte. Du kannst vor dem Download die Vorschau prüfen und Seiten sortieren. Danach stehen Monatsabo, Jahresabo oder Dauerlizenz zur Wahl."
+    },
+    {
+      "title": "Kann ich einzelne Seiten aus zwei PDFs verbinden?",
+      "description": "Ja. Öffne beide Dateien und wähle unter „Seiten anordnen“ die Option „Seiten extrahieren“. Markiere die Seiten und klicke auf „Extrahieren“. Lass „Einzelne PDFs“ für eine gemeinsame Datei ausgeschaltet."
+    },
+    {
+      "title": "Welche Bilder kann ich hinzufügen?",
+      "description": "Jedes JPG-, PNG- oder WebP-Bild wird zu einer Seite. Du kannst Bilder und PDFs mischen oder ein PDF nur aus Bildern erstellen."
+    },
+    {
+      "title": "Funktioniert das auch auf Mac und Chromebook?",
+      "description": "Ja. Nutze Chrome für macOS, ChromeOS, Windows oder Linux. Auf dem Smartphone stehen die kostenlosen Webtools im Browser zur Verfügung."
+    },
+    {
+      "title": "Bleiben meine Originale erhalten?",
+      "description": "Ja. Die Erweiterung speichert eine neue PDF- oder ZIP-Datei. Auch wenn du Seiten löschst, drehst oder verschiebst, bleiben deine Originale unverändert."
+    }
+  ]
+}

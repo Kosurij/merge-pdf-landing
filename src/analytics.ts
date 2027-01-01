@@ -1,4 +1,5 @@
 import { landingPage, landingPages, placements } from './data/paths.ts'
+import { languages, localPath, locales } from './i18n/locale.ts'
 
 type Counter = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number }
 
@@ -8,7 +9,7 @@ declare global {
 
 const counterId = Number(document.body.dataset.counter)
 const enabled = location.hostname === 'combinepdf.now' && counterId > 0
-const onWelcome = /^\/welcome\/?$/.test(location.pathname)
+const onWelcome = /^\/welcome\/?$/.test(localPath(location.pathname, 'en'))
 const page = landingPage(location.pathname)
 const clickKey = 'combinepdf:last-store-click'
 const day = 24 * 60 * 60 * 1000
@@ -35,7 +36,7 @@ function trackClick(event: MouseEvent) {
   const placement = link?.dataset.placement
   if (page && placement && placements.some(value => value === placement)) {
     try {
-      localStorage.setItem(clickKey, JSON.stringify({ page, placement, at: Date.now() }))
+      localStorage.setItem(clickKey, JSON.stringify({ page, placement, locale: document.documentElement.lang, at: Date.now() }))
     } catch { /* Storage is optional. */ }
     track('cws_install_click', { placement })
   }
@@ -51,16 +52,16 @@ function checkWelcome() {
   try {
     const raw = localStorage.getItem(clickKey)
     if (!raw) return
-    const { placement, at, page: source_page = 'home' } = JSON.parse(raw)
+    const { placement, at, page: source_page = 'home', locale: source_locale = 'en' } = JSON.parse(raw)
     const age = Date.now() - at
     if (!Number.isSafeInteger(at) || age < 0 || age > day || !placements.includes(placement)
-      || !Object.values(landingPages).includes(source_page)) {
+      || !locales.some(key => languages[key].tag === source_locale) || !Object.values(landingPages).includes(source_page)) {
       localStorage.removeItem(clickKey)
       return
     }
     if (!opened || document.referrer.startsWith(location.origin + '/')) return
     localStorage.removeItem(clickKey)
-    track('cws_welcome_24h', { placement, source_page })
+    track('cws_welcome_24h', { placement, source_page, source_locale })
   } catch {
     try { localStorage.removeItem(clickKey) } catch { /* Storage is blocked. */ }
   }

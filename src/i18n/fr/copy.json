@@ -1,0 +1,108 @@
+{
+  "hero": "Fusionnez vos PDF",
+  "accent": "dans Chrome",
+  "intro": "Réunissez vos PDF et vos images en un document. Déplacez, faites pivoter ou supprimez des pages dans Chrome. Vos fichiers restent sur votre appareil.",
+  "pricingIntro": "Lorsqu’elle est disponible, l’offre gratuite comprend {count} exportations. Toutes les offres payantes permettent d’enregistrer des PDF sans limite.",
+  "seePlans": "Voir les offres de l’extension",
+  "freeMerge": "Fusionner deux PDF gratuitement",
+  "twoOnly": "Seulement deux PDF ?",
+  "allSeven": "Essayer les sept outils PDF gratuits",
+  "faqTitle": "Questions fréquentes",
+  "support": "Une autre question ?",
+  "contact": "Contacter l’assistance",
+  "cta": "Fusionnez vos fichiers dans Chrome",
+  "monthly": "Mensuel",
+  "month": "mois",
+  "monthlyBilling": "Renouvellement chaque mois",
+  "yearly": "Annuel",
+  "year": "an",
+  "yearlyBilling": "Renouvellement chaque année",
+  "lifetime": "À vie",
+  "once": "Paiement unique",
+  "usd": "Prix en dollars américains. Choisissez une offre dans l’extension.",
+  "howTitle": "Comment fusionner des PDF dans Chrome",
+  "panelAlt": "Panneau latéral avec une note de frais, deux reçus et les boutons Organiser les pages et Fusion rapide",
+  "toolsIntro": "Les fichiers sont traités dans votre navigateur. Les limites s’appliquent à chaque opération. Recommencez gratuitement sans quota quotidien, sans inscription et sans envoyer vos fichiers.",
+  "extensionTitle": "Traitez plusieurs fichiers dans Chrome",
+  "extensionText": "Avec l’extension, réorganisez les pages, assemblez photos et PDF ou choisissez les points de découpe.",
+  "footer": "Réunissez PDF et images, organisez les pages et enregistrez le document dans Chrome.",
+  "localProcessing": "Traitement sur votre appareil",
+  "organization": "Kobaltstack LLC développe l’extension Chrome Combine PDF et ses outils PDF pour le navigateur.",
+  "aboutHeading": "À propos de Combine PDF",
+  "maker": "Kobaltstack LLC développe Combine PDF, une extension qui réunit documents et images en un PDF. Elle s’ouvre dans le panneau latéral de Chrome. Votre onglet reste visible pendant que vous organisez les fichiers.",
+  "receiptHeading": "Une note de frais avec tous ses reçus",
+  "receiptText": "Vous avez une note de frais en PDF et deux photos de reçus sur votre téléphone. Transférez les photos sur votre ordinateur et ouvrez-les avec le PDF. Glissez chaque reçu à côté de la page correspondante et redressez les scans de travers.",
+  "receiptLink": "Voir l’exemple des reçus",
+  "webHeading": "Ce que permet le site",
+  "webText": "Vous pouvez fusionner deux PDF, diviser un PDF, extraire jusqu’à deux pages, assembler un PDF et un JPG ou convertir une image JPG, PNG ou WebP. Les limites s’appliquent à chaque opération.",
+  "larger": "Avec l’extension, vous pouvez traiter plus de fichiers, modifier des pages et choisir où diviser le document.",
+  "documentHeading": "Où vont vos documents ?",
+  "documentText": "Les outils web traitent les fichiers dans la mémoire du navigateur. L’extension garde des copies de travail locales pour reprendre la modification plus tard.",
+  "contactHeading": "Contacter Combine PDF",
+  "contactIntro": "Pour toute question sur l’extension ou les outils web, écrivez à",
+  "helpHeading": "Besoin d’aide avec un PDF ?",
+  "helpText": "Indiquez l’outil utilisé, la version de votre navigateur et l’étape qui pose problème. Joignez le message d’erreur exact. N’envoyez ni documents privés ni noms de fichiers qui permettent de vous identifier.",
+  "payHeading": "Paiements et accès",
+  "payText": "Précisez l’adresse utilisée lors de l’achat et la date approximative du paiement. Pour un remboursement, expliquez le motif de votre demande. N’envoyez aucun mot de passe ni numéro de carte.",
+  "companyAddress": "Adresse de l’entreprise",
+  "welcome": "Bienvenue dans Combine PDF",
+  "welcomeIntro": "L’extension est installée. Ouvrez-la dans la barre d’outils de Chrome pour fusionner vos premiers fichiers.",
+  "chromeExtensions": "Extensions",
+  "pinHeading": "Épinglez l’extension",
+  "pinText": "Cliquez sur la pièce de puzzle en haut à droite de Chrome. Dans le menu Extensions, cliquez sur l’épingle à côté de Combine PDF.",
+  "pinAlt": "Barre d’outils avec la pièce de puzzle et l’épingle à côté de Combine PDF",
+  "startHeading": "Fusionnez vos deux premiers fichiers",
+  "startText": "Cliquez sur l’icône bleue de Combine PDF. Glissez deux fichiers dans le panneau, mettez-les dans l’ordre et choisissez « Fusion rapide ». Pour voir l’aperçu, choisissez « Organiser les pages », « Fusionner », puis « Télécharger ».",
+  "startAlt": "Icône de Combine PDF épinglée à côté des extensions",
+  "uninstall": "Avis après désinstallation",
+  "feedback": "Donnez-nous votre avis après avoir désinstallé l’extension Combine PDF.",
+  "guideLabel": "Guides pour Chrome",
+  "unlimited": "Enregistrement illimité de PDF",
+  "software": "Extension Chrome",
+  "desktop": "Chrome pour ordinateur",
+  "extensionFeatures": ["Fusion rapide", "Organiser les pages", "Faire pivoter et supprimer des pages", "Convertir des images JPG, PNG et WebP en PDF", "Extraire les pages sélectionnées", "Diviser un PDF et enregistrer les fichiers dans une archive ZIP", "Traiter les PDF sur l’appareil"],
+  "steps": [
+    {
+      "title": "Ajoutez vos fichiers",
+      "description": "Ouvrez Combine PDF dans la barre d’outils de Chrome. Glissez les PDF dans le panneau latéral ou cliquez sur « Ajouter des fichiers ». Pour ajouter une photo, choisissez « Essayer de convertir » si cette option apparaît."
+    },
+    {
+      "title": "Choisissez l’ordre",
+      "description": "Faites glisser les fichiers dans l’ordre de lecture. Pour une note de frais, placez le récapitulatif en premier, puis les reçus dans l’ordre des dépenses."
+    },
+    {
+      "title": "Enregistrez un seul PDF",
+      "description": "Choisissez « Fusion rapide » pour enregistrer toutes les pages. Pour en déplacer ou en supprimer, choisissez « Organiser les pages », cliquez sur « Fusionner », vérifiez l’aperçu puis cliquez sur « Télécharger »."
+    }
+  ],
+  "faqs": [
+    {
+      "title": "Puis-je fusionner des PDF sans les envoyer sur un serveur ?",
+      "description": "Oui. L’extension traite les PDF et les images sur votre appareil. Elle n’envoie pas leur contenu pour les fusionner, les diviser ou les convertir. La vérification des accès, les paiements et les statistiques peuvent nécessiter une connexion."
+    },
+    {
+      "title": "Puis-je fusionner deux PDF sans installer l’extension ?",
+      "description": "Oui. L’outil web gratuit fusionne deux PDF entiers dans votre navigateur. Pour trois fichiers ou plus ou pour déplacer certaines pages, utilisez l’extension Chrome."
+    },
+    {
+      "title": "Combien d’exportations gratuites propose l’extension ?",
+      "description": "Lorsqu’elle est disponible, l’offre gratuite inclut {count} exportations terminées. Vous pouvez prévisualiser et réorganiser les pages avant de télécharger le fichier. Ensuite, choisissez l’offre mensuelle, annuelle ou à vie."
+    },
+    {
+      "title": "Puis-je réunir quelques pages de deux PDF ?",
+      "description": "Oui. Ajoutez les fichiers et choisissez « Extraire des pages » dans « Organiser les pages ». Cochez les pages, puis cliquez sur « Extraire ». Laissez « PDF distincts » désactivé pour obtenir une seule pièce jointe."
+    },
+    {
+      "title": "Quelles images puis-je ajouter ?",
+      "description": "Chaque image JPG, PNG ou WebP devient une page. Vous pouvez mélanger photos et PDF ou créer un PDF uniquement à partir d’images."
+    },
+    {
+      "title": "Puis-je utiliser un Mac ou un Chromebook ?",
+      "description": "Oui. Utilisez Chrome sur un ordinateur sous macOS, ChromeOS, Windows ou Linux. Sur téléphone, essayez les outils web gratuits dans votre navigateur."
+    },
+    {
+      "title": "Mes originaux seront-ils modifiés ?",
+      "description": "Non. L’extension enregistre un nouveau PDF ou ZIP. Même si vous supprimez, déplacez ou faites pivoter des pages, vos originaux restent intacts."
+    }
+  ]
+}
