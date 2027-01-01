@@ -110,8 +110,9 @@ test('preview builds stay silent and blocked storage does not break tracking', a
   assert.deepEqual(welcome.goals().map(([name]) => name), ['welcome_open'])
 })
 
-test('the tool excludes replay and attributes the install prompt without including file data', async () => {
-  for (const path of ['/tools/merge-pdf/', '/tools/merge-pdf', '/tools/merge-pdf/index.html']) {
+test('each local tool excludes replay and attributes the install prompt without including file data', async () => {
+  for (const path of ['/tools/merge-pdf/', '/tools/merge-pdf', '/tools/merge-pdf/index.html', '/tools/split-pdf/', '/tools/split-pdf', '/tools/split-pdf/index.html']) {
+    const source = path.includes('split') ? 'tool_split_pdf' : 'merge_pdf'
     memory.clear()
     const tool = await open(path + '?file=private.pdf')
     const init = window.ym.a[0][2]
@@ -119,16 +120,16 @@ test('the tool excludes replay and attributes the install prompt without includi
     const goals = ['preview_started', 'preview_succeeded', 'preview_download', 'preview_limit']
     for (const name of goals) tool.track(name)
     tool.click('[data-placement="limit"]')
-    const params = { locale: 'en', page: 'merge_pdf' }
+    const params = { locale: 'en', page: source }
     assert.deepEqual(tool.goals(), [
       ...goals.map(name => [name, params]),
       ['cws_install_click', { ...params, placement: 'limit' }],
     ])
     const { at, ...payload } = JSON.parse(memory.get(key))
     assert.ok(Number.isInteger(at))
-    assert.deepEqual(payload, { placement: 'limit', page: 'merge_pdf' })
+    assert.deepEqual(payload, { placement: 'limit', page: source })
     assert.deepEqual((await open('/welcome/')).goals().at(-1), [
-      'cws_welcome_24h', { locale: 'en', page: 'welcome', placement: 'limit', source_page: 'merge_pdf' },
+      'cws_welcome_24h', { locale: 'en', page: 'welcome', placement: 'limit', source_page: source },
     ])
   }
 })

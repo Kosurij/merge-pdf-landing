@@ -1,0 +1,196 @@
+---
+import InstallButton from './InstallButton.astro'
+import logo from '../assets/logo.png'
+import mergeDemo from '../assets/demos/merge.mp4?url'
+import splitDemo from '../assets/demos/split.mp4?url'
+
+interface Props { mode: 'merge' | 'split' }
+const split = Astro.props.mode === 'split'
+---
+<div id={split ? "splitter" : "merger"} data-pdf-tool={Astro.props.mode}>
+  <div id="drop-area" class="ym-hide-content">
+    <div id="select">
+      <input id="pdf-input" aria-label={split ? "PDF file" : "PDF files"} type="file" accept=".pdf,application/pdf" multiple={split ? undefined : true} hidden />
+      {split ? (
+        <svg id="empty" aria-hidden="true" width="154" height="106" viewBox="0 0 154 106" fill="none">
+          <path d="M48 6H93L115 28V90Q115 98 107 98H48Q40 98 40 90V14Q40 6 48 6Z" fill="white" stroke="#bfd3f1"/>
+          <path d="M93 6V21Q93 28 100 28H115Z" fill="#c6ddff"/>
+          <rect x="32" y="18" width="44" height="23" rx="4" fill="#f93a43"/>
+          <text x="54" y="34" font-size="15" fill="white" font-weight="800" text-anchor="middle">PDF</text>
+          <path d="M27 56H128" stroke="#125ee8" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M56 72H97M56 82H84" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="112" cy="56" r="17" fill="#125ee8" stroke="white" stroke-width="3"/>
+          <g stroke="white" stroke-width="2" stroke-linecap="round">
+            <circle cx="106" cy="50" r="3"/><circle cx="106" cy="62" r="3"/>
+            <path d="M108 52L119 63M108 60L119 49"/>
+          </g>
+        </svg>
+      ) : (
+        <svg id="empty" aria-hidden="true" width="154" height="106" viewBox="0 0 154 106" fill="none">
+          <g transform="translate(22 16) rotate(-12 35 40)">
+            <path d="M8 0H43L64 21V75Q64 83 56 83H8Q0 83 0 75V8Q0 0 8 0Z" fill="white" stroke="#bfd3f1"/>
+            <path d="M43 0V14Q43 21 50 21H64Z" fill="#c6ddff"/>
+            <rect x="-4" y="15" width="42" height="22" rx="4" fill="#f93a43"/>
+            <text x="17" y="31" font-size="15" fill="white" font-weight="800" text-anchor="middle">PDF</text>
+            <path d="M12 50H50M12 59H50M12 68H39" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(72 8) rotate(12 32 41)">
+            <path d="M8 0H43L64 21V75Q64 83 56 83H8Q0 83 0 75V8Q0 0 8 0Z" fill="white" stroke="#bfd3f1"/>
+            <path d="M43 0V14Q43 21 50 21H64Z" fill="#c6ddff"/>
+            <path d="M12 17H30" stroke="#1b65ee" stroke-width="6" stroke-linecap="round"/>
+            <path d="M12 32H50M12 41H41" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
+            <path d="M17 69V59M32 69V50M47 69V55" stroke-width="9" stroke="#358bff"/>
+          </g>
+          <circle cx="76" cy="61" r="17" fill="#125ee8" stroke="white" stroke-width="3"/>
+          <path d="M76 54V68M69 61H83" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      )}
+      <ol id="files" hidden>
+        {(split ? [1] : [1, 2]).map(n => (
+          <li hidden>
+            <span>{n}</span>
+            <bdi></bdi>
+            <button type="button" aria-label={'Remove PDF ' + n}>
+              <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18"/>
+              </svg>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div id="picker">
+        <button type="button" id="choose" class="primary" disabled>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 19V5q0-2 2-2h5l3 3h6q2 0 2 2v3M3 19l3-9h17l-3 9q-.4 1-2 1H5q-2 0-2-1Z"/>
+          </svg>
+          <span id="choose-text">{split ? 'Choose a PDF' : 'Choose PDF files'}</span>
+        </button>
+        <p id="hint">{split ? 'or drop one PDF here' : 'or drop two PDFs here'}</p>
+      </div>
+      {split ? (
+        <div id="interval-actions" hidden>
+          <label>Pages per file <input type="number" id="interval" min="1" value="1" step="1" inputmode="numeric" required aria-describedby="ranges"/></label>
+          <p id="ranges" aria-live="polite"></p>
+          <button type="button" id="split" class="primary">Split PDF</button>
+        </div>
+      ) : (
+        <div id="pair-actions" hidden>
+          <div class="extra">
+            <button type="button" id="swap">Swap order</button>
+            <button type="button" id="more">Merge 3+ files</button>
+          </div>
+          <button type="button" id="merge" class="primary">Merge PDFs</button>
+        </div>
+      )}
+    </div>
+
+    <div id="limit" hidden>
+      <img src={logo.src} alt="" width="50" height="50" />
+      <h2 tabindex="-1" id="limit-title">{split ? 'Working with multiple PDFs?' : 'Combine 3+ files in Chrome'}</h2>
+      <p>{split
+        ? 'This page splits one PDF at a time. To work across several documents, open them in Combine PDF for Chrome and choose Organize Pages.'
+        : 'This page merges two PDFs at a time. For more files, install Combine PDF and select the whole set in the Chrome side panel.'}</p>
+      <InstallButton placement="limit" />
+      <button id="back" class="quiet" type="button">{split ? 'Use one PDF here' : 'Use just two PDFs here'}</button>
+    </div>
+
+    <div id="busy" hidden>
+      <h2 role="status" id="progress">Merging on your device…</h2>
+      <button id="cancel" class="quiet" type="button">Cancel</button>
+    </div>
+
+    <div id="ready" hidden>
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="26" fill="#d5faed"/>
+        <path d="m15 26 8 8 15-16" fill="none" stroke="#008552" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+      </svg>
+      <h2 role="status">{split ? 'Your ZIP is ready' : 'Your PDF is ready'}</h2>
+      <p>{split ? 'Split.zip' : 'Combined.pdf'} · <span id="page-total"></span></p>
+      <button type="button" id="download" class="primary">{split ? 'Download ZIP' : 'Download PDF'}</button>
+      <button type="button" class="quiet" id="reset">Start over</button>
+    </div>
+    <p id="notice" role="status" tabindex="-1"></p>
+  </div>
+  <noscript><p>Turn on JavaScript to {split ? 'split a PDF' : 'combine PDFs'} on your device.</p></noscript>
+  <aside id="promotion">
+    <div>
+      <h2>{split ? 'Need different page ranges?' : 'Need more than two files?'}</h2>
+      <p>{split
+        ? 'Mark custom breaks between pages with the scissors in Combine PDF for Chrome.'
+        : 'Merge more PDFs, add photos and drag individual pages into order with Combine PDF for Chrome.'}
+        {' '}<a href="/#pricing">See plans</a>
+      </p>
+      <div id="offer"><InstallButton placement="tool" compact /></div>
+      <div id="after-merge" hidden><InstallButton placement="result" compact /></div>
+    </div>
+    <button id="demo-control" type="button" hidden aria-label="Play extension demo" aria-describedby="demo-caption">
+      <video data-src={split ? splitDemo : mergeDemo} width="904" height="526" muted playsinline preload="none" aria-hidden="true"></video>
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="white">
+        <circle cx="16" cy="16" r="16" fill="#102344" fill-opacity=".83"/>
+        <path class="play" d="m12 9 11 7-11 7z"/>
+        <path class="pause" d="M11 10h3.5v12H11zm6.5 0H21v12h-3.5z"/>
+      </svg>
+    </button>
+    <span class="visually-hidden" id="demo-caption">{split
+      ? 'In the extension, a cut after page two separates April and May into two PDFs.'
+      : 'In the extension, the supplies receipt moves ahead of the courier receipt.'}</span>
+  </aside>
+</div>
+
+<script>
+  import { setupPicker } from '../merge/picker'
+  setupPicker(document.querySelector<HTMLElement>('[data-pdf-tool]')!)
+</script>
+
+<style>
+[hidden] { display: none !important; }
+#drop-area { display: grid; align-items: center; min-height: 312px; padding: 26px; border: 2px dashed #95b9f4; background: var(--color-background-secondary); border-radius: 22px; }
+@media (scripting: none) { #drop-area { display: none; } }
+#drop-area.over { border-color: var(--color-accent); background: var(--color-tint); }
+#empty { display: block; margin: 0 auto 21px; filter: drop-shadow(0 6px 6px #143d911a); }
+.primary { display: inline-flex; gap: 10px; align-items: center; justify-content: center; padding: 13px 28px; min-height: 56px; background: var(--color-button); color: white; font-size: 17px; font-weight: 650; letter-spacing: -.02em; border-radius: 12px; box-shadow: var(--shadow-md); }
+.primary:hover { background: var(--color-button-hover); }
+#hint, .quiet { margin: 12px auto 0; font-size: 15px; }
+.quiet, .extra button { display: block; font-size: 15px; font-weight: 550; color: var(--color-accent); padding: 6px; }
+.quiet:hover, .extra button:hover { text-decoration: underline; }
+#files, .extra { max-width: 470px; margin-inline: auto; }
+#files { margin-bottom: 14px; }
+li { display: flex; align-items: center; margin: 8px 0; padding: 7px 6px 7px 14px; gap: 12px; background: var(--color-background); border-radius: 12px; border: 1px solid var(--color-border); box-shadow: var(--shadow-md); font-weight: 600; text-align: left; }
+li span { color: var(--color-accent); font-variant-numeric: tabular-nums; }
+li bdi { overflow-wrap: anywhere; min-width: 0; }
+li button { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; margin-left: auto; color: var(--color-text-secondary); }
+li button:hover { color: var(--color-accent); }
+.extra { display: flex; flex-wrap: wrap; justify-content: space-between; margin-block: -6px 12px; }
+#limit-title:focus, #notice:focus { outline: none; }
+#notice:empty { display: none; }
+#notice { margin-top: 16px; }
+h2 { font-size: clamp(24px, 3vw, 30px); }
+#limit h2, #ready h2 { margin-top: 8px; }
+#limit p, #ready p { margin: 8px auto 18px; max-width: 52ch; text-wrap: pretty; }
+#interval-actions label { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; }
+#interval { font: inherit; color: inherit; width: 92px; padding: 7px 10px; border: 1px solid var(--color-border); border-radius: 9px; background: var(--color-background); }
+#ranges { margin: 10px auto 16px; font-size: 15px; }
+.primary:disabled { opacity: .55; cursor: default; }
+#promotion { display: flex; text-align: left; align-items: center; justify-content: space-between; gap: 26px; margin-top: 32px; }
+#promotion h2 { font-size: 23px; margin-bottom: 6px; }
+#promotion p { max-width: 54ch; }
+#promotion a { white-space: nowrap; text-decoration: underline; }
+#promotion > div { flex: 1; }
+#promotion:not(.demo) > div { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; }
+#promotion:not(.demo) :is(#offer, #after-merge) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.demo :is(#offer, #after-merge) { margin-top: 16px; }
+#drop-area.compact { min-height: 264px; }
+video { width: 100%; height: auto; display: block; border-radius: inherit; }
+#demo-control svg { position: absolute; bottom: 9px; right: 9px; }
+#demo-control.playing .play, #demo-control:not(.playing) .pause { display: none; }
+#demo-control { position: relative; width: min(50%, 400px); border-radius: 14px; border: 1px solid var(--color-border); background: var(--color-background-secondary); box-shadow: var(--shadow-md); }
+@media (max-width: 680px) {
+  #drop-area { padding: 22px 12px; min-height: 282px; }
+  .extra { justify-content: space-evenly; }
+  .extra button { font-size: 14px; padding-inline: 3px; }
+  #promotion { flex-direction: column; text-align: center; gap: 20px; }
+  #promotion:not(.demo) > div { display: block; }
+  #offer, #after-merge { margin-top: 16px; }
+  #demo-control { width: min(100%, 420px); }
+}
+</style>

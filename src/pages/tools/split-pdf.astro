@@ -1,0 +1,20 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro'
+import PdfTool from '../../components/PdfTool.astro'
+import { webSplitter } from '../../data/tools'
+---
+<ToolPage tool={webSplitter} intro="Split one PDF into multiple files on your device. Download all parts in one ZIP for free.">
+  <Fragment slot="heading">Split <span>PDF</span></Fragment>
+  <PdfTool mode="split" />
+  <Fragment slot="details">
+    <h2>Before you split</h2>
+    <h3>Can I split a PDF in half?</h3>
+    <p>Yes. Set the interval to half the page count, rounded up. For a 15-page file, enter 8. The PDF splitter will put pages 1–8 in the first file and 9–15 in the second.</p>
+    <h3>What if the documents have different lengths?</h3>
+    <p>Use the Chrome extension to <a href={webSplitter.guide}>place breaks between individual pages</a>. For example, cut after pages 2 and 5 to separate a two-page invoice, a three-page invoice and the rest of a scan.</p>
+    <h3>Can I keep only a few pages?</h3>
+    <p>Splitting keeps every page. To save just the pages you need, try the <a href="/tools/extract-pdf-pages/">page selection example</a> and use Extract pages in Chrome.</p>
+    <h3>What happens to my file?</h3>
+    <p>Your browser reads one PDF locally. Use an ordinary PDF without passwords or form fields. Start over or leave the page to clear the selection and result. <a href="/legal/privacy/">Privacy policy</a></p>
+  </Fragment>
+</ToolPage>

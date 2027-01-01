@@ -1,43 +1,18 @@
 ---
-import Layout from '../../layouts/Layout.astro'
-import Breadcrumbs from '../../components/Breadcrumbs.astro'
-import PdfMerger from '../../components/PdfMerger.astro'
-import WorkflowSteps from '../../components/WorkflowSteps.astro'
+import ToolPage from '../../layouts/ToolPage.astro'
+import PdfTool from '../../components/PdfTool.astro'
 import { webMerger } from '../../data/workflows'
 ---
-<Layout title={webMerger.title} description={webMerger.description}>
-  <Breadcrumbs label={webMerger.label} />
-  <main>
-    <section class="wrap trial" aria-labelledby="heading">
-      <h1 id="heading">Combine <span>two PDFs</span></h1>
-      <p class="lead">Free in your browser. Your files stay on your device.</p>
-      <PdfMerger />
-    </section>
-    <section class="steps" id="instructions">
-      <div class="wrap">
-        <h2>{webMerger.howTo}</h2>
-        <WorkflowSteps steps={webMerger.steps} />
-      </div>
-    </section>
-    <section class="wrap questions">
-      <h2>Before you merge</h2>
-      <h3>Can I include only part of the second PDF?</h3>
-      <p>The web tool joins both documents in full. To <a href="/guides/extract-pages-from-pdf/">select individual pages</a> or <a href="/guides/add-pages-to-pdf/">insert a photo between pages</a>, open the Chrome extension.</p>
-      <h3>Does this count toward my free extension exports?</h3>
-      <p>No. The two-file web merger is free and separate from the <a href="/#pricing">extension plans</a>. You don’t need an account to download the result.</p>
-      <h3>What happens to my documents?</h3>
-      <p>Your browser combines the pages locally. Start over or leave the page to clear the selection and result. Your originals and any copies you downloaded stay on your device. <a href="/privacypolicy/">Privacy policy</a></p>
-    </section>
-  </main>
-</Layout>
-<style>
-.trial { max-width: 808px; margin-block: clamp(24px, 3vw, 46px) var(--section-space); text-align: center; }
-h1 { font-size: clamp(36px, 5vw, 66px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
-span { color: var(--color-accent); }
-.lead { font-size: clamp(17px, 1.5vw, 20px); margin: 14px auto 28px; text-wrap: balance; }
-.steps { background: var(--color-background-secondary); padding-block: var(--section-space); }
-h2 { text-align: center; text-wrap: balance; margin-bottom: 36px; }
-.questions { max-width: 750px; padding-block: var(--section-space); }
-h3 { margin: 30px 0 8px; }
-.questions a { text-decoration: underline; }
-</style>
+<ToolPage tool={webMerger} intro="Free in your browser. Your files stay on your device.">
+  <Fragment slot="heading">Combine <span>two PDFs</span></Fragment>
+  <PdfTool mode="merge" />
+  <Fragment slot="details">
+    <h2>Before you merge</h2>
+    <h3>Can I include only part of the second PDF?</h3>
+    <p>The web tool joins both documents in full. To <a href="/tools/extract-pdf-pages/">select individual pages</a> or <a href="/tools/combine-pdf-and-jpg/">combine a PDF and photos</a>, open the Chrome extension.</p>
+    <h3>Does this count toward my free extension exports?</h3>
+    <p>No. The two-file web merger is free and separate from the <a href="/#pricing">extension plans</a>. You don’t need an account to download the result.</p>
+    <h3>What happens to my documents?</h3>
+    <p>Your browser combines the pages locally. Start over or leave the page to clear the selection and result. Your originals and any copies you downloaded stay on your device. <a href="/legal/privacy/">Privacy policy</a></p>
+  </Fragment>
+</ToolPage>

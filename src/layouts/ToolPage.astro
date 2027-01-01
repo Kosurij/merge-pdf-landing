@@ -1,0 +1,42 @@
+---
+import Layout from './Layout.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import WorkflowSteps from '../components/WorkflowSteps.astro'
+import type { webMerger } from '../data/workflows'
+
+interface Props {
+  tool: Pick<typeof webMerger, 'title' | 'description' | 'label' | 'howTo'> & { steps: Readonly<typeof webMerger.steps> }
+  intro: string
+}
+const { tool, intro } = Astro.props
+---
+<Layout title={tool.title} description={tool.description}>
+  <Breadcrumbs label={tool.label} />
+  <main>
+    <section class="wrap trial" aria-labelledby="heading">
+      <h1 id="heading"><slot name="heading" /></h1>
+      <p class="lead">{intro}</p>
+      <slot />
+    </section>
+    <section class="steps" id="instructions">
+      <div class="wrap">
+        <h2>{tool.howTo}</h2>
+        <WorkflowSteps steps={tool.steps} />
+      </div>
+    </section>
+    <section class="wrap questions">
+      <slot name="details" />
+    </section>
+  </main>
+</Layout>
+<style>
+.trial { max-width: 840px; margin-block: clamp(24px, 3vw, 46px) var(--section-space); text-align: center; }
+h1 { font-size: clamp(36px, 5vw, 66px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
+h1 :global(span) { color: var(--color-accent); }
+.lead { font-size: clamp(17px, 1.5vw, 20px); margin: 14px auto 28px; max-width: 60ch; text-wrap: balance; }
+.steps { background: var(--color-background-secondary); padding-block: var(--section-space); }
+h2, .questions :global(h2) { text-align: center; text-wrap: balance; margin-bottom: 36px; }
+.questions { max-width: 750px; padding-block: var(--section-space); }
+.questions :global(h3) { margin: 30px 0 8px; }
+.questions :global(a) { text-decoration: underline; }
+</style>

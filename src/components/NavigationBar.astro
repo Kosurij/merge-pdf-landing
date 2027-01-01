@@ -1,11 +1,17 @@
 ---
 import InstallButton from './InstallButton.astro'
+import ToolIcon from './ToolIcon.astro'
 import logo from '../assets/logo.png'
-import { landingPage, mergerPath } from '../data/paths'
+import { landingPage } from '../data/paths'
+import { directory, toolGroups } from '../data/tools'
 
 const path = Astro.url.pathname
 const links = [
-  [mergerPath, 'Merge 2 PDFs'], ['/#how-it-works', 'How it works'], ['/#features', 'PDF tools'], ['/#pricing', 'Pricing'], ['/#faq', 'FAQ'],
+  ['/demo/', 'Demo', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM10 8l6 4-6 4Z'],
+  ['/#features', 'Features', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
+  ['/#how-it-works', 'How it works', 'M3 6l1.5 1.5L7 4.5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5M11 6h10M11 12h10M11 18h10'],
+  ['/#pricing', 'Pricing', 'M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9zM8 8h.1'],
+  ['/#faq', 'FAQ', 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01'],
 ]
 ---
 <header class="navbar">
@@ -13,66 +19,147 @@ const links = [
     <a class="brand" href="/">
       <img src={logo.src} width="36" height="36" alt="" /> Combine PDF
     </a>
-    <button class="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
+    <button type="button" class="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
       <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path class="bars" d="M3 5h18M3 12h18M3 19h18" />
         <path class="close" d="M5 5l14 14M19 5 5 19"/>
       </svg>
     </button>
     <nav id="main-nav" aria-label="Main">
-      {links.map(([url, label]) => <a href={url} aria-current={path === url ? 'page' : undefined}>{label}</a>)}
+      <div class="tools">
+        <button type="button" class:list={['link', { current: path.startsWith(directory.path) }]} id="tool-toggle" aria-controls="tool-links" aria-expanded="false" title="Tools">
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 6.5 17.5 10l4.2-4.2a6.5 6.5 0 0 1-8.6 8.3l-7 7a2.3 2.3 0 0 1-3.2-3.2l7-7a6.5 6.5 0 0 1 8.3-8.6z" />
+          </svg>
+          <span>Tools</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a class="link fallback" href={directory.path}>Tools</a>
+        <div id="tool-links">
+          <button type="button" id="menu-back"><span aria-hidden="true">←</span> Main</button>
+          <div class="groups">
+            {toolGroups.map(group => (
+              <div role="group" aria-label={group.name}>
+                <p>{group.name}</p>
+                {group.pages.map(tool => (
+                  <a href={tool.path} aria-current={path === tool.path ? 'page' : undefined}>
+                    <ToolIcon name={tool.key} />{tool.label}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div class="all"><a href={directory.path} aria-current={path === directory.path ? 'page' : undefined}>All tools <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      {links.map(([url, label, icon]) => (
+        <a class="link" href={url} title={label} aria-current={path === url ? 'page' : undefined}>
+          <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
+          <span>{label}</span>
+        </a>
+      ))}
     </nav>
     {landingPage(path) && <div class="actions"><InstallButton placement="header" compact /></div>}
   </div>
 </header>
-
 <script>
-  const header = document.querySelector<HTMLElement>('.navbar')!
-  const button = header.querySelector('button')!
-  const isOpen = () => button.getAttribute('aria-expanded') === 'true'
-  const close = () => button.setAttribute('aria-expanded', 'false')
-  button.addEventListener('click', () => button.setAttribute('aria-expanded', String(!isOpen())))
-  document.addEventListener('click', event => {
-    if (event.target instanceof Node && !button.contains(event.target)) close()
+  const menu = document.querySelector<HTMLButtonElement>('.navbar .menu')!
+  const nav = document.querySelector<HTMLElement>('#main-nav')!
+  const tools = nav.querySelector<HTMLButtonElement>('#tool-toggle')!
+  const back = nav.querySelector<HTMLButtonElement>('#menu-back')!
+  const expanded = (button: HTMLButtonElement) => button.getAttribute('aria-expanded') === 'true'
+  const set = (button: HTMLButtonElement, open: boolean) => button.setAttribute('aria-expanded', String(open))
+  function close() {
+    set(tools, false)
+    set(menu, false)
+  }
+  function dismiss() {
+    const target = expanded(tools) ? tools : menu
+    set(target, false)
+    target.focus({ preventScroll: true })
+  }
+  menu.addEventListener('click', () => {
+    set(tools, false)
+    set(menu, !expanded(menu))
   })
-  document.addEventListener('focusin', event => {
-    if (event.target instanceof Node && !header.contains(event.target)) close()
+  tools.addEventListener('click', () => {
+    set(tools, !expanded(tools))
+    if (expanded(tools)) nav.querySelector('.groups')!.scrollTop = 0
   })
+  back.addEventListener('click', dismiss)
+  nav.addEventListener('click', event => { if ((event.target as Element).closest('a')) close() })
+  function outside(event: Event) {
+    if (!(event.target instanceof Node)) return
+    if (!menu.contains(event.target) && !nav.contains(event.target)) close()
+    else if (!expanded(menu) && !tools.parentElement!.contains(event.target)) set(tools, false)
+  }
+  document.addEventListener('pointerdown', outside)
+  document.addEventListener('focusin', outside)
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && isOpen()) {
-      close()
-      button.focus()
-    }
+    if (event.key === 'Escape' && (expanded(menu) || expanded(tools))) dismiss()
   })
+  window.matchMedia('(max-width: 62rem)').addEventListener('change', close)
+  window.addEventListener('pagehide', close)
 </script>
-
 <style>
-.navbar { position: sticky; top: 0; z-index: 10; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
-.bar { width: min(1352px, 100% - var(--gutter) * 1.4); min-height: calc(var(--nav-height) - 1px); margin: auto; display: flex; align-items: center; justify-content: space-between; }
-.brand { display: flex; align-items: center; gap: 10px; color: inherit; font: 800 24px/1 var(--display-font); letter-spacing: -.045em; }
-nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); }
-nav a { font-size: 16px; font-weight: 500; color: inherit; letter-spacing: -.02em; }
-nav a:first-child, nav a:hover, button:hover { color: var(--color-accent); }
-nav a:first-child { font-weight: 650; }
-nav a[aria-current], nav a:hover { text-decoration: underline; }
-.menu { display: none; width: 42px; height: 42px; place-items: center; }
-.menu[aria-expanded="false"] .close, .menu[aria-expanded="true"] .bars { display: none; }
-@media (max-width: 940px) {
-  .menu { display: grid; order: 2; }
-  .actions { margin-left: auto; margin-right: 8px; }
-  .brand { font-size: 21px; gap: 8px; }
-  .brand img { width: 31px; height: 31px; }
-  nav { display: none; position: absolute; top: 100%; inset-inline: 0; padding: 12px var(--gutter); background: var(--color-background); box-shadow: var(--shadow-md); }
-  .menu[aria-expanded="true"] + nav { display: grid; gap: 0; }
-  nav a { padding: 12px 0; }
-}
-@media (max-width: 760px) {
+.navbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--color-background) 95%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--color-border); }
+.bar { width: min(1352px, 100% - clamp(32px, 6vw - 24px, 80px)); min-height: calc(var(--nav-height) - 1px); margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+.brand { display: flex; align-items: center; gap: 9px; color: inherit; font: 800 clamp(20px, 1.8vw, 24px)/1 var(--display-font); letter-spacing: -.04em; justify-self: start; }
+.actions { justify-self: end; }
+.actions :global(.install) { border-radius: 100px; padding-inline: 20px; box-shadow: 0 4px 12px #1a73e82c; }
+nav { display: flex; align-items: center; gap: clamp(4px, 5vw - 48px, 18px); }
+.link, .menu, #tool-links a, #menu-back { display: flex; align-items: center; color: inherit; border-radius: 10px; font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+.link, .menu { min-height: 44px; padding-inline: 8px; gap: 5px; white-space: nowrap; }
+.link:hover, .menu:hover, #tool-links a:hover, .current, nav [aria-current], button[aria-expanded=true] { color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 9%, transparent); }
+.menu, #menu-back, .icon, .fallback, #tool-links, .menu[aria-expanded=false] .close, .menu[aria-expanded=true] .bars { display: none; }
+#tool-toggle[aria-expanded=true] .chevron { transform: rotate(180deg); }
+#tool-toggle[aria-expanded=true] ~ #tool-links { display: flex; flex-direction: column; }
+#tool-links { position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: 35rem; max-height: calc(100dvh - var(--nav-height) - 16px); border-radius: 18px; background: var(--color-background); border: 1px solid var(--color-border); box-shadow: 0 15px 44px #10234424; overflow: hidden; }
+.groups { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; padding: 18px 12px 12px; overflow-y: auto; overscroll-behavior: contain; }
+.groups p { margin: 0 12px 6px; font-size: 13px; font-weight: 600; }
+#tool-links a { gap: 12px; min-height: 46px; padding: 8px 12px; }
+#tool-links :global(svg), .icon { color: var(--color-accent); flex-shrink: 0; }
+#tool-links :focus-visible, nav :focus-visible { outline-offset: -2px; }
+.all { background: var(--color-background-secondary); border-top: 1px solid var(--color-border); padding: 6px 12px; }
+#tool-links .all a { color: var(--color-accent); font-weight: 600; justify-content: space-between; }
+.all span, #menu-back span { font-size: 20px; }
+@media (max-width: 62rem) {
+  .bar { display: flex; justify-content: space-between; width: calc(100% - 28px); }
   .actions { display: none; }
+  .brand img { width: 31px; height: 31px; }
+  .brand { font-size: 21px; }
+  .menu { display: flex; width: 44px; justify-content: center; }
+  .navbar:has(.menu[aria-expanded=true])::before { content: ''; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--nav-height)); background: #09142b48; }
+  nav { display: none; position: absolute; top: calc(100% + 6px); right: 8px; width: min(24rem, 100% - 16px); max-height: calc(100dvh - var(--nav-height) - 16px); padding: 8px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-background); box-shadow: var(--shadow-md); }
+  .menu[aria-expanded=true] + nav { display: block; }
+  .link { padding-inline: 14px; width: 100%; min-height: 48px; font-size: 16px; gap: 14px; }
+  .icon { display: block; }
+  .chevron { margin-left: auto; transform: rotate(-90deg); }
+  nav:has(#tool-toggle[aria-expanded=true]) { background: var(--color-background-secondary); height: min(28rem, 100dvh - var(--nav-height) - 16px); }
+  nav:has(#tool-toggle[aria-expanded=true]) .link { width: 48px; }
+  nav:has(#tool-toggle[aria-expanded=true]) .link span, #tool-toggle[aria-expanded=true] .chevron { opacity: 0; pointer-events: none; }
+  #tool-toggle[aria-expanded=true], #tool-toggle[aria-expanded=true] .icon { color: white; background: var(--color-button); }
+  #tool-links { inset: 0 0 0 64px; width: auto; max-height: none; border: none; border-radius: 0; transform: none; box-shadow: none; }
+  #menu-back { display: flex; gap: 8px; padding-inline: 16px; min-height: 48px; border-radius: 0; border-bottom: 1px solid var(--color-border); color: var(--color-accent); font-weight: 600; }
+  .groups { flex: 1; grid-template-columns: 1fr; align-content: start; gap: 10px; padding: 12px 8px; }
+  #tool-links a { gap: 10px; padding-inline: 8px; }
+  .groups p { margin-inline: 8px; }
+  .all { padding: 6px 8px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #tool-toggle[aria-expanded=true] ~ #tool-links { animation: enter .25s ease-out; }
+    @keyframes enter { from { transform: translateX(100%); } }
+  }
 }
-@media (scripting: none) and (max-width: 940px) {
-  .menu { display: none; }
-  .bar { flex-wrap: wrap; padding-top: 12px; }
-  nav { display: flex; flex-wrap: wrap; position: static; width: 100%; padding: 0; gap: 0 12px; justify-content: space-between; box-shadow: none; }
-  nav a { font-size: 14px; }
+@media (scripting: none) {
+  .menu, #tool-toggle { display: none; }
+  .fallback { display: flex; }
+  @media (max-width: 62rem) {
+    .bar { flex-wrap: wrap; padding-top: 12px; gap: 6px; }
+    nav { display: flex; flex-wrap: wrap; position: static; width: 100%; padding: 0; gap: 0 12px; justify-content: space-between; border: none; box-shadow: none; }
+    .icon { display: none; }
+    .link { font-size: 14px; width: auto; padding: 4px; }
+  }
 }
 </style>

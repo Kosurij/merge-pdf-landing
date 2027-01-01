@@ -1,14 +1,25 @@
 # Combine PDF
 
-> Combine PDF is a Chrome extension for merging PDFs and images on a computer. Its website offers a free two-file PDF merger. Both process document contents on the device. Extension access checks, payments and analytics may require an internet connection.
+> Combine PDF is a Chrome extension for merging PDFs and images on a computer. Its website can merge two PDFs or split one PDF for free. The web tools and extension process document contents on the device. Extension access checks, payments and analytics may require an internet connection.
 
-## Web tool
+## Web tools
 
+- [PDF tools](https://combinepdf.now/tools/). Choose a local tool for your PDFs or explore Chrome features using sample documents.
 - [Combine two PDFs](https://combinepdf.now/tools/merge-pdf/). Join two complete PDFs in the browser, choose their order and download one PDF. No installation or account is required. The web tool excludes password-protected PDFs and interactive forms. It does not use extension exports.
+- [Split PDF](https://combinepdf.now/tools/split-pdf/). Divide one PDF into files of a fixed number of pages. Preview the ranges and download the parts as one ZIP. This tool needs at least two pages and excludes protected PDFs and interactive forms.
+
+## Interactive examples
+
+These pages use sample files. Open your own documents in the Chrome extension for these tasks.
+
+- [Extract PDF pages](https://combinepdf.now/tools/extract-pdf-pages/). Select report pages to compare one PDF with a ZIP of separate PDFs.
+- [Combine PDF and JPG](https://combinepdf.now/tools/combine-pdf-and-jpg/). Rearrange a report and two receipt photos in reading order.
+- [WebP to PDF](https://combinepdf.now/tools/webp-to-pdf/). Compare landscape, portrait and square images with their matching PDF pages.
 
 ## Chrome extension
 
 - [Combine PDF](https://combinepdf.now/). Use desktop Chrome to merge more than two files, add images or edit individual pages.
+- [Video demo](https://combinepdf.now/demo/). Watch the 44-second introduction to merging documents in Chrome.
 - [Chrome Web Store](https://chromewebstore.google.com/detail/combine-pdf-merge-pdf/onffhmkpneimffpbjfeedikfielemlcb). Official extension listing.
 - [How it works](https://combinepdf.now/#how-it-works). Quick Merge saves whole files immediately. Organize Pages lets you arrange and preview pages before saving.
 - [Extension pricing](https://combinepdf.now/#pricing). Where the free plan applies, it includes three exports. Monthly, yearly and lifetime plans include unlimited PDF saves.
@@ -24,7 +35,10 @@
 
 Combine PDF is operated by Kobaltstack LLC at 447 Broadway, 2nd Floor, 3436, New York, NY 10013, US.
 
-- [Contact support](https://combinepdf.now/#support). Email the Combine PDF support team.
-- [Privacy Policy](https://combinepdf.now/privacypolicy/). Local file processing, accounts, payment, support and analytics.
-- [Terms of Service](https://combinepdf.now/terms/). License, subscription terms and account responsibilities.
-- [Refund Policy](https://combinepdf.now/refund/). Refunds may be requested within 14 days of the original purchase. Approved refunds are processed within 14 days of approval.
+- [Company](https://combinepdf.now/company/). Publisher information and support contacts.
+- [About us](https://combinepdf.now/company/about/). What the extension and the web tools do with your files.
+- [Contact support](https://combinepdf.now/company/contact/). Get help with files, payments and access.
+- [Legal](https://combinepdf.now/legal/). Terms and policies for Combine PDF.
+- [Privacy Policy](https://combinepdf.now/legal/privacy/). Local file processing, accounts, payment, support and analytics.
+- [Terms of Service](https://combinepdf.now/legal/terms/). License, subscription terms and account responsibilities.
+- [Refund Policy](https://combinepdf.now/legal/refund/). Refunds may be requested within 14 days of the original purchase. Approved refunds are processed within 14 days of approval.

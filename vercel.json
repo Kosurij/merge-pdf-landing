@@ -37,8 +37,43 @@
   "redirects": [
     {
       "source": "/privacy",
-      "destination": "/privacypolicy/",
-      "permanent": true
+      "destination": "/legal/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/legal/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacypolicy",
+      "destination": "/legal/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacypolicy/",
+      "destination": "/legal/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms",
+      "destination": "/legal/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms/",
+      "destination": "/legal/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund",
+      "destination": "/legal/refund/",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund/",
+      "destination": "/legal/refund/",
+      "statusCode": 301
     }
   ],
   "trailingSlash": true

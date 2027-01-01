@@ -1,0 +1,47 @@
+---
+import report from '../../assets/examples/report.webp'
+const pages = ['April overview', 'April totals', 'May overview', 'May orders', 'May totals', 'June overview', 'June orders', 'June totals']
+---
+<div id="extract">
+  <div class="pages" role="group" aria-label="Sample report">
+    {pages.map((label, i) => (
+      <label>
+        <span class="sheet" style={{ backgroundImage: 'url(' + report.src + ')', backgroundPosition: (100 * i / 7) + '% 0' }}></span>
+        <input type="checkbox" value={i + 1} checked={label.endsWith('totals')} aria-label={'Page ' + (i + 1) + ', ' + label} />
+        {i + 1}
+      </label>
+    ))}
+  </div>
+  <label class="separate"><input type="checkbox" id="separate" /> Separate PDFs</label>
+  <p role="status">Pages 2, 5, 8 → One PDF</p>
+</div>
+<script>
+  const root = document.querySelector('#extract')
+  if (root) {
+    const inputs = root.querySelectorAll<HTMLInputElement>('.pages input')
+    const separate = root.querySelector<HTMLInputElement>('#separate')!
+    const result = root.querySelector('p')!
+    function update() {
+      const list = [...inputs].filter(el => el.checked).map(el => el.value)
+      const selection = (list.length === 1 ? 'Page ' : 'Pages ') + list.join(', ')
+      const output = separate.checked ? list.length + (list.length === 1 ? ' PDF' : ' PDFs') + ' in a ZIP' : 'One PDF'
+      result.textContent = list.length ? selection + ' → ' + output : 'Select at least one page.'
+    }
+    root.addEventListener('change', update)
+    update()
+  }
+</script>
+<style>
+.pages { display: grid; grid-template-columns: repeat(8, minmax(0,1fr)); gap: clamp(6px, 1vw, 12px); }
+label { font-weight: 600; cursor: pointer; font-size: 15px; }
+.sheet { display: block; width: 100%; aspect-ratio: 4/5; background-size: 800% 100%; border-radius: 6px; box-shadow: var(--shadow-md); margin: 4px 0 10px; }
+label:has(:checked) .sheet, label:hover .sheet { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+input { width: 18px; height: 18px; margin-right: 2px; vertical-align: -3px; cursor: pointer; accent-color: var(--color-button); }
+.separate { display: inline-block; margin: 22px 0 10px; padding: 6px; }
+p { font-size: 17px; font-weight: 600; color: var(--color-accent); }
+@media (max-width: 700px) {
+  .pages { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 370px; margin: auto; gap: 12px; }
+  .separate { margin-top: 12px; }
+}
+@media (scripting: none) { input, .separate { display: none; } label { pointer-events: none; } p { margin-top: 14px; } }
+</style>

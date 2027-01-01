@@ -1,0 +1,33 @@
+---
+import Layout from './Layout.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import InstallButton from '../components/InstallButton.astro'
+import { company } from '../data/sections'
+interface Props { heading: string }
+const page = company.pages.find(page => page.path === Astro.url.pathname)!
+---
+<Layout title={page.label + ' | Combine PDF'} description={page.description}>
+  <main>
+    <article class="wrap">
+      <h1>{Astro.props.heading}</h1>
+      <slot />
+      <Breadcrumbs label={page.label} />
+    </article>
+    <aside>
+      <div class="wrap">
+        <h2>Combine your files in Chrome</h2>
+        <InstallButton placement="footer" />
+      </div>
+    </aside>
+  </main>
+</Layout>
+<style>
+article { max-width: 768px; padding-block: clamp(32px, 5vw, 64px) 36px; }
+h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 800; letter-spacing: -.04em; margin-bottom: 20px; }
+article :global(h2) { font-size: clamp(24px, 3vw, 30px); margin: 32px 0 10px; }
+article :global(p), article :global(address) { font-size: 17px; line-height: 1.65; margin: 12px 0; font-style: normal; }
+article :global(a) { text-decoration: underline; overflow-wrap: anywhere; }
+article :global(nav.wrap) { width: 100%; margin-top: 36px; border-top: 1px solid var(--color-border); }
+aside { text-align: center; text-wrap: balance; background: var(--color-background-secondary); padding-block: 52px; }
+aside h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 24px; }
+</style>

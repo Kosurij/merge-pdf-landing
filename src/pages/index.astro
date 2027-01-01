@@ -6,7 +6,7 @@ import { guides, webMerger } from '../data/workflows'
 import HomeHero from '../components/HomeHero.astro'
 import FAQ from '../components/FAQ.astro'
 import InstallButton from '../components/InstallButton.astro'
-import { freeExports, plans, steps, supportEmail } from '../data/product'
+import { freeExports, plans, steps } from '../data/product'
 ---
 <Layout title="Combine PDF – Merge PDFs and Images in Chrome" description="Combine PDF files and images in Chrome. Merge multiple documents, reorder, rotate, split or extract pages on your device. Try two PDFs free in your browser.">
   <main>
@@ -28,7 +28,7 @@ import { freeExports, plans, steps, supportEmail } from '../data/product'
     </section>
 
     <section id="features" class="tools wrap">
-      <h2>More PDF tools in the Chrome extension</h2>
+      <h2>Combine PDF features in Chrome</h2>
       <div class="guides">
         {guides.map(guide => (
           <a href={guide.path}>
@@ -38,6 +38,7 @@ import { freeExports, plans, steps, supportEmail } from '../data/product'
           </a>
         ))}
       </div>
+      <p class="all-tools"><a href="/tools/">Explore all PDF tools <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section id="pricing" class="pricing band" aria-labelledby="pricing-title">
@@ -54,14 +55,14 @@ import { freeExports, plans, steps, supportEmail } from '../data/product'
           ))}
         </div>
         <InstallButton placement="pricing" />
-        <p class="terms">Prices in USD. Choose a plan inside the extension. <a href="/refund/">Refund policy</a></p>
+        <p class="terms">Prices in USD. Choose a plan inside the extension. <a href="/legal/refund/">Refund policy</a></p>
       </div>
     </section>
 
     <section id="faq" class="faq wrap">
       <h2>Frequently asked questions</h2>
       <FAQ />
-      <p id="support">Still have questions? <a href={'mailto:' + supportEmail}>Contact support</a></p>
+      <p id="support">Still have questions? <a href="/company/contact/">Contact support</a></p>
     </section>
 
     <section class="cta band">
@@ -92,6 +93,8 @@ figure img { width: min(100%, 288px); height: auto; border: 1px solid var(--colo
 .guides span span { font-size: 22px; line-height: 1; }
 .guides h3 { margin: 16px 0 8px; color: var(--color-text-primary); font-size: clamp(23px, 2.15vw, 29px); }
 .guides a:hover h3 { color: var(--color-accent); }
+.all-tools { text-align: center; margin-top: 32px; font-weight: 600; }
+.all-tools a:hover { text-decoration: underline; }
 .pricing, .cta, #support { text-align: center; }
 .pricing h2 + p { text-wrap: balance; max-width: 60ch; margin: 14px auto 0; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 36px auto; padding: 36px 0; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-background); }

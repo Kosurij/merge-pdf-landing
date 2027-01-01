@@ -1,0 +1,39 @@
+---
+import SectionIndex from '../../layouts/SectionIndex.astro'
+import ToolIcon from '../../components/ToolIcon.astro'
+import { directory, toolGroups } from '../../data/tools'
+const rows = 1 + Math.max(...toolGroups.map(group => group.pages.length))
+---
+<SectionIndex section={directory}>
+  <div class="directory" style={{ '--rows': rows }}>
+    {toolGroups.map(group => (
+      <section>
+        <h2>{group.name}</h2>
+        {group.pages.map(tool => (
+          <a href={tool.path}>
+            <ToolIcon name={tool.key} size={25} />
+            <div><h3>{tool.label}</h3><p>{tool.summary}</p></div>
+          </a>
+        ))}
+      </section>
+    ))}
+  </div>
+</SectionIndex>
+<style>
+.directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 3vw, 40px); padding: clamp(16px, 2vw, 24px); border: 1px solid var(--color-border); border-radius: 24px; box-shadow: var(--shadow-md); }
+@media (width > 48rem) {
+  .directory { grid-template-rows: repeat(var(--rows), auto); }
+  section { grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; }
+}
+h2 { margin: 8px 16px 12px; color: var(--color-text-secondary); font: 600 16px/1.5 system-ui, sans-serif; letter-spacing: normal; }
+a { display: flex; align-items: start; gap: 16px; padding: 16px; color: inherit; border-radius: 14px; }
+a :global(svg) { flex: none; color: var(--color-accent); }
+h3 { font-size: 21px; line-height: 1.25; }
+p { font-size: 15px; line-height: 1.5; margin-top: 4px; text-wrap: pretty; }
+a:hover, a:focus-visible { background: var(--color-background-secondary); color: var(--color-accent); }
+@media (max-width: 48rem) {
+  .directory { grid-template-columns: 1fr; gap: 12px; padding: 16px 8px 8px; }
+  section + section { border-top: 1px solid var(--color-border); padding-top: 16px; }
+  a { gap: 12px; padding: 12px; }
+}
+</style>

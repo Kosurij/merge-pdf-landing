@@ -80,7 +80,7 @@ export function startAnalytics() {
   }
 
   // On the file tool use only explicit, fixed-name events for interactions.
-  const recordInteractions = page !== 'merge_pdf' && !document.querySelector('input[type=file]')
+  const recordInteractions = page !== 'merge_pdf' && page !== 'tool_split_pdf' && !document.querySelector('input[type=file]')
   window.ym(counterId, 'init', {
     ssr: true, accurateTrackBounce: true,
     trackLinks: recordInteractions, clickmap: recordInteractions, webvisor: recordInteractions,
