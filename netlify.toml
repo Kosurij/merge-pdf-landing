@@ -7,11 +7,30 @@
 
 [[redirects]]
   from = "/privacy"
-  to = "/privacypolicy/"
+  to = "/legal/privacy/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacypolicy"
+  to = "/legal/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms"
+  to = "/legal/terms/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/refund"
+  to = "/legal/refund/"
+  status = 301
+  force = true
 
 [[headers]]
-  for = "/assets/*"
+  for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 

@@ -1,0 +1,57 @@
+---
+import Layout from './Layout.astro'
+import InstallButton from '../components/InstallButton.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import type { legal } from '../data/sections'
+import { directory } from '../data/tools'
+
+interface Props { section: typeof legal | typeof directory }
+const { section } = Astro.props
+const isTools = 'title' in section
+---
+<Layout title={'title' in section ? section.title : section.label + ' | Combine PDF'} description={section.description}>
+  <main>
+    <div class:list={['wrap', 'index', { wide: isTools }]}>
+      <h1>{isTools ? 'Free PDF tools' : section.label}</h1>
+      {isTools && <p class="intro">Work with your own files in your browser. Each limit applies to one operation. You can start over for free without signing up or uploading files.</p>}
+      <slot>
+        {'pages' in section && (
+          <ul>
+            {section.pages.map(page => (
+              <li>
+                <h2>{page.label}</h2>
+                <p>{page.description}</p>
+                <a href={page.path} aria-label={'See details for ' + page.label}>See details →</a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </slot>
+      <Breadcrumbs label={section.label} />
+    </div>
+    <aside>
+      <div class="wrap">
+        <h2>Work with all your files in Chrome</h2>
+        <p>Organize pages, combine photos and PDFs, or set custom breaks in the extension.</p>
+        <InstallButton placement={isTools ? 'tool' : 'footer'} />
+      </div>
+    </aside>
+  </main>
+</Layout>
+<style>
+.index { max-width: 768px; padding-block: clamp(32px, 5vw, 64px) 32px; }
+.wide { max-width: 1024px; }
+.wide h1 { margin-bottom: 10px; }
+.intro { max-width: 68ch; margin-bottom: 28px; text-wrap: pretty; }
+.index :global(nav.wrap) { width: 100%; margin-top: 8px; }
+h1 { font-size: clamp(40px, 5vw, 52px); font-weight: 800; letter-spacing: -.04em; margin-bottom: 28px; }
+ul { list-style: none; padding: clamp(20px, 4vw, 32px); border: 1px solid var(--color-border); border-radius: 24px; box-shadow: var(--shadow-md); }
+li + li { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--color-border); }
+li h2 { font-size: 26px; }
+li p { margin: 8px 0 14px; max-width: 58ch; }
+li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; padding-inline: 16px; color: white; background: var(--color-button); border-radius: 9px; }
+li a:hover { background: var(--color-button-hover); }
+aside { background: var(--color-background-secondary); text-align: center; padding-block: 52px; text-wrap: balance; }
+aside h2 { font-size: clamp(26px, 3vw, 36px); }
+aside p { max-width: 54ch; margin: 10px auto 22px; }
+</style>

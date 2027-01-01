@@ -1,0 +1,62 @@
+---
+import expenses from '../../assets/examples/expenses.webp'
+import supplies from '../../assets/examples/supplies.webp'
+import courier from '../../assets/examples/courier.webp'
+const files = [
+  { thumb: expenses, name: 'Expenses.pdf', alt: 'Report listing supplies first and delivery second' },
+  { thumb: courier, name: 'Courier.jpg', alt: 'Delivery receipt for $34' },
+  { thumb: supplies, name: 'Supplies.jpg', alt: 'Supplies receipt for $68' },
+]
+---
+<ol aria-label="Sample page order" id="order">
+  {files.map(({ thumb, name, alt }, i) => (
+    <li data-name={name}>
+      <img loading="lazy" decoding="async" src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} />
+      <b>{name}</b>
+      <div>
+        <button type="button" aria-label={'Move ' + name + ' earlier'} disabled={!i}>←</button>
+        <button type="button" aria-label={'Move ' + name + ' later'} disabled={i === files.length - 1}>→</button>
+      </div>
+    </li>
+  ))}
+</ol>
+<p id="order-result" role="status">Expenses.pdf → Courier.jpg → Supplies.jpg</p>
+<script>
+  const list = document.querySelector<HTMLOListElement>('#order')
+  list?.addEventListener('click', event => {
+    if (!(event.target instanceof HTMLButtonElement)) return
+    const item = event.target.closest('li')!
+    const earlier = !event.target.previousElementSibling
+    if (earlier) item.previousElementSibling?.before(item)
+    else item.nextElementSibling?.after(item)
+    const items = [...list.querySelectorAll('li')]
+    for (const [index, row] of items.entries()) {
+      const [prev, next] = row.querySelectorAll('button')
+      prev.disabled = index === 0
+      next.disabled = index === items.length - 1
+    }
+    document.querySelector('#order-result')!.textContent = items.map(row => row.dataset.name).join(' → ')
+    const active = event.target.disabled ? item.querySelector<HTMLButtonElement>('button:enabled')! : event.target
+    active.focus({ preventScroll: true })
+  })
+</script>
+<style>
+ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(4px, 3vw, 42px); max-width: 560px; margin-inline: auto; list-style: none; }
+img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-md); }
+b { display: block; font-size: clamp(12px, 2vw, 16px); overflow-wrap: anywhere; margin: 12px 0 6px; font-weight: 600; }
+li div { display: flex; justify-content: center; gap: 4px; }
+button { width: 42px; height: 38px; border-radius: 9px; border: 1px solid var(--color-border); background: var(--color-background); font-weight: 600; color: var(--color-accent); font-size: 21px; }
+button:disabled { opacity: .35; cursor: default; }
+button:enabled:hover { background: var(--color-tint); }
+p { margin-top: 22px; font-size: 16px; font-weight: 600; color: var(--color-accent); text-wrap: balance; }
+@media (max-width: 480px) {
+  ol { grid-template-columns: 1fr; gap: 12px; }
+  li { display: flex; gap: 10px; align-items: center; }
+  li div { margin-left: auto; flex-shrink: 0; }
+  li button { width: 36px; transform: rotate(90deg); }
+  img { width: 20%; max-width: 75px; }
+  b { font-size: 14px; margin: 0; }
+  p { font-size: 14px; }
+}
+@media (scripting: none) { li div { display: none; } }
+</style>

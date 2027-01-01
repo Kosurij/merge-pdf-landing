@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro'
+import panel from '../assets/guides/side-panel.webp'
+import WorkflowSteps from '../components/WorkflowSteps.astro'
+import { guides, webMerger } from '../data/workflows'
+import HomeHero from '../components/HomeHero.astro'
+import FAQ from '../components/FAQ.astro'
+import InstallButton from '../components/InstallButton.astro'
+import { freeExports, plans, steps } from '../data/product'
+---
+<Layout title="Combine PDF – Merge PDFs and Images in Chrome" description="Combine PDF files and images in Chrome. Merge multiple documents, reorder, rotate, split or extract pages on your device. Try free tools in your browser.">
+  <main>
+    <HomeHero />
+
+    <section id="how-it-works" class="guide band">
+      <div class="wrap">
+        <h2>How to combine PDF files in Chrome</h2>
+        <div class="walkthrough">
+          <div>
+            <WorkflowSteps steps={steps} stacked />
+            <p class="try">Only two PDFs? <a href={webMerger.path}>Merge them here for free <span aria-hidden="true">→</span></a></p>
+          </div>
+          <figure>
+            <img src={panel.src} width={panel.width} height={panel.height} alt="Combine PDF side panel with an expense report, two receipts and the Organize Pages and Quick Merge buttons" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="tools wrap">
+      <h2>Combine PDF features in Chrome</h2>
+      <div class="guides">
+        {guides.map(guide => (
+          <a href={guide.path}>
+            <span>{guide.tool} <span aria-hidden="true">↗</span></span>
+            <h3>{guide.label}</h3>
+            <p>{guide.summary}</p>
+          </a>
+        ))}
+      </div>
+      <p class="all-tools"><a href="/tools/">Try all seven free PDF tools <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section id="pricing" class="pricing band" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 id="pricing-title">Pricing</h2>
+        <p>Where the free plan applies, you get {freeExports} exports. All paid plans include unlimited PDF saves.</p>
+        <div class="plans">
+          {plans.map(plan => (
+            <article>
+              <h3>{plan.name}</h3>
+              <p><strong>${plan.price}</strong> {plan.period ? '/ ' + plan.period : ''}</p>
+              <p>{plan.billing}</p>
+            </article>
+          ))}
+        </div>
+        <InstallButton placement="pricing" />
+        <p class="terms">Prices in USD. Choose a plan inside the extension. <a href="/legal/refund/">Refund policy</a></p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq wrap">
+      <h2>Frequently asked questions</h2>
+      <FAQ />
+      <p id="support">Still have questions? <a href="/company/contact/">Contact support</a></p>
+    </section>
+
+    <section class="cta band">
+      <div class="wrap">
+        <h2>Combine your files in Chrome</h2>
+        <InstallButton placement="footer" />
+      </div>
+    </section>
+  </main>
+
+</Layout>
+
+<style>
+.band, .tools, .faq { padding-block: var(--section-space); }
+.band { background: var(--color-background-secondary); }
+.guide { padding-block: 60px 68px; }
+h2 { text-align: center; text-wrap: balance; }
+.walkthrough { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(42px, 6vw, 88px); max-width: 1000px; margin: 46px auto 0; align-items: center; }
+.try { margin: 30px 0 0 48px; color: var(--color-text-primary); }
+.try a { font-weight: 600; white-space: nowrap; }
+.try a:hover { text-decoration: underline; }
+figure { display: grid; justify-items: center; }
+figure img { width: min(100%, 288px); height: auto; border: 1px solid var(--color-border); border-radius: 17px; box-shadow: 0 16px 42px #2046921a, var(--shadow-md); }
+.guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 40px auto 0; }
+.guides a { border-top: 2px solid var(--color-border); padding-top: 18px; }
+.guides a:hover { border-color: var(--color-accent); }
+.guides a > span { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 600; }
+.guides span span { font-size: 22px; line-height: 1; }
+.guides h3 { margin: 16px 0 8px; color: var(--color-text-primary); font-size: clamp(23px, 2.15vw, 29px); }
+.guides a:hover h3 { color: var(--color-accent); }
+.all-tools { text-align: center; margin-top: 32px; font-weight: 600; }
+.all-tools a:hover { text-decoration: underline; }
+.pricing, .cta, #support { text-align: center; }
+.pricing h2 + p { text-wrap: balance; max-width: 60ch; margin: 14px auto 0; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 36px auto; padding: 36px 0; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-background); }
+.plans article + article { border-left: 1px solid var(--color-border); }
+.plans article p { font-size: 15px; }
+.plans strong { display: inline-block; font: 800 40px/1.4 var(--display-font); letter-spacing: -.04em; color: var(--color-text-primary); margin: 6px 0; }
+.terms { margin-top: 14px; font-size: 14px; }
+.faq { max-width: 810px; }
+.faq h2 { margin-bottom: 36px; }
+#support { margin-top: 28px; }
+.cta h2 { margin-bottom: 24px; }
+@media (max-width: 860px) {
+  .walkthrough, .guides { grid-template-columns: 1fr; max-width: 580px; gap: 30px; }
+  .guide { padding-block: 48px; }
+  .walkthrough { margin-top: 30px; }
+  .guides h3 { margin-top: 8px; }
+}
+@media (max-width: 560px) {
+  .try { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  .plans { grid-template-columns: 1fr; padding: 0 16px; }
+  .plans article { padding: 20px 0; display: grid; grid-template-columns: 1fr auto; text-align: left; }
+  .plans article + article { border-left: none; border-top: 1px solid var(--color-border); }
+  .plans article p:first-of-type { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+  .plans strong { font-size: 28px; }
+}
+</style>

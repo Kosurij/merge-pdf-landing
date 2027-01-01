@@ -1,4 +1,5 @@
 User-agent: *
+# Allow crawlers to read the noindex tags on welcome and uninstall.
 Allow: /
 
 Sitemap: https://combinepdf.now/sitemap.xml

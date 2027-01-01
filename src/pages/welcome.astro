@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro'
+import PuzzleIcon from '../assets/puzzle.svg'
+import logo from '../assets/logo.png'
+---
+<Layout title="Welcome | Combine PDF" description="Pin Combine PDF to your Chrome toolbar and open the extension to merge your first PDF files." noindex>
+  <main class="wrap">
+    <h1>Welcome to Combine PDF</h1>
+    <p class="intro">Your extension is installed. Open it from the Chrome toolbar to merge your first files.</p>
+
+    <section>
+      <div class="browser" role="img" aria-label="Chrome toolbar with the Extensions puzzle piece and the pin next to Combine PDF highlighted">
+        <div class="toolbar">
+          <span class="address"></span>
+          <span class="highlight"><PuzzleIcon width="24" height="24" /></span>
+          <span>⋮</span>
+        </div>
+        <div class="popup">
+          <strong>Extensions</strong>
+          <div class="extension">
+            <img src={logo.src} alt="" width="24" height="24" />
+            Combine PDF
+            <span class="highlight">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 3h10l-1.5 2v6l3.5 4H5l3.5-4V5ZM12 15v7" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>Pin the extension</h2>
+        <p>Click the puzzle piece in the top right of Chrome. Find <strong>Combine PDF</strong> in the Extensions menu and click the pin beside it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="browser" role="img" aria-label="Pinned Combine PDF icon next to the Extensions button">
+        <div class="toolbar">
+          <span class="address"></span>
+          <span class="highlight"><img src={logo.src} alt="" width="26" height="26" /></span>
+          <PuzzleIcon width="24" height="24" />
+          <span>⋮</span>
+        </div>
+        <div class="pointer" aria-hidden="true">
+          <svg width="44" height="68" viewBox="0 0 44 68" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 64V5M5 22 22 5l17 17" />
+          </svg>
+        </div>
+      </div>
+      <div>
+        <h2>Merge your first two files</h2>
+        <p>Click the blue <strong>Combine PDF</strong> icon. Drag two files into the side panel, put them in order and choose <strong>Quick Merge</strong> to save the result. For a preview first, choose <strong>Organize Pages</strong>, then <strong>Merge</strong> and <strong>Download</strong>.</p>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<script>
+  import { useConfetti } from '../composables/useConfetti'
+  useConfetti().launchConfetti()
+</script>
+
+<style>
+main { max-width: 990px; padding-block: clamp(32px, 5vw, 70px); }
+h1 { font-size: clamp(34px, 4vw, 52px); text-align: center; text-wrap: balance; }
+.intro { text-align: center; margin: 14px auto 42px; font-size: 18px; text-wrap: balance; }
+section { margin-block: 26px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 4vw, 60px); }
+h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 12px; }
+strong { color: var(--color-text-primary); }
+.browser { background: var(--color-background-secondary); padding: 22px; border-radius: 20px; min-height: 235px; }
+.toolbar, .extension { display: flex; align-items: center; gap: 12px; }
+.toolbar, .popup { box-shadow: var(--shadow-md); background: var(--color-background); border-radius: 14px; }
+.toolbar { padding: 12px 18px; font-size: 22px; }
+.address { flex: 1; background: var(--color-background-secondary); height: 28px; border-radius: 16px; }
+.highlight { display: grid; place-items: center; width: 36px; height: 36px; outline: 2px solid #fb5353; border-radius: 50%; color: var(--color-accent); }
+.popup { max-width: 268px; margin: 8px 0 0 auto; padding: 16px 20px; }
+.extension { font-size: 15px; margin-top: 16px; }
+.extension span { margin-left: auto; }
+.pointer { color: var(--color-accent); text-align: right; padding: 16px 71px 0 0; }
+@media (max-width: 750px) {
+  main { max-width: 520px; }
+  section { grid-template-columns: 1fr; gap: 16px; margin-block: 38px; }
+  .browser { padding: 14px; min-height: 0; }
+  .popup { padding: 12px; }
+}
+</style>

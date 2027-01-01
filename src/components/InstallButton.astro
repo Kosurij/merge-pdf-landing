@@ -1,0 +1,42 @@
+---
+import ChromeIcon from '../assets/chrome.svg'
+import { storeLink } from '../data/store'
+import type { Placement } from '../data/paths'
+
+interface Props { placement: Placement; compact?: boolean }
+const { placement, compact } = Astro.props
+---
+<a href={storeLink(placement, Astro.url.pathname)} target="_blank" rel="noopener" class:list={['install', { compact }]} data-placement={placement}>
+  <ChromeIcon viewBox="0 0 24 24" />
+  <span class="desktop">Add to Chrome</span><span class="mobile">Chrome Web Store</span>
+</a>
+
+<style>
+.install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  background: var(--color-button);
+  color: white;
+  padding: 0 25px;
+  border-radius: 12px;
+  font-weight: 650;
+  font-size: 17px;
+  letter-spacing: -.025em;
+  box-shadow: 0 5px 12px #105ce326;
+  transition: background .15s;
+}
+.install:hover { background: var(--color-button-hover); }
+.install svg { width: 23px; height: 23px; }
+.compact { min-height: 42px; padding: 0 18px; font-size: 15px; border-radius: 10px; gap: 8px; box-shadow: none; }
+.compact svg { width: 19px; height: 19px; }
+.mobile { display: none; }
+@media (max-width: 760px) {
+  .desktop { display: none; }
+  .mobile { display: inline; }
+  .install { min-height: 48px; font-size: 14px; padding-inline: 10px; white-space: nowrap; gap: 7px; }
+  .install svg { width: 19px; height: 19px; }
+}
+</style>

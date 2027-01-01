@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="Uninstall feedback | Combine PDF" description="Share your feedback after uninstalling the Combine PDF extension." noindex showHeader={false}>
+  <main class="uninstall-page">
+    <div class="form-container ym-hide-content">
+      <iframe
+        src="https://docs.google.com/forms/d/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM/viewform?embedded=true"
+        class="iframe"
+        title="Combine PDF uninstall feedback"
+      />
+    </div>
+  </main>
+</Layout>
+<style>
+.iframe {
+  width: 100%;
+  border: none;
+  height: 95vh;
+  min-height: 650px;
+}
+
+.uninstall-page {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+.form-container {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .uninstall-page {
+    padding: 1rem;
+  }
+}
+</style>

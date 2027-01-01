@@ -1,0 +1,54 @@
+---
+import lake from '../../assets/examples/lake.webp'
+import valley from '../../assets/examples/valley.webp'
+import peaks from '../../assets/examples/peaks.webp'
+import landscapePDF from '../../assets/examples/lake.pdf?url'
+import portraitPDF from '../../assets/examples/valley.pdf?url'
+import squarePDF from '../../assets/examples/peaks.pdf?url'
+const scenes = [
+  { label: 'Landscape', name: 'Lake', image: lake, pdf: landscapePDF },
+  { label: 'Portrait', name: 'Valley', image: valley, pdf: portraitPDF },
+  { label: 'Square', name: 'Peaks', image: peaks, pdf: squarePDF },
+]
+---
+<div id="convert">
+  <div class="options" role="group" aria-label="Sample image shape">
+    {scenes.map(({ label }, i) => <button type="button" aria-pressed={i === 0}>{label}</button>)}
+  </div>
+  <div aria-live="polite">
+    {scenes.map(({ image, name, pdf }, i) => (
+      <figure hidden={i !== 0}>
+        <div><img loading="lazy" decoding="async" src={image.src} width={image.width} height={image.height} alt={name + ' illustration'} /></div>
+        <figcaption>
+          <span>{name}.webp · {image.width} × {image.height} px</span>
+          <a href={pdf} target="_blank" rel="noopener">Open sample PDF <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+<script>
+  const convert = document.querySelector('#convert')
+  if (convert) {
+    const buttons = convert.querySelectorAll('button')
+    const scenes = convert.querySelectorAll('figure')
+    buttons.forEach((button, selected) => button.addEventListener('click', () => {
+      buttons.forEach((option, i) => {
+        option.setAttribute('aria-pressed', String(i === selected))
+        scenes[i].hidden = i !== selected
+      })
+    }))
+  }
+</script>
+<style>
+.options { display: inline-flex; padding: 4px; background: var(--color-background); border: 1px solid var(--color-border); border-radius: 13px; }
+button { padding: 9px clamp(6px, 1.5vw, 20px); border-radius: 10px; font-size: clamp(13px, 2vw, 16px); font-weight: 600; }
+button[aria-pressed=true] { color: white; background: var(--color-button); }
+button[aria-pressed=false]:hover { background: var(--color-tint); }
+figure div { display: flex; justify-content: center; align-items: center; height: clamp(160px, 31vw, 230px); margin: 22px 0 18px; }
+img { width: auto; height: auto; max-width: 100%; max-height: 100%; border: 6px solid white; border-radius: 7px; box-shadow: var(--shadow-md); }
+figcaption { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--color-text-secondary); }
+a { font-weight: 600; }
+a:hover { text-decoration: underline; }
+@media (scripting: none) { .options { display: none; } }
+</style>

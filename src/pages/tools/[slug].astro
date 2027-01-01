@@ -1,0 +1,51 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro'
+import PdfTool from '../../components/PdfTool.astro'
+import { isConverter } from '../../merge/files'
+import OrderExample from '../../components/tools/OrderExample.astro'
+import ConvertExample from '../../components/tools/ConvertExample.astro'
+import { additionalTools } from '../../data/tools'
+
+export function getStaticPaths() {
+  return additionalTools.map(tool => ({ params: { slug: tool.path.split('/')[2] }, props: { tool } }))
+}
+const { tool } = Astro.props
+const Example = tool.key === 'combine' ? OrderExample : ConvertExample
+---
+<ToolPage tool={tool} intro={tool.intro}>
+  <Fragment slot="heading">{tool.lead + ' '}<span>{tool.accent}</span></Fragment>
+  <PdfTool mode={tool.key} />
+  <Fragment slot="details">
+    <h2>{tool.about}</h2>
+    {tool.questions.map(question => (
+      <Fragment><h3>{question.title}</h3><p>{question.answer}</p></Fragment>
+    ))}
+    {!isConverter(tool.key) && (
+      <Fragment>
+        <h3>What kind of PDF can I use?</h3>
+        <p>Use a PDF that opens without a password and has no interactive form fields. Check the new file before sharing it, especially if the original has bookmarks or a signature.</p>
+      </Fragment>
+    )}
+    <h3>Can I use this tool more than once?</h3>
+    <p>Yes. The limit applies to each operation. Start over to use another file for free. Web tools don’t use any of your extension exports. <a href="/legal/privacy/">How we handle files</a></p>
+    {'example' in tool && <details>
+      <summary>{tool.example}</summary>
+      <div class="example">
+        <p>{tool.exampleIntro}</p>
+        <Example />
+      </div>
+    </details>}
+    <nav aria-label="Related PDF tasks">
+      <a href={tool.related.path}>{tool.related.label} →</a>
+      <a href={tool.guide}>{tool.guideLabel} →</a>
+      <a href="/tools/">All PDF tools →</a>
+    </nav>
+  </Fragment>
+</ToolPage>
+<style>
+details { margin-top: 30px; border-radius: 16px; background: var(--color-background-secondary); border: 1px solid var(--color-border); }
+summary { cursor: pointer; font-weight: 600; padding: 18px; }
+.example { padding: 0 clamp(10px, 2.5vw, 24px) 22px; text-align: center; }
+.example > p { text-align: left; margin-bottom: 20px; }
+nav { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-weight: 550; }
+</style>

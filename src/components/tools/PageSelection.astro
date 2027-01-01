@@ -1,0 +1,65 @@
+<div id="page-actions" hidden>
+  <div class="bar">
+    <button id="previous-pages" type="button" aria-label="Previous pages">←</button>
+    <span id="page-range" aria-live="polite"></span>
+    <button id="next-pages" type="button" aria-label="Next pages">→</button>
+    <div id="jump">
+      <input id="page-number" type="number" inputmode="numeric" min="1" step="1" required placeholder="Page" aria-label="Go to page number"/>
+      <button type="button" id="jump-to">Go</button>
+    </div>
+  </div>
+  <div id="page-options" role="group" aria-label="Select up to two pages">
+    {Array.from({ length: 8 }, () => (
+      <button type="button" hidden aria-pressed="false">
+        <span class="sheet" aria-hidden="true"></span>
+        <span class="number"></span>
+        <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="9" fill="var(--color-button)" stroke="white" stroke-width="1.5"/>
+          <path d="m6 10 3 3 5-6" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    ))}
+  </div>
+  <p id="preview-status" role="status"></p>
+  <div class="bar picked">
+    <span id="selected-pages" role="status"></span>
+    <button type="button" id="clear-pages" hidden>Clear</button>
+  </div>
+  <button type="button" id="extract-pages" disabled>Extract pages</button>
+</div>
+<style>
+[hidden] { display: none !important; }
+.bar, #jump, #page-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.bar { font-size: 15px; margin: 12px auto; min-height: 32px; }
+#page-options { max-width: 700px; margin: 0 auto; gap: 10px; }
+#preview-status { font-size: 14px; margin-top: 8px; }
+#preview-status:empty { display: none; }
+.sheet { display: grid; place-items: center; aspect-ratio: 7 / 10; background: var(--color-background-secondary); border-radius: 4px; overflow: hidden; }
+.sheet :global(canvas) { display: block; width: 100%; height: 100%; object-fit: contain; min-width: 0; min-height: 0; }
+.sheet:empty { background: linear-gradient(120deg, transparent, var(--color-border), transparent); }
+#page-options button svg { position: absolute; top: -6px; right: -6px; display: none; }
+#page-options button[aria-pressed=true] svg { display: block; }
+#page-options.numbers-only .sheet { display: none; }
+.number { display: block; margin-top: 3px; font-size: 14px; }
+#page-options:not(.numbers-only) button { padding: 3px; }
+button, input { border-radius: 9px; min-height: 38px; padding: 6px; }
+button { color: var(--color-accent); font-weight: 600; min-width: 38px; }
+button:disabled { opacity: .5; cursor: default; }
+button:enabled:hover { background: var(--color-tint); }
+#previous-pages, #next-pages { font-size: 20px; }
+input, #page-options button { color: inherit; background: var(--color-background); border: 1px solid var(--color-border); font-variant-numeric: tabular-nums; }
+input { width: 92px; padding: 7px 10px; font: inherit; }
+#page-options button { position: relative; flex: 0 0 calc((100% - 70px) / 8); min-height: 44px; }
+#page-options button:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+#page-options button[aria-pressed=true], #extract-pages { background: var(--color-button); color: white; border-color: transparent; }
+#page-options button[aria-pressed=true]:hover, #extract-pages:enabled:hover { background: var(--color-button-hover); }
+.picked { min-height: 38px; margin: 8px auto 12px; }
+#extract-pages { padding: 13px 28px; min-height: 56px; font-size: 17px; letter-spacing: -.02em; border-radius: 12px; box-shadow: var(--shadow-md); }
+@media (max-width: 690px) {
+  #page-options { max-width: 370px; }
+  #page-options button { flex-basis: calc((100% - 30px) / 4); }
+}
+@media (max-width: 460px) {
+  #jump { width: 100%; }
+}
+</style>

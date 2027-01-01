@@ -1,0 +1,140 @@
+---
+const pages = [
+  { type: 'picture', label: 'Illustration' },
+  { type: 'chart', label: 'Chart' },
+  { type: 'text', label: 'Signed document' },
+]
+---
+<figure aria-label="Example of three files combined into one PDF" data-preview>
+  <div class="sheets" aria-hidden="true">
+    {pages.map(({ type, label }, index) => (
+      <svg class="sheet" data-position={index} data-label={label} viewBox="0 0 220 288" fill="none">
+        <path d="M17 1H161L219 59V271Q219 287 203 287H17Q1 287 1 271V17Q1 1 17 1Z" fill="white" stroke="#d8e6fb" stroke-width="1.5" />
+        <path d="M161 1V44Q161 59 176 59H219Z" fill="#bad5ff" />
+        {type === 'picture' && (
+          <>
+            <path d="M-9 84v12q1-8 13-8h8V76Z" fill="#b21d2f"/>
+            <rect x="-9" y="27" width="116" height="62" rx="10" fill="#fa393b" />
+            <text x="49" y="71" font-family="var(--display-font)" text-anchor="middle" font-weight="800" font-size="38" letter-spacing="-1.2" fill="white">PDF</text>
+            <rect x="25" y="114" width="170" height="94" rx="8" fill="#dbeeff"/>
+            <circle cx="156" cy="142" r="15" fill="#ffbe29" />
+            <path d="M25 181l45-40q6-5 12 0l44 38 18-13q8-7 14-1l37 28v7q0 8-8 8H33q-8 0-8-8Z" fill="#70b5ff"/>
+            <path d="M25 189q18-20 57-12c36 6 73 35 113 8v15q0 8-8 8H33q-8 0-8-8Z" fill="#2768ed"/>
+            <path d="M30 232h157M30 254h100" stroke="#a9c1e6" stroke-width="9" stroke-linecap="round"/>
+          </>
+        )}
+        {type === 'text' && (
+          <>
+            <rect x="26" y="32" width="92" height="18" rx="5" fill="#2565eb" />
+            <path d="M31 80h147M31 103h122M31 126h157M31 149h72M31 185h136M31 208h110" stroke-linecap="round" stroke-width="9" stroke="#bbceed" />
+            <path d="M25 255Q71 224 66 233c-11 21-40 38-23 23 10-10 45-27 37-14-9 14-3 15 11 4 14-10-2 15 19 2l19-9" stroke="#2768ed" stroke-width="4" stroke-linecap="round"/>
+          </>
+        )}
+        {type === 'chart' && (
+          <>
+            <rect x="26" y="32" width="92" height="18" rx="5" fill="#ffa91b" />
+            <path d="M31 80h157M31 103h109" stroke-linecap="round" stroke-width="9" stroke="#bbceed" />
+            <g stroke-width="28" transform="rotate(-90 113 193)">
+              <circle cx="113" cy="193" r="48" stroke="#2768ed" />
+              <circle cx="113" cy="193" r="48" stroke="#ffba25" stroke-dasharray="141 302"/>
+              <circle cx="113" cy="193" r="48" stroke="#ff674d" stroke-dasharray="72 302"/>
+            </g>
+          </>
+        )}
+      </svg>
+    ))}
+    <svg class="marks" viewBox="0 0 600 390" fill="none">
+      <path d="m105 54-16-18m47 5-2-26m-53 64-23-6M496 54l16-18m-47 5 2-26m53 64 23-6" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <figcaption>
+    <svg class="done" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="16" fill="#e1f8ed"/>
+      <path d="m9 16 5 5 9-10" fill="none" stroke="#008552" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </svg>
+    <div class="filename"><strong>Combined.pdf</strong><small>3 files combined</small></div>
+    <div class="pager">
+      <button type="button" aria-label="Previous example page" data-delta="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+      </button>
+      <span class="position" aria-live="polite" aria-atomic="true">
+        <span data-page>1</span> / {pages.length}<span class="visually-hidden" data-label> — {pages[0].label}</span>
+      </span>
+      <button type="button" aria-label="Next example page" data-delta="1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </figcaption>
+</figure>
+
+<script>
+  import { track } from '../analytics'
+
+  const preview = document.querySelector<HTMLElement>('[data-preview]')!
+  const sheets = [...preview.querySelectorAll<SVGElement>('.sheet')]
+  let current = 0
+
+  function turn(delta: number) {
+    current = (current + delta + sheets.length) % sheets.length
+    sheets.forEach((sheet, index) => {
+      sheet.dataset.position = String((index - current + sheets.length) % sheets.length)
+    })
+    preview.querySelector('[data-page]')!.textContent = String(current + 1)
+    preview.querySelector('.position [data-label]')!.textContent = ' — ' + sheets[current].dataset.label
+    track('sample_page', { page_number: current + 1 })
+  }
+
+  for (const button of preview.querySelectorAll('button')) {
+    button.addEventListener('click', () => turn(Number(button.dataset.delta)))
+  }
+  preview.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    event.preventDefault()
+    turn(event.key === 'ArrowLeft' ? -1 : 1)
+  })
+</script>
+
+<style>
+figure { width: 100%; max-width: 580px; margin-inline: auto; }
+.sheets { position: relative; aspect-ratio: 600 / 390; }
+.marks { position: absolute; inset: 0; width: 100%; color: var(--color-accent); }
+.sheet {
+  position: absolute; width: 40%; left: 30%; top: 5%; overflow: visible;
+  filter: drop-shadow(0 14px 12px #164c9621) drop-shadow(0 3px 4px #164c9610);
+  transition: transform .36s cubic-bezier(.16,.76,.34,1);
+}
+.sheet[data-position="0"] { z-index: 1; transform: rotate(-2deg); }
+.sheet[data-position="1"] { transform: translate(66%, 17%) rotate(13deg) scale(.86); }
+.sheet[data-position="2"] { transform: translate(-66%, 17%) rotate(-13deg) scale(.86); }
+figcaption {
+  display: flex; align-items: center; width: 74%; margin: 0 auto; padding: 14px 16px 14px 22px;
+  background: var(--color-background); border: 1px solid var(--color-border); border-radius: 18px;
+  box-shadow: 0 12px 32px #14397a14, 0 3px 8px #14397a09;
+}
+.filename { line-height: 1.32; text-align: left; margin-right: auto; margin-left: 12px; }
+.filename strong { font: 700 19px/1.3 var(--display-font); letter-spacing: -.02em; }
+small { display: block; color: var(--color-text-secondary); font-size: 13px; }
+.pager { display: flex; align-items: center; gap: 5px; }
+button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; }
+button:hover { background: var(--color-tint); color: var(--color-accent); }
+button svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.position { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1120px) {
+  figcaption { width: 86%; }
+}
+@media (max-width: 520px) {
+  figcaption { width: 96%; padding: 9px 10px 9px 14px; border-radius: 14px; }
+  .filename { margin-left: 8px; }
+  .filename strong { font-size: 16px; }
+  small { font-size: 12px; }
+  .position { font-size: 14px; }
+  .done { width: 26px; }
+  .pager { gap: 0; }
+}
+@media (max-width: 360px) {
+  .done { display: none; }
+}
+@media (scripting: none) {
+  .pager { display: none; }
+}
+</style>

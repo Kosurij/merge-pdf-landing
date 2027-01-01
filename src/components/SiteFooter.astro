@@ -1,0 +1,54 @@
+---
+import logo from '../assets/logo.png'
+import { legalAddress, supportEmail } from '../data/product'
+import { sections } from '../data/sections'
+---
+<footer>
+  <div class="wrap">
+    <div class="columns">
+      <div>
+        <a class="brand" href="/"><img src={logo.src} width="30" height="30" alt=""> Combine PDF</a>
+        <p>Merge PDFs and images, change page order and save your document in Chrome.</p>
+      </div>
+      <nav aria-label="Product">
+        <strong>Product</strong>
+        <a href="/demo/">Video demo</a>
+        <a href="/#features">Features</a>
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      {sections.map(section => (
+        <nav aria-label={section.label}>
+          <strong><a href={section.path}>{section.label}</a></strong>
+          {section.pages.map(page => <a href={page.path}>{page.label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="bottom">
+      <p>© {new Date().getFullYear()} Combine PDF. All rights reserved.</p>
+      <address>{legalAddress}<br/><a href={'mailto:' + supportEmail}>{supportEmail}</a></address>
+    </div>
+  </div>
+</footer>
+<style>
+footer { border-top: 1px solid var(--color-border); }
+.columns { display: grid; grid-template-columns: 1.6fr .85fr 1.1fr .8fr 1fr; gap: 26px; padding-block: 48px; }
+.brand { display: flex; align-items: center; gap: 8px; font: 800 21px/1 var(--display-font); letter-spacing: -.035em; color: inherit; }
+.columns p { max-width: 32ch; margin-top: 16px; font-size: 15px; }
+nav { display: grid; align-content: start; gap: 8px; }
+strong { margin-bottom: 4px; }
+strong a { font: inherit; color: inherit; }
+a, address { font-size: 15px; color: var(--color-text-secondary); }
+.bottom { display: flex; justify-content: space-between; gap: 18px; padding-block: 24px; border-top: 1px solid var(--color-border); font-size: 14px; }
+address { text-align: right; font-style: normal; font-size: inherit; }
+a:hover { text-decoration: underline; }
+@media (max-width: 960px) {
+  .columns { grid-template-columns: repeat(4, 1fr); }
+  .columns > div { grid-column: 1 / -1; }
+  .columns p { max-width: 65ch; }
+  .bottom { display: grid; }
+  address { text-align: left; }
+}
+@media (max-width: 630px) { .columns { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; } }
+</style>

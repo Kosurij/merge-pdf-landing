@@ -1,0 +1,20 @@
+---
+import ToolPage from '../../layouts/ToolPage.astro'
+import PdfTool from '../../components/PdfTool.astro'
+import { webMerger } from '../../data/workflows'
+---
+<ToolPage tool={webMerger} intro="Combine two complete PDFs for free in your browser. Both files stay on your device.">
+  <Fragment slot="heading">Merge <span>PDF files</span></Fragment>
+  <PdfTool mode="merge" />
+  <Fragment slot="details">
+    <h2>Before you merge</h2>
+    <h3>Can I include only part of the second PDF?</h3>
+    <p>This tool joins both documents in full. First <a href="/tools/extract-pdf-pages/">extract one or two pages</a> from the second PDF, then merge that new file with the first PDF.</p>
+    <h3>Can I merge a PDF with a photo?</h3>
+    <p>Yes. Use <a href="/tools/combine-pdf-and-jpg/">Combine PDF and JPG</a> to place a photo first or last. You can also convert a <a href="/tools/jpg-to-pdf/">JPG</a>, <a href="/tools/png-to-pdf/">PNG</a> or <a href="/tools/webp-to-pdf/">WebP</a> to a PDF before merging.</p>
+    <h3>Does this count toward my free extension exports?</h3>
+    <p>No. The two-file web merger is free and separate from the <a href="/#pricing">extension plans</a>. You don’t need an account to download the result.</p>
+    <h3>What happens to my documents?</h3>
+    <p>Your browser combines the pages locally. Start over or leave the page to clear the selection and result. Your originals and any copies you downloaded stay on your device. <a href="/legal/privacy/">Privacy policy</a></p>
+  </Fragment>
+</ToolPage>

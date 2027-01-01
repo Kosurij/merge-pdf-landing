@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import InstallButton from '../components/InstallButton.astro'
+import WorkflowSteps from '../components/WorkflowSteps.astro'
+import { demo } from '../data/sections'
+import { steps } from '../data/product'
+---
+<Layout title={demo.title} description={demo.description}>
+  <main class="wrap">
+    <header>
+      <p>Video demo · <time datetime={'PT' + demo.seconds + 'S'}>0:{demo.seconds}</time></p>
+      <h1>How to combine PDF files in Chrome</h1>
+    </header>
+    <div class="columns">
+      <figure>
+        <a id="video" href={demo.watchUrl} data-embed={demo.embedUrl} aria-label="Play the 44-second Combine PDF tutorial on YouTube">
+          <img src={demo.thumbnail} alt="Combine PDF — How it works" width="1280" height="720"/>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M6 3l15 9-15 9Z"/></svg>
+            Play video
+          </span>
+        </a>
+        <figcaption><a href={demo.watchUrl} target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption>
+      </figure>
+      <section>
+        <h2>Try it in Chrome</h2>
+        <WorkflowSteps steps={steps} stacked />
+        <div class="actions">
+          <InstallButton placement="video" compact />
+          <a href="/tools/merge-pdf/">Merge two PDFs online</a>
+        </div>
+      </section>
+    </div>
+    <Breadcrumbs label={demo.label} />
+  </main>
+</Layout>
+<script>
+  import { track } from '../analytics'
+  const clip = document.querySelector<HTMLAnchorElement>('#video')!
+  clip.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const player = document.createElement('iframe')
+    player.src = clip.dataset.embed + '?autoplay=1&rel=0'
+    player.allow = 'autoplay; encrypted-media; picture-in-picture'
+    player.allowFullscreen = true
+    player.referrerPolicy = 'strict-origin-when-cross-origin'
+    player.title = 'How to combine PDF files in Chrome'
+    clip.replaceWith(player)
+    player.focus()
+    track('video_click')
+  })
+</script>
+<style>
+main { padding-block: clamp(32px, 4vw, 56px) var(--section-space); }
+header p { color: var(--color-accent); font-weight: 600; margin-bottom: 8px; }
+h1 { font-size: clamp(36px, 4.5vw, 56px); text-wrap: balance; line-height: 1.06; letter-spacing: -.04em; font-weight: 800; }
+.columns { margin: 36px auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(26px, 4vw, 56px); }
+#video, figure :global(iframe) { position: relative; display: block; width: 100%; aspect-ratio: 16/9; border-radius: 18px; border: none; overflow: hidden; box-shadow: var(--shadow-md); }
+img { display: block; width: 100%; height: auto; }
+#video span { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; border-radius: 28px; padding: 10px 18px; font-weight: 650; color: #102344; background: white; white-space: nowrap; }
+#video:hover span { background: #fff2c3; }
+figcaption { margin-top: 12px; font-size: 15px; }
+h2 { font-size: 28px; margin-bottom: 22px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; margin-top: 26px; gap: 16px; font-size: 15px; font-weight: 600; }
+main :global(nav.wrap) { width: 100%; border-top: 1px solid var(--color-border); }
+@media (max-width: 860px) { .columns { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { #video span { bottom: 5%; padding: 6px 14px; font-size: 14px; } }
+</style>

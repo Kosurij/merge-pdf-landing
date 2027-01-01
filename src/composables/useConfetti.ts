@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti'
 export function useConfetti() {
     const count = 200
     const defaults = {
+        disableForReducedMotion: true,
         origin: { y: 0.7 }
     }
 
