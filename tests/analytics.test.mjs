@@ -116,6 +116,8 @@ test('each local tool excludes replay and attributes the install prompt without 
     'split-pdf': 'tool_split_pdf',
     'extract-pdf-pages': 'tool_extract_pages',
     'combine-pdf-and-jpg': 'tool_combine_pdf_jpg',
+    'jpg-to-pdf': 'tool_jpg_to_pdf',
+    'png-to-pdf': 'tool_png_to_pdf',
     'webp-to-pdf': 'tool_webp_to_pdf',
   }
   for (const [slug, source] of Object.entries(sources)) for (const ending of ['/', '', '/index.html']) {

@@ -1,5 +1,5 @@
 import { PDFDocument } from 'pdf-lib'
-import { fileRules, kind, validTypes } from './files.ts'
+import { fileRules, kind, validTypes, type ImageFormat } from './files.ts'
 import { appendPDF, savePDF, type SourceError } from './source.ts'
 
 type ImageError = 'image' | 'unsupported' | 'animated'
@@ -8,18 +8,31 @@ type ImageResult =
   | { error: 'count' | 'format' | SourceError | ImageError }
 
 // Check the container before passing bytes to the browser's general-purpose decoder.
-export async function checkImage(file: File, type: 'jpeg' | 'webp'): Promise<ImageError | undefined> {
+export async function checkImage(file: File, type: ImageFormat): Promise<ImageError | undefined> {
   const head = new Uint8Array(await file.slice(0, 21).arrayBuffer())
   if (type === 'jpeg') {
     if (head[0] !== 0xff || head[1] !== 0xd8 || head[2] !== 0xff) return 'image'
     return
   }
   const signature = String.fromCharCode(...head)
+  if (type === 'png') {
+    if (!signature.startsWith('\x89PNG\r\n\x1a\n')) return 'image'
+    // In an animated PNG, acTL must precede the first image data chunk.
+    // Skip the payloads of metadata chunks without scanning compressed pixels.
+    for (let offset = 8; offset + 12 <= file.size;) {
+      const bytes = await file.slice(offset, offset + 8).arrayBuffer()
+      const chunk = String.fromCharCode(...new Uint8Array(bytes, 4))
+      if (chunk === 'acTL') return 'animated'
+      if (chunk === 'IDAT') return
+      offset += 12 + new DataView(bytes).getUint32(0)
+    }
+    return 'image'
+  }
   if (!signature.startsWith('RIFF') || !signature.startsWith('WEBP', 8)) return 'image'
   if (signature.startsWith('VP8X', 12) && (head[20] & 2)) return 'animated'
 }
 
-async function addImage(pdf: PDFDocument, file: File, type: 'jpeg' | 'webp'): Promise<Blob | ImageError> {
+async function addImage(pdf: PDFDocument, file: File, type: ImageFormat): Promise<Blob | ImageError> {
   const error = await checkImage(file, type)
   if (error) return error
   if (typeof createImageBitmap !== 'function' || typeof OffscreenCanvas !== 'function' ||
@@ -46,7 +59,7 @@ async function addImage(pdf: PDFDocument, file: File, type: 'jpeg' | 'webp'): Pr
   }
 }
 
-export async function imagePDF(mode: 'combine' | 'convert', files: File[]): Promise<ImageResult> {
+export async function imagePDF(mode: 'combine' | ImageFormat, files: File[]): Promise<ImageResult> {
   if (files.length !== fileRules[mode].count) return { error: 'count' }
   if (!validTypes(mode, files)) return { error: 'format' }
   const output = await PDFDocument.create()
@@ -57,9 +70,9 @@ export async function imagePDF(mode: 'combine' | 'convert', files: File[]): Prom
       if (error) return { error }
     } else {
       try {
-        const image = await addImage(output, file, mode === 'combine' ? 'jpeg' : 'webp')
+        const image = await addImage(output, file, mode === 'combine' ? 'jpeg' : mode)
         if (typeof image === 'string') return { error: image }
-        if (mode === 'convert') preview = image
+        if (mode !== 'combine') preview = image
       } catch {
         return { error: 'image' }
       }

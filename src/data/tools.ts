@@ -1,10 +1,11 @@
+import { isConverter } from '../merge/files'
 import { mergerPath, toolPaths, splitterPath } from './paths'
 
 export const directory = {
   path: '/tools/',
   label: 'Tools',
   title: 'Free PDF Tools – Merge, Split, Extract and Convert | Combine PDF',
-  description: 'Merge or split PDFs, extract pages, add a JPG to a PDF or convert a WebP image. All five tools work on your device for free, with no sign-up or upload.',
+  description: 'Merge or split PDFs, extract pages, add a photo or convert JPG, PNG and WebP images to PDF. Work on your device for free without uploading files.',
 }
 
 export const webSplitter = {
@@ -38,8 +39,8 @@ export const additionalTools = ([
     features: ['Select up to two pages from one PDF', 'Keep original page order', 'Download one PDF'],
     howTo: 'How to extract pages from a PDF',
     steps: [
-      { title: 'Choose one PDF', description: 'Open your PDF here. The first page is page 1, even if it is a cover and the printed page numbers start later.' },
-      { title: 'Select up to two pages', description: 'Click a page number to select it. To find a page in a long document, enter its number, click Go, then select that page.' },
+      { title: 'Choose one PDF', description: 'Open your own document or try the sample report. The first page is page 1, even if it is a cover and the printed page numbers start later.' },
+      { title: 'Select up to two pages', description: 'Select one or two thumbnails. You can also select by number. To jump ahead in a long document, enter a page number and click Go.' },
       { title: 'Download the new PDF', description: 'Click Extract pages, then Download PDF. If you picked pages 8 and 2, Extracted.pdf contains page 2 followed by page 8.' },
     ],
     questions: [
@@ -47,8 +48,6 @@ export const additionalTools = ([
       { title: 'How can I save each page separately?', answer: 'For a separate file for every page, use Split PDF with one page per file. For separate files from just the pages you pick, use Extract pages in the extension and turn on Separate PDFs.' },
     ],
     about: 'Choosing pages to extract',
-    example: 'Compare one PDF with separate files in the extension',
-    exampleIntro: 'Try selecting pages in this sample report. In the extension you can select more than two pages and save them separately in a ZIP.',
     guide: '/guides/extract-pages-from-pdf/',
     guideLabel: 'Extract report pages in Chrome',
     related: { path: splitterPath, label: 'Split every page' },
@@ -81,8 +80,60 @@ export const additionalTools = ([
     related: { path: mergerPath, label: 'Merge two PDFs' },
   },
   {
-    key: 'convert',
-    path: toolPaths.convert,
+    key: 'jpeg',
+    path: toolPaths.jpeg,
+    label: 'JPG to PDF',
+    title: 'JPG to PDF – Convert a JPG or JPEG for Free | Combine PDF',
+    description: 'Convert one JPG or JPEG photo to a PDF in your browser. Check the orientation and download a single-page PDF for free without uploading the picture.',
+    lead: 'Convert', accent: 'JPG to PDF',
+    summary: 'Save one JPG or JPEG photo as a PDF.',
+    intro: 'Turn one JPG or JPEG photo into a single-page PDF for free. Your photo stays on your device.',
+    features: ['Convert one JPG or JPEG photo', 'Apply camera orientation', 'Download a single-page PDF'],
+    howTo: 'How to convert a JPG to PDF',
+    steps: [
+      { title: 'Choose a photo', description: 'Select a JPG or JPEG file, such as a picture of a receipt. Conversion starts automatically.' },
+      { title: 'Check the orientation', description: 'The preview follows the camera orientation stored in your photo. Check that the amount and date read the right way up.' },
+      { title: 'Save the receipt as a PDF', description: 'Click Download PDF to save Image.pdf. Rename the file to match the purchase before attaching it to your claim.' },
+    ],
+    about: 'Turning a photo into a PDF',
+    questions: [
+      { title: 'Do I need to rename a .jpeg file to .jpg?', answer: 'No. Both extensions identify JPEG images. Choose either file directly. A portrait photo gets a tall page and a landscape photo gets a wide one.' },
+      { title: 'Can I add the photo to an existing PDF?', answer: 'Yes. Use Combine PDF and JPG to put a single receipt before or after a report. To place several receipts between report pages, use Organize Pages in the extension.' },
+      { title: 'Will the dimensions or quality change?', answer: 'The page keeps the proportions of the original photo. The converter re-encodes the JPEG and scales its longest side down to 4,096 pixels if needed. Keep the original for editing.' },
+    ],
+    guide: toolPaths.combine,
+    guideLabel: 'Combine a PDF with a JPG',
+    related: { path: mergerPath, label: 'Merge two PDFs' },
+  },
+  {
+    key: 'png',
+    path: toolPaths.png,
+    label: 'PNG to PDF',
+    title: 'PNG to PDF – Convert a PNG Image for Free | Combine PDF',
+    description: 'Convert one PNG screenshot or graphic to a PDF for free. Preview transparent areas on white and download a single-page PDF without uploading the image.',
+    lead: 'Convert', accent: 'PNG to PDF',
+    summary: 'Make a PDF from a PNG screenshot or graphic.',
+    intro: 'Turn one still PNG into a PDF for free. Transparent areas appear white. Your image stays on your device.',
+    features: ['Convert one still PNG image', 'Preview transparent areas on white', 'Download a single-page PDF'],
+    howTo: 'How to convert a PNG to PDF',
+    steps: [
+      { title: 'Choose a PNG', description: 'Drop in a single screenshot, chart or diagram. The converter reads the image locally and creates a PDF page that fits it.' },
+      { title: 'Review the background', description: 'Check that labels and light lines are visible against the white page. If white text disappears, add a dark background to the original graphic first.' },
+      { title: 'Download your document', description: 'Click Download PDF to save Image.pdf. Open it at the size you plan to share and check that you can read the smallest labels.' },
+    ],
+    about: 'Saving screenshots and graphics',
+    questions: [
+      { title: 'Does a transparent PNG stay transparent?', answer: 'No. The converter puts the image on white before creating the page. The preview shows how it will look in the PDF.' },
+      { title: 'Will a long screenshot fit on one page?', answer: 'Yes. The page follows the shape of the image. The entire screenshot fits without cropping. Images larger than 4,096 pixels on the longest side are scaled down.' },
+      { title: 'Can I put several screenshots in one PDF?', answer: 'This tool converts one still PNG per operation. In the Chrome extension, select multiple screenshots, arrange them in reading order and save them together.' },
+    ],
+    guide: '/guides/add-pages-to-pdf/',
+    guideLabel: 'Insert screenshots between pages in Chrome',
+    related: { path: mergerPath, label: 'Merge two PDFs' },
+  },
+  {
+    key: 'webp',
+    path: toolPaths.webp,
     label: 'WebP to PDF',
     title: 'WebP to PDF Converter Online Free | Combine PDF',
     description: 'Convert one still WebP image into a one-page PDF for free in your browser. Keep the picture’s proportions and download the PDF without uploading your image.',
@@ -115,7 +166,8 @@ export const tools = [
   ...additionalTools,
 ] as const
 
+export const converters = tools.filter(tool => isConverter(tool.key))
 export const toolGroups = [
-  { name: 'PDF documents', pages: tools.filter(tool => tool.key !== 'combine' && tool.key !== 'convert') },
-  { name: 'Images and PDFs', pages: tools.filter(tool => tool.key === 'combine' || tool.key === 'convert') },
+  { name: 'PDF documents', pages: tools.filter(tool => !isConverter(tool.key)) },
+  { name: 'Images to PDF', pages: converters },
 ]

@@ -8,7 +8,8 @@ const tool = '/tools/merge-pdf/'
 const guides = ['/guides/add-pages-to-pdf/', '/guides/split-pdf/', '/guides/extract-pages-from-pdf/']
 const hub = '/tools/'
 const split = '/tools/split-pdf/'
-const addedTools = ['/tools/extract-pdf-pages/', '/tools/combine-pdf-and-jpg/', '/tools/webp-to-pdf/']
+const converters = ['/tools/jpg-to-pdf/', '/tools/png-to-pdf/', '/tools/webp-to-pdf/']
+const addedTools = ['/tools/extract-pdf-pages/', '/tools/combine-pdf-and-jpg/', ...converters]
 const tools = [tool, split, ...addedTools]
 const indexed = ['/', '/demo/', '/company/', '/company/about/', '/company/contact/', '/legal/', '/legal/terms/', '/legal/privacy/', '/legal/refund/', hub, ...tools, ...guides]
 const hidden = ['/welcome/', '/uninstall/']
@@ -154,7 +155,7 @@ test('public URLs agree across robots, sitemap, llms, metadata and social cards'
     assert.equal(card.readUInt32BE(20), 630)
     if (['/', '/demo/', hub, ...tools, ...guides].includes(path)) seen.add(image.href)
   }
-  assert.equal(seen.size, 11)
+  assert.equal(seen.size, tools.length + guides.length + 3)
 })
 
 test('the free app has its own instructions, safe file picker and install paths', () => {
@@ -177,7 +178,7 @@ test('the free app has its own instructions, safe file picker and install paths'
 })
 
 test('guide and tool links, breadcrumbs, schema and campaigns match the actual content', () => {
-  const campaigns = ['merge_pdf', 'add_pages', 'split_pdf', 'extract_pages', 'tool_split_pdf', 'tool_extract_pages', 'tool_combine_pdf_jpg', 'tool_webp_to_pdf']
+  const campaigns = ['merge_pdf', 'add_pages', 'split_pdf', 'extract_pages', 'tool_split_pdf', 'tool_extract_pages', 'tool_combine_pdf_jpg', 'tool_jpg_to_pdf', 'tool_png_to_pdf', 'tool_webp_to_pdf']
   for (const [i, path] of [tool, ...guides, split, ...addedTools].entries()) {
     const doc = pages.get(path)
     const howTo = graph(doc).find(n => n['@type'] === 'HowTo')
@@ -207,11 +208,11 @@ test('guide and tool links, breadcrumbs, schema and campaigns match the actual c
   }
 })
 
-test('the catalog groups five web tools by task and keeps optional examples below the picker', () => {
+test('the catalog groups seven web tools by task and links the converters to one another', () => {
   const catalog = pages.get(hub)
   const list = graph(catalog).find(node => node['@type'] === 'ItemList')
   assert.equal(graph(catalog).find(node => node['@type'] === 'CollectionPage').mainEntity['@id'], list['@id'])
-  assert.equal(list.numberOfItems, 5)
+  assert.equal(list.numberOfItems, 7)
   assert.deepEqual(list.itemListElement.map(item => item.url), tools.map(path => origin + path))
   const links = [...catalog.querySelectorAll('main .directory a')]
   assert.deepEqual(links.map(a => a.getAttribute('href')), tools)
@@ -223,15 +224,18 @@ test('the catalog groups five web tools by task and keeps optional examples belo
   }
   for (const path of addedTools) {
     const doc = pages.get(path)
-    assert.ok(doc.querySelector('details .example'))
+    if (converters.includes(path)) {
+      const links = [...doc.querySelectorAll('.formats a')].map(a => a.getAttribute('href'))
+      assert.deepEqual(links, converters.filter(route => route !== path))
+    }
     assert.doesNotMatch(text(doc.querySelector('.lead')), /sample/)
     assert.match(text(doc.querySelector('.lead')), /free/)
     assert.doesNotMatch(text(doc.querySelector('h1')), /[a-z](?:PDF|WebP)|pagesfrom/)
   }
 })
 
-test('all five tools use local pickers and defer worker and demo requests', () => {
-  const formats = ['application/pdf', 'application/pdf', 'application/pdf', 'image/jpeg', 'image/webp']
+test('all seven tools use local pickers and defer worker and demo requests', () => {
+  const formats = ['application/pdf', 'application/pdf', 'application/pdf', 'image/jpeg', 'image/jpeg', 'image/png', 'image/webp']
   for (const [i, path] of tools.entries()) {
     const doc = pages.get(path)
     const app = graph(doc).find(n => n['@type'] === 'WebApplication')
@@ -261,6 +265,19 @@ test('all five tools use local pickers and defer worker and demo requests', () =
     assert.ok(existsSync('dist' + demo.dataset.src))
     assert.doesNotMatch(read(path + 'index.html'), /\.worker-/)
   }
+})
+
+test('Extract offers an on-demand sample via the same bounded picker as personal PDFs', async () => {
+  const { PDFDocument } = await import('pdf-lib')
+  const path = '/tools/extract-pdf-pages/'
+  const doc = pages.get(path)
+  const sample = doc.querySelector('.ym-hide-content #sample')
+  assert.equal(text(sample), 'Try a sample PDF')
+  const pdf = await PDFDocument.load(readFileSync('dist' + sample.dataset.file))
+  assert.equal(pdf.getPageCount(), 8)
+  assert.equal(doc.querySelectorAll('#page-options button[aria-pressed=false]').length, 8)
+  assert.equal(doc.querySelectorAll('input[type=file]').length, 1)
+  assert.doesNotMatch(read(path + 'index.html'), /previews\.[^"]+\.js|pdf\.worker|<[^>]+(?:href|src)="[^"]+\.pdf"/)
 })
 
 test('the three WebP samples link to real one-page PDFs with matching proportions', async () => {

@@ -1,10 +1,12 @@
 ---
 import InstallButton from './InstallButton.astro'
 import logo from '../assets/logo.png'
+import report from '../assets/examples/monthly-report.pdf?url'
 import PickerIcon from './tools/PickerIcon.astro'
 import PageSelection from './tools/PageSelection.astro'
+import { converters } from '../data/tools'
 import { picker } from '../data/picker'
-import { fileRules, type Mode } from '../merge/files'
+import { fileRules, isConverter, type Mode } from '../merge/files'
 
 interface Props { mode: Mode }
 const { mode } = Astro.props
@@ -38,6 +40,10 @@ const copy = picker[mode]
           <span id="choose-text">{copy.button}</span>
         </button>
         <p id="hint">{copy.hint}</p>
+        {mode === 'extract' && <button type="button" class="quiet" id="sample" data-file={report} disabled>Try a sample PDF</button>}
+        {isConverter(mode) && <nav class="formats" aria-label="Convert other image formats">
+          {converters.filter(item => item.key !== mode).map(item => <a href={item.path}>{item.label}</a>)}
+        </nav>}
       </div>
       {split ? (
         <div id="interval-actions" hidden>
@@ -70,7 +76,7 @@ const copy = picker[mode]
     </div>
 
     <div id="ready" hidden>
-      {mode === 'convert' && <img id="image-preview" alt="Converted page" hidden />}
+      {isConverter(mode) && <img id="image-preview" alt="Converted page" hidden />}
       <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
         <circle cx="26" cy="26" r="26" fill="#d5faed"/>
         <path d="m15 26 8 8 15-16" fill="none" stroke="#008552" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
@@ -116,6 +122,8 @@ const copy = picker[mode]
 #image-preview + svg { display: none; }
 .primary { display: inline-flex; gap: 10px; align-items: center; justify-content: center; padding: 13px 28px; min-height: 56px; background: var(--color-button); color: white; font-size: 17px; font-weight: 650; letter-spacing: -.02em; border-radius: 12px; box-shadow: var(--shadow-md); }
 .primary:hover { background: var(--color-button-hover); }
+.formats { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin: 13px auto 0; font-size: 14px; font-weight: 550; }
+.formats a:hover { text-decoration: underline; }
 #hint, .quiet { margin: 12px auto 0; font-size: 15px; }
 .quiet, .extra button { display: block; font-size: 15px; font-weight: 550; color: var(--color-accent); padding: 6px; }
 .quiet:hover, .extra button:hover { text-decoration: underline; }

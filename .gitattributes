@@ -1,0 +1,2 @@
+# Even ASCII-encoded PDFs use byte offsets. Preserve their exact line endings.
+*.pdf binary

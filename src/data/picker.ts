@@ -2,7 +2,7 @@ import mergeDemo from '../assets/demos/merge.mp4?url'
 import splitDemo from '../assets/demos/split.mp4?url'
 import extractDemo from '../assets/demos/extract.mp4?url'
 import convertDemo from '../assets/demos/convert.mp4?url'
-import { nextInput, type Mode } from '../merge/files'
+import { imageLabels, nextInput, type Mode, type ImageFormat } from '../merge/files'
 
 const receipts = {
   demo: mergeDemo,
@@ -61,14 +61,21 @@ export const picker = {
     prompt: 'Adding several receipts?',
     offer: 'Use Combine PDF for Chrome to insert JPG, PNG or WebP photos between PDF pages. Drag each receipt next to its expense.',
   },
-  convert: {
-    id: 'converter', button: 'Choose a WebP', hint: 'or drop one WebP here to convert it', label: 'WebP image',
+  jpeg: converter('jpeg', 'Making a PDF from several photos?'),
+  png: converter('png', 'Combining several screenshots?'),
+  webp: converter('webp', 'Need a multi-page PDF?'),
+} satisfies Record<Mode, Picker>
+
+function converter(format: ImageFormat, prompt: string): Picker {
+  const label = imageLabels[format]
+  return {
+    id: 'converter', button: 'Choose a ' + label, hint: 'or drop one ' + label + ' here to convert it', label: label + ' image',
     limit: 'Want several images in one PDF?',
-    explanation: 'This page converts one WebP at a time. In Combine PDF for Chrome, add multiple pictures and arrange the pages before saving.',
-    back: 'Convert one WebP here',
-    prompt: 'Need a multi-page PDF?',
+    explanation: 'This page converts one ' + label + ' at a time. In Combine PDF for Chrome, add multiple pictures and arrange the pages before saving.',
+    back: 'Convert one ' + label + ' here',
+    prompt,
     offer: 'Add WebP, JPG and PNG images to Combine PDF for Chrome and arrange them in one document. Each image gets its own page.',
     demo: convertDemo,
     caption: 'In the extension, three WebP images become PDF pages. The portrait moves before the square image.',
-  },
-} satisfies Record<Mode, Picker>
+  }
+}

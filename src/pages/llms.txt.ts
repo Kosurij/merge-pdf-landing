@@ -13,7 +13,7 @@ export const GET: APIRoute = ({ site }) => {
   const lines = [
     '# Combine PDF',
     '',
-    '> Combine PDF provides five free browser tools and a desktop Chrome extension for combining PDFs and photos, splitting documents, extracting pages and converting images on your device.',
+    '> Combine PDF provides seven free browser tools and a desktop Chrome extension for combining PDFs and photos, splitting documents, extracting pages and converting images on your device.',
     '',
     '## Free web tools',
     '',

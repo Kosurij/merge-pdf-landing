@@ -62,14 +62,35 @@ test('Combine accepts either order and narrows the picker to the remaining file 
 
 test('WebP requires a single still image and ignores misleading filenames and MIME types', async () => {
   for (const input of [[], [webp, webp]]) {
-    assert.deepEqual(await imagePDF('convert', input), { error: 'count' })
+    assert.deepEqual(await imagePDF('webp', input), { error: 'count' })
   }
   for (const file of [jpeg, pdf, png]) {
-    assert.deepEqual(await imagePDF('convert', [file]), { error: 'format' })
+    assert.deepEqual(await imagePDF('webp', [file]), { error: 'format' })
   }
   const fake = new File(['%PDF-1.7'], 'private.webp', { type: 'image/webp' })
-  assert.deepEqual(await imagePDF('convert', [fake]), { error: 'image' })
+  assert.deepEqual(await imagePDF('webp', [fake]), { error: 'image' })
   const animation = new File(['RIFF0000WEBPVP8X0000', Uint8Array.of(2)], 'moving.webp')
-  assert.deepEqual(await imagePDF('convert', [animation]), { error: 'animated' })
+  assert.deepEqual(await imagePDF('webp', [animation]), { error: 'animated' })
   assert.equal(await checkImage(animation, 'jpeg'), 'image')
+})
+
+test('JPG and PNG converters enforce one file per operation and check the actual format', async () => {
+  for (const [format, file, wrong] of [['jpeg', jpeg, png], ['png', png, jpeg]]) {
+    assert.ok(validTypes(format, [file]))
+    assert.ok(!validTypes(format, [wrong]))
+    assert.deepEqual(await imagePDF(format, []), { error: 'count' })
+    assert.deepEqual(await imagePDF(format, [file, file]), { error: 'count' })
+    assert.deepEqual(await imagePDF(format, [wrong]), { error: 'format' })
+    assert.deepEqual(await imagePDF(format, [file]), { error: 'image' })
+  }
+  assert.ok(validTypes('jpeg', [new File([], 'scan.jpg')]))
+  assert.ok(validTypes('jpeg', [new File([], 'photo.jpeg')]))
+  assert.equal(await checkImage(new File([Uint8Array.of(255, 216, 255)], 'a.jpg'), 'jpeg'), undefined)
+  const header = Uint8Array.of(137, 80, 78, 71, 13, 10, 26, 10)
+  const chunk = name => [new Uint8Array(4), name, new Uint8Array(4)]
+  const still = new File([header, ...chunk('IHDR'), ...chunk('IDAT')], 'a.png')
+  const animated = new File([header, ...chunk('IHDR'), ...chunk('acTL'), ...chunk('IDAT')], 'b.png')
+  assert.equal(await checkImage(still, 'png'), undefined)
+  assert.equal(await checkImage(still, 'jpeg'), 'image')
+  assert.deepEqual(await imagePDF('png', [animated]), { error: 'animated' })
 })

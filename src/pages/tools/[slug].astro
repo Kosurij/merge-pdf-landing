@@ -1,7 +1,7 @@
 ---
 import ToolPage from '../../layouts/ToolPage.astro'
 import PdfTool from '../../components/PdfTool.astro'
-import ExtractExample from '../../components/tools/ExtractExample.astro'
+import { isConverter } from '../../merge/files'
 import OrderExample from '../../components/tools/OrderExample.astro'
 import ConvertExample from '../../components/tools/ConvertExample.astro'
 import { additionalTools } from '../../data/tools'
@@ -10,7 +10,7 @@ export function getStaticPaths() {
   return additionalTools.map(tool => ({ params: { slug: tool.path.split('/')[2] }, props: { tool } }))
 }
 const { tool } = Astro.props
-const Example = { extract: ExtractExample, combine: OrderExample, convert: ConvertExample }[tool.key]
+const Example = tool.key === 'combine' ? OrderExample : ConvertExample
 ---
 <ToolPage tool={tool} intro={tool.intro}>
   <Fragment slot="heading">{tool.lead + ' '}<span>{tool.accent}</span></Fragment>
@@ -20,7 +20,7 @@ const Example = { extract: ExtractExample, combine: OrderExample, convert: Conve
     {tool.questions.map(question => (
       <Fragment><h3>{question.title}</h3><p>{question.answer}</p></Fragment>
     ))}
-    {tool.key !== 'convert' && (
+    {!isConverter(tool.key) && (
       <Fragment>
         <h3>What kind of PDF can I use?</h3>
         <p>Use a PDF that opens without a password and has no interactive form fields. Check the new file before sharing it, especially if the original has bookmarks or a signature.</p>
@@ -28,13 +28,13 @@ const Example = { extract: ExtractExample, combine: OrderExample, convert: Conve
     )}
     <h3>Can I use this tool more than once?</h3>
     <p>Yes. The limit applies to each operation. Start over to use another file for free. Web tools don’t use any of your extension exports. <a href="/legal/privacy/">How we handle files</a></p>
-    <details>
+    {'example' in tool && <details>
       <summary>{tool.example}</summary>
       <div class="example">
         <p>{tool.exampleIntro}</p>
         <Example />
       </div>
-    </details>
+    </details>}
     <nav aria-label="Related PDF tasks">
       <a href={tool.related.path}>{tool.related.label} →</a>
       <a href={tool.guide}>{tool.guideLabel} →</a>

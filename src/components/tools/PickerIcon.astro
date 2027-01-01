@@ -1,5 +1,5 @@
 ---
-import type { Mode } from '../../merge/files'
+import { imageLabels, isConverter, type Mode } from '../../merge/files'
 interface Props { mode: Mode }
 const { mode } = Astro.props
 ---
@@ -27,14 +27,14 @@ const { mode } = Astro.props
   </svg>
 ) : (
   <svg id="empty" aria-hidden="true" width="154" height="106" viewBox="0 0 154 106" fill="none">
-    <g transform={mode === "convert" ? "translate(72 8) rotate(12 32 41)" : "translate(22 16) rotate(-12 35 40)"}>
+    <g transform={isConverter(mode) ? "translate(72 8) rotate(12 32 41)" : "translate(22 16) rotate(-12 35 40)"}>
       <path d="M8 0H43L64 21V75Q64 83 56 83H8Q0 83 0 75V8Q0 0 8 0Z" fill="white" stroke="#bfd3f1"/>
       <path d="M43 0V14Q43 21 50 21H64Z" fill="#c6ddff"/>
       <rect x="-4" y="15" width="42" height="22" rx="4" fill="#f93a43"/>
       <text x="17" y="31" font-size="15" fill="white" font-weight="800" text-anchor="middle">PDF</text>
       <path d="M12 50H50M12 59H50M12 68H39" stroke="#b3c9e6" stroke-width="4" stroke-linecap="round"/>
     </g>
-    <g transform={mode === "convert" ? "translate(22 16) rotate(-12 35 40)" : "translate(72 8) rotate(12 32 41)"}>
+    <g transform={isConverter(mode) ? "translate(22 16) rotate(-12 35 40)" : "translate(72 8) rotate(12 32 41)"}>
       <path d="M8 0H43L64 21V75Q64 83 56 83H8Q0 83 0 75V8Q0 0 8 0Z" fill="white" stroke="#bfd3f1"/>
       <path d="M43 0V14Q43 21 50 21H64Z" fill="#c6ddff"/>
       {mode === 'merge' ? <g>
@@ -45,11 +45,11 @@ const { mode } = Astro.props
         <rect x="6" y="29" width="52" height="45" rx="4" fill="#dcecff"/>
         <path d="m6 61 15-18 15 18 9-12 13 13v8q0 4-4 4H10q-4 0-4-4Z" fill="#488dff"/>
         <circle cx="38" cy="41" r="6" fill="#ffb12e"/>
-        <text x="23" y="20" font-size="13" font-weight="800" fill="#125ee8" text-anchor="middle">{mode === 'convert' ? 'WebP' : 'JPG'}</text>
+        <text x="23" y="20" font-size="13" font-weight="800" fill="#125ee8" text-anchor="middle">{isConverter(mode) ? imageLabels[mode] : 'JPG'}</text>
       </g>}
     </g>
     <circle cx="76" cy="61" r="17" fill="#125ee8" stroke="white" stroke-width="3"/>
-    <path d={mode === "convert" ? "M69 61H83M77 55L83 61 77 67" : "M76 54V68M69 61H83"} stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <path d={isConverter(mode) ? "M69 61H83M77 55L83 61 77 67" : "M76 54V68M69 61H83"} stroke="white" stroke-width="3" stroke-linecap="round"/>
   </svg>
 )}
 <style>

@@ -1,5 +1,6 @@
 import logo from '../assets/logo.png'
 import panel from '../assets/guides/side-panel.webp'
+import { isConverter } from '../merge/files'
 import { picker } from './picker'
 import { directory, additionalTools, webSplitter } from './tools'
 import { company, demo, parentSection, sections } from './sections'
@@ -27,7 +28,7 @@ export function socialPreview(path: string) {
     return { image: siteUrl + 'social/demo.png', imageAlt: 'Combine PDF — How it works.' }
   }
   if (path === directory.path) {
-    return { image: siteUrl + 'social/tools.png', imageAlt: 'Five free tools to merge, split and extract PDF pages or convert images on your device.' }
+    return { image: siteUrl + 'social/tools.png', imageAlt: 'Seven free tools to merge, split and extract PDF pages or convert images on your device.' }
   }
   const tool = [webSplitter, ...additionalTools].find(item => item.path === path)
   if (tool) {
@@ -128,7 +129,7 @@ export function structuredData(url: string, title: string, description: string) 
         '@type': 'WebApplication', '@id': appId, name: app.heading, url, description, publisher, image,
         applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'en',
         mainEntityOfPage: { '@id': url + '#webpage' }, softwareHelp: { '@id': url + '#instructions' },
-        browserRequirements: app.key === 'combine' || app.key === 'convert'
+        browserRequirements: app.key === 'combine' || isConverter(app.key)
           ? 'JavaScript, Web Workers, createImageBitmap and OffscreenCanvas'
           : 'JavaScript and Web Workers',
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url },

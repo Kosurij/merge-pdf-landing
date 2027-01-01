@@ -4,7 +4,7 @@ import { openSingle } from './source.ts'
 import { extract } from './extract.ts'
 import { split, type SplitResult } from './split.ts'
 import { imagePDF } from './images.ts'
-import type { Mode } from './files.ts'
+import { isConverter, type Mode } from './files.ts'
 
 export type Request = { mode: Mode; files: File[] }
   | { mode: 'extract'; pages: number[] }
@@ -20,7 +20,7 @@ async function processFiles(data: Request): Promise<Result> {
     source = undefined
     const { mode, files } = data
     if (mode === 'merge') return merge(files)
-    if (mode === 'combine' || mode === 'convert') return imagePDF(mode, files)
+    if (mode === 'combine' || isConverter(mode)) return imagePDF(mode, files)
     const pdf = await openSingle(files, mode)
     if (typeof pdf === 'string') return { error: pdf }
     source = { mode, pdf }

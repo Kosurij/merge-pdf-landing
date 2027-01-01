@@ -3,7 +3,9 @@ export const splitterPath = '/tools/split-pdf/'
 export const toolPaths = {
   extract: '/tools/extract-pdf-pages/',
   combine: '/tools/combine-pdf-and-jpg/',
-  convert: '/tools/webp-to-pdf/',
+  jpeg: '/tools/jpg-to-pdf/',
+  png: '/tools/png-to-pdf/',
+  webp: '/tools/webp-to-pdf/',
 } as const
 
 export const landingPages = {
@@ -19,7 +21,9 @@ export const landingPages = {
   [splitterPath]: 'tool_split_pdf',
   [toolPaths.extract]: 'tool_extract_pages',
   [toolPaths.combine]: 'tool_combine_pdf_jpg',
-  [toolPaths.convert]: 'tool_webp_to_pdf',
+  [toolPaths.jpeg]: 'tool_jpg_to_pdf',
+  [toolPaths.png]: 'tool_png_to_pdf',
+  [toolPaths.webp]: 'tool_webp_to_pdf',
   '/': 'home',
   [mergerPath]: 'merge_pdf',
   '/guides/add-pages-to-pdf/': 'add_pages',

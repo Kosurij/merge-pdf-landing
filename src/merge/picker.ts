@@ -1,6 +1,6 @@
 import { setupDemo } from './demo.ts'
 import { track } from '../analytics.ts'
-import { fileRules, nextInput, validTypes, type Mode } from './files.ts'
+import { fileRules, isConverter, nextInput, validTypes, type Mode } from './files.ts'
 import { setupSelection } from './selection.ts'
 import type { Request, Result } from './pdf.worker'
 
@@ -9,7 +9,9 @@ const formatMessages = {
   split: 'Choose one PDF to split.',
   extract: 'Choose one PDF to extract pages from.',
   combine: 'Choose one PDF and one JPG or JPEG photo. For two PDFs, use Merge PDF.',
-  convert: 'Choose one still WebP image.',
+  webp: 'Choose one still WebP image.',
+  jpeg: 'Choose one JPG or JPEG photo.',
+  png: 'Choose one still PNG image.',
 }
 
 export function setupPicker(root: HTMLElement) {
@@ -31,8 +33,16 @@ export function setupPicker(root: HTMLElement) {
   let worker: Worker | undefined
   let timer: number | undefined
   let result: string | undefined
+  let example = false
+  let sampleRequest: AbortController | undefined
+
+  function trackTool(goal: 'preview_limit' | 'preview_started' | 'preview_succeeded' | 'preview_download') {
+    track(goal, example ? { example: true } : {})
+  }
 
   function stop() {
+    sampleRequest?.abort()
+    sampleRequest = undefined
     window.clearTimeout(timer)
     worker?.terminate()
     worker = undefined
@@ -95,10 +105,30 @@ export function setupPicker(root: HTMLElement) {
   function showLimit() {
     show('limit')
     get('limit-title').focus()
-    track('preview_limit')
+    trackTool('preview_limit')
   }
 
-  function add(incoming: FileList) {
+  async function loadExample(url: string) {
+    const request = new AbortController()
+    sampleRequest = request
+    get('progress').textContent = 'Opening sample report…'
+    show('busy')
+    get('cancel').focus()
+    try {
+      const response = await fetch(url, { signal: request.signal, credentials: 'omit' })
+      if (!response.ok) throw new Error()
+      const blob = await response.blob()
+      if (request !== sampleRequest) return
+      sampleRequest = undefined
+      example = true
+      show('select')
+      add([new File([blob], 'Sample report.pdf', { type: 'application/pdf' })])
+    } catch {
+      if (request === sampleRequest) failed('The sample could not be opened. Try again or choose your own PDF.')
+    }
+  }
+
+  function add(incoming: FileList | File[]) {
     if (!incoming.length || get('select').hidden) return
     if (files.length + incoming.length > maxFiles) return showLimit()
     if (!validTypes(mode, [...files, ...incoming])) {
@@ -107,7 +137,7 @@ export function setupPicker(root: HTMLElement) {
       return
     }
     files.push(...incoming)
-    if (inspectPages || mode === 'convert') return run({ mode, files })
+    if (inspectPages || isConverter(mode)) return run({ mode, files })
     select()
     focusAction()
   }
@@ -127,13 +157,14 @@ export function setupPicker(root: HTMLElement) {
       get('ranges').textContent = ''
     }
     total = 0
-    selection?.open(0)
+    selection?.reset()
   }
 
   function reset() {
     stop()
     if (result) URL.revokeObjectURL(result)
     result = undefined
+    example = false
     if (preview?.hasAttribute('src')) {
       URL.revokeObjectURL(preview.src)
       preview.removeAttribute('src')
@@ -163,8 +194,8 @@ export function setupPicker(root: HTMLElement) {
         count: formatMessages[mode],
         format: formatMessages[mode],
         selection: 'Choose one or two different pages from your PDF.',
-        image: mode === 'convert' ? 'Could not read this WebP. Choose a valid WebP image.' : 'Could not read this photo. Choose a valid JPG or JPEG.',
-        animated: 'Animated WebP files are not supported. Choose a still image.',
+        image: isConverter(mode) ? 'Could not read this image. ' + formatMessages[mode] : 'Could not read this photo. Choose a valid JPG or JPEG.',
+        animated: 'Animated images are not supported. Choose a still image.',
         unsupported: 'This browser cannot convert images locally. Try a recent version of Chrome.',
         protected: file + ' is protected. Choose a PDF that opens without a password or access restrictions.',
         form: file + ' contains interactive fields. Choose a regular PDF to avoid losing form data or signatures.',
@@ -178,7 +209,7 @@ export function setupPicker(root: HTMLElement) {
     }
     if ('count' in data) {
       total = data.count
-      if (selection) selection.open(total)
+      if (selection) void selection.open(total, files[0], example)
       else {
         interval.max = String(total - 1)
         interval.value = '1'
@@ -198,7 +229,7 @@ export function setupPicker(root: HTMLElement) {
     get('page-total').textContent = 'pdf' in data ? data.pages + (data.pages === 1 ? ' page' : ' pages') : data.parts + ' PDFs'
     show('ready')
     get('download').focus()
-    track('preview_succeeded')
+    trackTool('preview_succeeded')
   }
 
   function run(request: Request) {
@@ -207,7 +238,7 @@ export function setupPicker(root: HTMLElement) {
     get('progress').textContent = inspect ? 'Reading page count…' : 'Processing on your device…'
     show('busy')
     get('cancel').focus()
-    if (!inspect) track('preview_started')
+    if (!inspect) trackTool('preview_started')
     const onError = () => failed('Could not process this file. Reload the page and try again.')
     try {
       if (!worker) {
@@ -229,7 +260,7 @@ export function setupPicker(root: HTMLElement) {
     download.download = output
     download.href = result
     download.click()
-    track('preview_download')
+    trackTool('preview_download')
   })
 
   get('choose').addEventListener('click', () => input.click())
@@ -251,6 +282,9 @@ export function setupPicker(root: HTMLElement) {
       if (interval.reportValidity()) run({ mode: 'split', interval: interval.valueAsNumber })
     })
   } else if (selection) {
+    const sample = get<HTMLButtonElement>('sample')
+    sample.disabled = false
+    sample.addEventListener('click', () => loadExample(sample.dataset.file!))
     get('extract-pages').addEventListener('click', () => run({ mode: 'extract', pages: selection.numbers() }))
   } else if (maxFiles === 2) {
     get('merge').addEventListener('click', () => run({ mode, files }))
