@@ -1,4 +1,4 @@
-import { faqs, operatorName, plans, postalAddress, steps, storeUrl } from './product'
+import { faqs, operatorName, plans, postalAddress, steps, storeUrl, supportEmail } from './product'
 
 export const siteUrl = 'https://combinepdf.now/'
 const website = { '@id': `${siteUrl}#website` }
@@ -19,7 +19,7 @@ export function structuredData(url: string, title: string, description: string) 
       {
         '@type': 'Organization', ...publisher, name: operatorName, legalName: operatorName,
         address: { '@type': 'PostalAddress', ...postalAddress },
-        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'kosurij.dm@gmail.com' },
+        contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail },
       },
       {
         '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description,
@@ -30,12 +30,13 @@ export function structuredData(url: string, title: string, description: string) 
         ...policyPages,
         {
           '@type': 'SoftwareApplication', ...software, name: 'Combine PDF', description, url, publisher,
-          applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any operating system supported by Chrome',
-          downloadUrl: storeUrl, installUrl: storeUrl, softwareHelp: { '@id': `${url}#support` },
-          featureList: ['Quick Merge', 'Reorder individual PDF pages', 'Extract selected pages', 'Split PDFs into a ZIP archive', 'Local PDF processing'],
+          applicationCategory: 'UtilitiesApplication', operatingSystem: ['Windows', 'macOS', 'ChromeOS', 'Linux'],
+          softwareRequirements: 'Google Chrome on desktop',
+          downloadUrl: storeUrl, installUrl: storeUrl, softwareHelp: { '@type': 'WebPageElement', '@id': `${url}#support`, url: `${url}#support` },
+          featureList: ['Quick Merge', 'Organize Pages', 'Rotate and remove pages', 'Convert JPG, PNG and WebP to PDF', 'Extract selected pages', 'Split PDFs into a ZIP archive', 'Local PDF processing'],
           offers: plans.map(plan => ({
             '@type': 'Offer', name: plan.name, price: plan.price, priceCurrency: 'USD', url: `${url}#pricing`,
-            description: `Preview plan. Unlimited PDF saves. ${plan.billing}.`,
+            description: `Unlimited PDF saves. ${plan.billing}.`,
           })),
         },
         {

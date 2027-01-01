@@ -8,3 +8,8 @@ cws/
 *.log
 coverage/
 .idea/
+
+.astro/
+.env
+.env.*
+!.env.example

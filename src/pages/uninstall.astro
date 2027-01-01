@@ -1,29 +1,21 @@
-<template>
-  <div class="uninstall-page">
+---
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="Uninstall feedback | Combine PDF" description="Share your feedback after uninstalling the Combine PDF extension." noindex showHeader={false}>
+  <main class="uninstall-page">
     <div class="form-container">
-      <iframe 
+      <iframe
         src="https://docs.google.com/forms/d/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM/viewform?embedded=true"
         class="iframe"
         title="Combine PDF uninstall feedback"
-        frameborder="0"
-        marginwidth="0"
-        marginheight="0"
       />
     </div>
-  </div>
-</template>
-
-<script setup lang="ts">
-import { onMounted } from 'vue'
-
-onMounted(() => {
-  document.documentElement.setAttribute('data-theme', 'light')
-})
-</script>
-
-<style scoped>
+  </main>
+</Layout>
+<style>
 .iframe {
   width: 100%;
+  border: none;
   height: 95vh;
   min-height: 650px;
 }

@@ -1,0 +1,96 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
+import { parseHTML } from 'linkedom'
+
+const origin = 'https://combinepdf.now'
+const indexed = ['/', '/terms/', '/privacypolicy/', '/refund/']
+const hidden = ['/welcome/', '/uninstall/']
+const read = file => readFileSync('dist' + file, 'utf8')
+const pages = new Map([...indexed, ...hidden].map(path => [
+  path, parseHTML(read(path + 'index.html')).document,
+]))
+const home = pages.get('/')
+const text = el => el.textContent.trim().replace(/\s+/g, ' ')
+const graph = doc => JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent)['@graph']
+const entity = type => graph(home).find(node => node['@type'] === type)
+
+test('six static pages keep their metadata and indexing rules', () => {
+  const titles = new Set()
+  for (const [path, doc] of pages) {
+    const canonical = origin + path
+    assert.equal(doc.querySelector('link[rel=canonical]').getAttribute('href'), canonical)
+    assert.equal(doc.querySelector('meta[property="og:url"]').content, canonical)
+    assert.equal(doc.querySelector('meta[property="og:title"]').content, doc.title)
+    assert.equal(doc.querySelector('meta[property="og:description"]').content, doc.querySelector('meta[name=description]').content)
+    assert.ok(doc.title && !titles.has(doc.title))
+    titles.add(doc.title)
+    const robots = doc.querySelector('meta[name=robots]').content
+    if (hidden.includes(path)) {
+      assert.match(robots, /noindex/)
+      assert.equal(doc.querySelector('script[type="application/ld+json"]'), null)
+    } else {
+      assert.equal(robots, 'index, follow')
+      assert.equal(graph(doc).find(n => n['@id'] === canonical + '#webpage').url, canonical)
+      assert.equal(doc.querySelectorAll('h1').length, 1)
+    }
+  }
+  const sitemap = Array.from(read('/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])
+  assert.deepEqual(sitemap.sort(), indexed.map(path => origin + path).sort())
+  assert.ok(read('/robots.txt').includes('Sitemap: ' + origin + '/sitemap.xml'))
+  assert.match(read('/privacy/index.html'), /0;url=\/privacypolicy\//)
+  assert.match(read('/uninstall/index.html'), /docs.google.com\/forms\/d\/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM\/viewform/)
+})
+
+test('links, sections, local assets and social image exist in the build', () => {
+  for (const [path, doc] of pages) {
+    for (const el of doc.querySelectorAll('a[href], link[href], [src]')) {
+      const url = new URL(el.getAttribute('href') || el.getAttribute('src'), origin + path)
+      if (url.origin !== origin) continue
+      if (el.localName !== 'a') {
+        assert.ok(existsSync('dist' + url.pathname), url.pathname)
+        continue
+      }
+      assert.ok(pages.has(url.pathname), url.href)
+      if (url.hash) assert.ok(pages.get(url.pathname).getElementById(url.hash.slice(1)), url.href)
+    }
+  }
+  const image = readFileSync('dist/social-preview.png')
+  assert.equal(image.readUInt32BE(16), Number(home.querySelector('meta[property="og:image:width"]').content))
+  assert.equal(image.readUInt32BE(20), Number(home.querySelector('meta[property="og:image:height"]').content))
+})
+
+test('store links identify each placement and keep the original extension ID', () => {
+  const links = [...home.querySelectorAll('a[href*="chromewebstore.google.com"]')]
+  assert.deepEqual(links.map(a => a.dataset.placement).sort(), ['footer', 'header', 'hero', 'pricing', 'rating'])
+  for (const link of links) {
+    const url = new URL(link.href)
+    assert.equal(url.origin, 'https://chromewebstore.google.com')
+    assert.ok(url.pathname.endsWith('/onffhmkpneimffpbjfeedikfielemlcb'))
+    assert.equal(url.searchParams.get('utm_source'), 'site')
+    assert.equal(url.searchParams.get('utm_medium'), 'referral')
+    assert.equal(url.searchParams.get('utm_campaign'), 'install_home')
+    assert.equal(url.searchParams.get('utm_content'), link.dataset.placement)
+  }
+  assert.equal(home.querySelector('iframe, [download], input[type=file], astro-island'), null)
+  assert.equal(home.querySelectorAll('[data-preview] .sheet').length, 3)
+  assert.match(text(home.querySelector('h1')), /^Combine PDF files in Chrome$/)
+  assert.doesNotMatch(read('/index.html'), /103836658|Works offline|planned subscriptions|Italy trip/i)
+})
+
+test('FAQ, instructions and offers match the server-rendered copy', () => {
+  const questions = entity('FAQPage').mainEntity
+  const details = [...home.querySelectorAll('#faq details')]
+  assert.equal(questions.length, details.length)
+  details.forEach((detail, i) => {
+    assert.equal(text(detail.querySelector('summary')), questions[i].name)
+    assert.equal(text(detail.querySelector('p')), questions[i].acceptedAnswer.text)
+  })
+  const steps = entity('HowTo').step
+  assert.deepEqual([...home.querySelectorAll('#how-it-works li p')].map(text), steps.map(s => s.text))
+  const offers = entity('SoftwareApplication').offers
+  assert.deepEqual(offers.map(o => [o.priceCurrency, o.price]), [['USD', 3.99], ['USD', 30], ['USD', 40]])
+  const plans = [...home.querySelectorAll('#pricing article')]
+  assert.deepEqual(plans.map(el => text(el.querySelector('h3'))), offers.map(o => o.name))
+  assert.deepEqual(plans.map(el => text(el.querySelector('strong'))), offers.map(o => '$' + o.price))
+})

@@ -1,0 +1,27 @@
+---
+import Layout from './Layout.astro'
+import { legalAddress } from '../data/product'
+
+interface Props { title: string; updated: string; description: string }
+const { title, updated, description } = Astro.props
+---
+<Layout title={title + ' | Combine PDF'} description={description}>
+  <main class="policy-page">
+    <h1>{title}</h1>
+    <p class="date">Last updated {updated}</p>
+    <slot />
+    <address>{legalAddress}</address>
+  </main>
+</Layout>
+
+<style>
+.policy-page { width: min(74ch, 100% - 40px); margin: clamp(32px, 6vw, 72px) auto; line-height: 1.65; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 8px; }
+.policy-page .date { margin-bottom: 2rem; }
+.policy-page :global(h2) { font-size: 1.875rem; line-height: 1.25; margin: 2rem 0 .75rem; }
+.policy-page :global(h3) { margin-top: 1rem; }
+.policy-page :global(p), .policy-page :global(ul) { margin: .75rem 0; }
+.policy-page :global(ul) { padding-inline-start: 1.5rem; }
+.policy-page :global(a) { text-decoration: underline; overflow-wrap: anywhere; }
+address { font-style: normal; color: var(--color-text-secondary); }
+</style>

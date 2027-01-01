@@ -1,0 +1,75 @@
+---
+import InstallButton from './InstallButton.astro'
+import logo from '../assets/logo.png'
+
+interface Props { home: boolean }
+const links = [
+  ['how-it-works', 'How it works'], ['features', 'PDF tools'], ['pricing', 'Pricing'], ['faq', 'FAQ'],
+]
+---
+<header class="navbar">
+  <div class="bar">
+    <a class="brand" href="/">
+      <img src={logo.src} width="36" height="36" alt="" /> Combine PDF
+    </a>
+    <button class="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path class="bars" d="M3 5h18M3 12h18M3 19h18" />
+        <path class="close" d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+    </button>
+    <nav id="main-nav" aria-label="Main">
+      {links.map(([id, label]) => <a href={'/#' + id}>{label}</a>)}
+    </nav>
+    {Astro.props.home && <div class="actions"><InstallButton placement="header" compact /></div>}
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.navbar')!
+  const button = header.querySelector('button')!
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true'
+  const close = () => button.setAttribute('aria-expanded', 'false')
+  button.addEventListener('click', () => button.setAttribute('aria-expanded', String(!isOpen())))
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !button.contains(event.target)) close()
+  })
+  document.addEventListener('focusin', event => {
+    if (event.target instanceof Node && !header.contains(event.target)) close()
+  })
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      close()
+      button.focus()
+    }
+  })
+</script>
+
+<style>
+.navbar { position: sticky; top: 0; z-index: 10; background: var(--color-background); border-bottom: 1px solid var(--color-border); }
+.bar { width: min(1352px, 100% - var(--gutter) * 1.4); min-height: calc(var(--nav-height) - 1px); margin: auto; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; color: inherit; font: 800 24px/1 var(--display-font); letter-spacing: -.045em; }
+nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); }
+nav a { font-size: 16px; font-weight: 500; color: inherit; letter-spacing: -.02em; }
+nav a:hover, button:hover { color: var(--color-accent); }
+.menu { display: none; width: 42px; height: 42px; place-items: center; }
+.menu[aria-expanded="false"] .close, .menu[aria-expanded="true"] .bars { display: none; }
+@media (max-width: 940px) {
+  .menu { display: grid; order: 2; }
+  .actions { margin-left: auto; margin-right: 8px; }
+  .brand { font-size: 21px; gap: 8px; }
+  .brand img { width: 31px; height: 31px; }
+  nav { display: none; position: absolute; top: 100%; inset-inline: 0; padding: 12px var(--gutter); background: var(--color-background); box-shadow: var(--shadow-md); }
+  .menu[aria-expanded="true"] + nav { display: grid; gap: 0; }
+  nav a { padding: 12px 0; }
+}
+@media (max-width: 760px) {
+  .actions { display: none; }
+}
+@media (scripting: none) and (max-width: 940px) {
+  .menu { display: none; }
+  .bar { flex-wrap: wrap; padding-top: 12px; }
+  nav { display: flex; position: static; width: 100%; padding: 0; gap: 12px; justify-content: space-between; box-shadow: none; }
+  nav a { font-size: 14px; }
+}
+</style>

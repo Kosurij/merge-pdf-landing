@@ -1,194 +1,41 @@
-# Combine PDF Landing
+# Combine PDF
 
-Landing page for online PDF merging tool.
+[combinepdf.now](https://combinepdf.now/) is the static Astro site for the Combine PDF Chrome extension. The homepage has a three-page illustrated example. Personal files are handled in the extension.
 
-## 🚀 Features
+## Local development
 
-- **Modern design** with light and dark theme support
-- **Fully responsive** interface for all devices
-- **Fast loading** thanks to optimization
-- **SEO optimized** for better ranking
+Use Node.js 22.19+ or 24 LTS and npm.
 
-## 🎨 Design
-
-### Color Schemes
-
-#### Light Theme
-- Main background: `#ffffff`
-- Text: `#0f172a`
-- Accent: `#3b82f6`
-- Borders: `#e2e8f0`
-
-#### Dark Theme
-- Main background: `#0f172a`
-- Text: `#f8fafc`
-- Accent: `#60a5fa`
-- Borders: `#334155`
-
-### Typography
-- Main font: `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`
-- Sizes: from 12px to 36px
-- Weights: 400, 500, 600, 700, 800
-
-## 🛠 Technologies
-
-- **Vue 3** with Composition API
-- **TypeScript** for typing
-- **Vite** for building
-- **Vue Router** for routing
-- **CSS Variables** for theming
-- **Responsive Design** with CSS Grid and Flexbox
-
-## 📱 Responsiveness
-
-- **Desktop**: 1200px+
-- **Tablet**: 768px - 1199px
-- **Mobile**: up to 767px
-- **Small Mobile**: up to 479px
-
-## 🚀 Project Setup
-
-```bash
-# Install dependencies
-npm install
-
-# Run in development mode
+```sh
+npm ci
 npm run dev
-
-# Build for production
-npm run build
-
-# Preview build
+npm run type-check
+npm test
 npm run preview
 ```
 
-## 🚀 Deployment
+The build produces `dist/`. The tests inspect the built HTML for canonical URLs, indexing, internal links, extension attribution, plan prices, instructions and FAQ markup.
 
-### Netlify
+## Content and routing
 
-Netlify runs `npm run build` on Node 22 and publishes `dist/` as configured in `netlify.toml`. The build generates HTML for each page, including its content, metadata and structured data. The legacy `/privacy` URL redirects to `/privacypolicy/`.
+- `src/pages/index.astro` contains the use cases and page sections. `src/components/DocumentPreview.astro` contains the diagrams and keyboard controls.
+- `src/data/product.ts` supplies the product facts, support address, store statistics, plans, instructions and FAQ. Check the public rating and prices before updating these values. The rendered copy and structured data share these fields.
+- `src/layouts/Layout.astro` sets metadata and canonical URLs. Update `public/sitemap.xml`, `public/llms.txt` and the social preview when the site changes.
+- The indexed pages are `/`, `/terms/`, `/refund/` and `/privacypolicy/`. Netlify redirects the legacy `/privacy` URL with HTTP 301. Astro also emits a static redirect for preview hosts.
+- The extension opens `/welcome` on installation and `/uninstall` on removal. Keep both paths working and exclude their canonical pages from search and the sitemap.
+- Netlify builds with Node 22 and serves `dist/`. Only hashed files under `/_astro/` receive an immutable cache policy.
 
-### Manual Deployment
-```bash
-# Build the project
-npm run build
+## Measuring the installation path
 
-# Deploy dist/ folder to your hosting service
-```
+The store link uses `utm_source=site`, `utm_medium=referral`, `utm_campaign=install_home` and the link placement in `utm_content`. For comparisons across the migration, group both the historical `site / cpc` and current `site / referral` traffic under source `site`. Compare store `page_view` and `install` events in the [Chrome Web Store GA4 property](https://developer.chrome.com/docs/webstore/google-analytics). Compare activation separately using the extension’s `first_export_completed` event.
 
-## 📁 Project Structure
+To enable site analytics, supply an active numeric `VITE_METRIKA_ID` at build time and configure the corresponding JavaScript goals in Yandex Metrica. The counter runs only on `combinepdf.now`. With no ID, local previews and the unconfigured build make no Metrica requests. Session replay is disabled.
 
-```
-src/
-├── components/          # Vue components
-│   ├── AccordionGroup.vue
-│   ├── InstallButton.vue
-│   └── NavigationBar.vue
-├── pages/              # Application pages
-│   ├── IndexPage.vue   # Home page
-│   ├── WelcomePage.vue # Welcome/Installation guide
-│   └── FaqPage.vue     # FAQ
-├── composables/        # Composables
-│   ├── useConfetti.ts
-│   └── useSystemTheme.ts
-├── styles/             # Global styles
-│   └── global.css
-└── assets/             # Static resources
-```
+| Goal | Meaning |
+| --- | --- |
+| `sample_page` | Selected example page number |
+| `video_click` | Opened the YouTube tutorial link |
+| `cws_install_click` | Clicked a store link in the header, hero, rating, pricing or footer |
+| `welcome_open` | Navigated to the welcome page, excluding reloads |
 
-## 🎯 Main Pages
-
-### Home Page (`/`)
-- Hero section with call to action
-- Feature descriptions
-- Step-by-step instructions
-- Call to action
-
-### Welcome Page (`/welcome`)
-- Extension installation guide
-- How to pin the extension
-- Getting started instructions
-
-### FAQ (`/faq`)
-- Frequently asked questions
-- Answers to popular questions
-- Contact information
-
-## 🌙 Theming
-
-The project supports automatic switching between light and dark themes:
-
-- **Automatic detection** of system theme
-- **Manual switching** via button in navigation
-- **Saving choice** in localStorage
-- **Smooth transitions** between themes
-
-## 📱 Components
-
-### NavigationBar
-- Logo and name
-- Navigation menu
-- Theme toggle
-- Mobile menu
-
-### InstallButton
-- Call to action button
-- Support for different variants (primary/outline)
-- Responsive design
-- Hover/focus/active states
-
-### AccordionGroup
-- Accordion for FAQ
-- Open/close animations
-- Responsive design
-- Support for multiple open items
-
-## 🎨 CSS Variables
-
-The project uses CSS variables for consistent styling:
-
-```css
-:root {
-  --color-background: #ffffff;
-  --color-text-primary: #0f172a;
-  --color-accent: #3b82f6;
-  --border-radius-lg: 12px;
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-```
-
-## 📊 Performance
-
-- **Lazy loading** for images
-- **Optimized SVG** icons
-- **Minimal JavaScript** bundle
-- **CSS optimizations** for fast rendering
-
-## 🔧 Configuration
-
-### Changing colors
-Edit CSS variables in `src/styles/global.css`
-
-### Adding new pages
-1. Create component in `src/pages/`
-2. Add route in `src/router/index.ts`
-3. Update navigation in `NavigationBar.vue`
-
-### Changing content
-Main content is located in page components in `src/pages/`
-
-## 📄 License
-
-MIT License
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a branch for new feature
-3. Make changes
-4. Create Pull Request
-
-## 📞 Support
-
-For questions and suggestions:
-- Email: support@mergepdf.com
+The welcome event is a proxy. Store installations and first successful exports have their own data sources. Record the deployment date before comparing equal pre- and post-launch windows.
