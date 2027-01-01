@@ -16,7 +16,7 @@ const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).h
 const image = new URL('/social-preview.png', Astro.site).href
 const imageAlt = 'Combine PDF for Chrome with text, a picture and a chart combined in one PDF.'
 const schema = noindex ? null : structuredData(canonical, title, description)
-const counterId = Number(import.meta.env.VITE_METRIKA_ID)
+const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
 ---
 <!doctype html>
 <html lang="en">

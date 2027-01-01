@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "type-check": "astro check",
     "lint": "astro check",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --experimental-strip-types --test tests/*.test.mjs"
   },
   "dependencies": {
     "astro": "7.3.5",
