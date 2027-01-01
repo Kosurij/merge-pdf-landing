@@ -2,14 +2,15 @@
 import CompanyPage from '../../layouts/CompanyPage.astro'
 import { legalAddress, supportEmail } from '../../data/product'
 import { pageText } from '../../i18n/messages'
-const { meta, copy, link } = pageText(Astro.url.pathname)
+const { locale, meta, copy, link } = pageText(Astro.url.pathname)
+const english = locale === 'en'
 ---
 <CompanyPage heading={copy.contactHeading}>
-  <p>{copy.contactIntro} <a href={'mailto:' + supportEmail}>{supportEmail}</a></p>
+  <p>{copy.contactIntro} <a href={'mailto:' + supportEmail}>{supportEmail}</a>{english && '.'}</p>
   <h2>{copy.helpHeading}</h2>
   <p>{copy.helpText}</p>
   <h2>{copy.payHeading}</h2>
-  <p>{copy.payText} <a href={link('/legal/refund/')}>{meta.refund}</a></p>
+  <p>{copy.payText} <a href={link('/legal/refund/')}>{english ? 'Read the refund policy' : meta.refund}</a>{english && '.'}</p>
   <h2>{copy.companyAddress}</h2>
   <address>{legalAddress}</address>
   <p><a href={link('/company/about/')}>{copy.aboutHeading}</a> · <a href={link('/#faq')}>{copy.faqTitle}</a></p>

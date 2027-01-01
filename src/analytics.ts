@@ -1,5 +1,5 @@
 import { landingPage, landingPages, placements } from './data/paths.ts'
-import { languages, localPath, locales } from './i18n/locale.ts'
+import { languages, localeFromPath, localPath, locales } from './i18n/locale.ts'
 
 type Counter = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number }
 
@@ -11,6 +11,7 @@ const counterId = Number(document.body.dataset.counter)
 const enabled = location.hostname === 'combinepdf.now' && counterId > 0
 const onWelcome = /^\/welcome\/?$/.test(localPath(location.pathname, 'en'))
 const page = landingPage(location.pathname)
+const locale = languages[localeFromPath(location.pathname)].tag
 const clickKey = 'combinepdf:last-store-click'
 const day = 24 * 60 * 60 * 1000
 type Goal = 'cws_install_click' | 'sample_page' | 'video_click' | 'welcome_open' | 'cws_welcome_24h'
@@ -20,7 +21,7 @@ export function track(goal: Goal, params = {}) {
   if (!enabled) return
   try {
     window.ym?.(counterId, 'reachGoal', goal, {
-      locale: document.documentElement.lang,
+      locale,
       page: onWelcome ? 'welcome' : page,
       ...params,
     })
@@ -36,7 +37,7 @@ function trackClick(event: MouseEvent) {
   const placement = link?.dataset.placement
   if (page && placement && placements.some(value => value === placement)) {
     try {
-      localStorage.setItem(clickKey, JSON.stringify({ page, placement, locale: document.documentElement.lang, at: Date.now() }))
+      localStorage.setItem(clickKey, JSON.stringify({ page, placement, locale, at: Date.now() }))
     } catch { /* Storage is optional. */ }
     track('cws_install_click', { placement })
   }

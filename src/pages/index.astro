@@ -20,7 +20,7 @@ const { guides, webMerger } = catalog(locale)
         <div class="walkthrough">
           <div>
             <WorkflowSteps steps={steps} stacked />
-            <p class="try">{copy.twoOnly} <a href={link(webMerger.path)}>{copy.freeMerge} <span aria-hidden="true">→</span></a></p>
+            <p class="try">{copy.twoOnly} <a href={link(webMerger.path)}>{locale === 'en' ? 'Merge them here for free' : copy.freeMerge} <span aria-hidden="true">→</span></a></p>
           </div>
           <figure>
             <img src={locale === 'en' ? panel.src : '/examples/' + locale + '/panel.webp'} width={panel.width} height={panel.height} alt={copy.panelAlt} loading="lazy" decoding="async" />
@@ -57,7 +57,7 @@ const { guides, webMerger } = catalog(locale)
           ))}
         </div>
         <InstallButton placement="pricing" />
-        <p class="terms">{copy.usd} <a href={link('/legal/refund/')}>{meta.refund}</a></p>
+        <p class="terms">{copy.usd} <a href={link('/legal/refund/')}>{locale === 'en' ? 'Refund policy' : meta.refund}</a></p>
       </div>
     </section>
 

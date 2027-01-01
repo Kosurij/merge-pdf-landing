@@ -2,15 +2,26 @@
 import CompanyPage from '../../layouts/CompanyPage.astro'
 import { pageText } from '../../i18n/messages'
 
-const { meta, ui, copy, link } = pageText(Astro.url.pathname)
+const { locale, meta, ui, copy, link } = pageText(Astro.url.pathname)
+const english = locale === 'en'
 ---
 <CompanyPage heading={copy.aboutHeading}>
   <p>{copy.maker}</p>
   <h2>{copy.receiptHeading}</h2>
-  <p>{copy.receiptText} <a href={link('/guides/add-pages-to-pdf/')}>{copy.receiptLink}</a></p>
+  <p>{copy.receiptText} <a href={link('/guides/add-pages-to-pdf/')}>{copy.receiptLink}</a>{english && '.'}</p>
   <h2>{copy.webHeading}</h2>
-  <p>{copy.webText} <a href={link('/tools/')}>{ui.toolsTitle}</a></p>
-  <p>{copy.larger} <a href={link('/demo/')}>{ui.demoLabel}</a> · <a href={link('/#pricing')}>{copy.seePlans}</a></p>
+  {english ? (
+    <p>Our <a href={link('/tools/')}>seven free web tools</a> {copy.webText} The <a href={link('/demo/')}>{copy.software}</a> {copy.larger} <a href={link('/#pricing')}>{copy.seePlans}</a>.</p>
+  ) : (
+    <>
+      <p>{copy.webText} <a href={link('/tools/')}>{ui.toolsTitle}</a></p>
+      <p>{copy.larger} <a href={link('/demo/')}>{ui.demoLabel}</a> · <a href={link('/#pricing')}>{copy.seePlans}</a></p>
+    </>
+  )}
   <h2>{copy.documentHeading}</h2>
-  <p>{copy.documentText} <a href={link('/legal/privacy/')}>{meta.privacy}</a> · <a href={link('/company/contact/')}>{copy.contact}</a></p>
+  {english ? (
+    <p>{copy.documentText} Read the <a href={link('/legal/privacy/')}>privacy policy</a> for details about storage and analytics, or <a href={link('/company/contact/')}>contact our team</a>.</p>
+  ) : (
+    <p>{copy.documentText} <a href={link('/legal/privacy/')}>{meta.privacy}</a> · <a href={link('/company/contact/')}>{copy.contact}</a></p>
+  )}
 </CompanyPage>

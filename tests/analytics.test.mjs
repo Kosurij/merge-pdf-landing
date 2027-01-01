@@ -91,6 +91,24 @@ test('a translated welcome keeps its own language and consumes the original lang
   assert.equal(memory.size, 0)
 })
 
+test('changing html.lang before a click does not change the source locale', async () => {
+  for (const lang of ['ru', 'es']) {
+    memory.clear()
+    const home = await open('/ko/', { lang: 'ko' })
+    document.documentElement.lang = lang
+    home.click('span')
+    assert.deepEqual(home.goals(), [
+      ['cws_install_click', { locale: 'ko', page: 'home', placement: 'hero' }],
+    ])
+    assert.equal(JSON.parse(memory.get(key)).locale, 'ko')
+    const welcome = await open('/welcome/')
+    assert.deepEqual(welcome.goals().at(-1), ['cws_welcome_24h', {
+      locale: 'en', page: 'welcome', placement: 'hero', source_page: 'home', source_locale: 'ko',
+    }])
+    assert.equal(memory.size, 0)
+  }
+})
+
 test('invalid or expired click markers never generate attributed goals', async () => {
   for (const raw of [
     '{',
