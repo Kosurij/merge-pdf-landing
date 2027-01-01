@@ -72,6 +72,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (max-width: 62rem) {
   :root { --nav-height: 64px; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

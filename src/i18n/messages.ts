@@ -9,7 +9,7 @@ const metaFiles = import.meta.glob<Meta>('./*/meta.json', { eager: true, import:
 const uiFiles = import.meta.glob<UI>('./*/ui.json', { eager: true, import: 'default' })
 
 // Only imported by build-time Astro components. Interactive controls get their own small dictionary.
-export function messages(locale: Locale) {
+export function messages(locale: Locale, pathname?: string) {
   const copy = copyFiles['./' + locale + '/copy.json']
   const ui = uiFiles['./' + locale + '/ui.json']
   const meta = metaFiles['./' + locale + '/meta.json']
@@ -23,11 +23,15 @@ export function messages(locale: Locale) {
   return {
     locale, tag: languages[locale].tag, ui, meta, copy, plans, faqs, steps: copy.steps,
     pricingIntro: withCount(copy.pricingIntro),
-    link: (path: string) => localPath(path, locale),
+    link: (path: string) => {
+      const href = localPath(path, locale)
+      // Fragment-only links keep the current query string and avoid reloading the page.
+      return pathname && href.startsWith(pathname + '#') ? href.slice(pathname.length) : href
+    },
   }
 }
 
-export const pageText = (path: string) => messages(localeFromPath(path))
+export const pageText = (path: string) => messages(localeFromPath(path), path)
 
 export function formatPrice(price: number, tag: string) {
   return new Intl.NumberFormat(tag, {

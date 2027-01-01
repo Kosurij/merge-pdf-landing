@@ -64,6 +64,45 @@ async function checkKoreanFiles(page, at) {
   }
 }
 
+async function checkNavigationMotion(page, home) {
+  const url = home + '?utm_source=test'
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(url)
+  const nav = page.locator('#main-nav')
+  const panel = page.locator('#tool-links')
+  const scrollBehavior = () => page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
+  assert.equal(await scrollBehavior(), 'auto')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.locator('.menu').click()
+  const initialHeight = (await nav.boundingBox()).height
+  for (const button of ['#tool-toggle', '#menu-back']) {
+    await page.locator(button).click()
+    const transitions = await nav.evaluate(async el => {
+      const active = el.getAnimations({ subtree: true })
+      const durations = Object.fromEntries(active.map(t => [t.transitionProperty, t.effect.getTiming().duration]))
+      await Promise.all(active.map(t => t.finished))
+      return durations
+    })
+    assert.equal(transitions.transform, 300, button + ' should slide the tools panel')
+    assert.equal(transitions.height, 300, button + ' should resize the menu')
+    assert.equal(transitions['background-color'], 300, button + ' should tint the menu')
+    assert.equal(transitions.opacity, 140, button + ' should fade labels')
+    const open = button === '#tool-toggle'
+    assert.equal(await panel.isVisible(), open)
+    const height = (await nav.boundingBox()).height
+    assert.ok(open ? height > initialHeight : height === initialHeight)
+  }
+  assert.equal(await scrollBehavior(), 'smooth')
+  await nav.locator('a[href$="#pricing"]').click()
+  assert.equal(page.url(), url + '#pricing')
+  await page.waitForFunction(() => {
+    const top = document.querySelector('#pricing').getBoundingClientRect().top
+    return location.hash === '#pricing' && Math.abs(top - document.querySelector('.navbar').offsetHeight) <= 1
+  })
+  assert.equal(await nav.isVisible(), false)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+}
+
 async function check(locale) {
   const page = await context.newPage()
   const at = path => host + localPath(path, locale)
@@ -89,6 +128,7 @@ async function check(locale) {
     if (over.length) errors.push(page.url() + ' at ' + width + 'px: ' + over.join(', '))
   }
   try {
+    if (locale === 'ko') await checkNavigationMotion(page, at('/'))
     for (const path of ['/', ...Object.keys(landingPages).filter(p => p !== '/'), '/welcome/', '/uninstall/']) {
       if (!translations(path).includes(locale)) continue
       await page.goto(at(path))
@@ -102,6 +142,7 @@ async function check(locale) {
         await page.locator('#tool-toggle').click()
         await page.locator('#tool-links a').first().waitFor()
         await page.keyboard.press('Escape')
+        assert.equal(await page.locator('#tool-links').isVisible(), false)
         await page.keyboard.press('Escape')
         await fit(390)
         await fit(1169)
