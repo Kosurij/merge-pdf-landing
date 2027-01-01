@@ -1,0 +1,26 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Saiba como solicitar um reembolso do Combine PDF em até 14 dias e quando o cancelamento de uma assinatura entra em vigor." title="Política de Reembolso" updated="11 de dezembro de 2026">
+  <p>Agradecemos por usar o Combine PDF, operado pela Kobaltstack LLC. Queremos que você tenha uma boa experiência com o Serviço. Esta política explica como funcionam os reembolsos e cancelamentos.</p>
+  <p>Ao fazer uma compra pelo Combine PDF, você aceita esta Política de Reembolso, nossos <a href={localPath('/legal/terms/', locale)}>Termos de Uso</a> e nossa <a href={localPath('/legal/privacy/', locale)}>Política de Privacidade</a>.</p>
+  <p>Se por qualquer motivo você não estiver satisfeito com o Serviço, entre em contato conosco primeiro. Teremos prazer em ajudar a resolver o problema.</p>
+  <h2>Reembolsos</h2>
+  <p>Você pode solicitar um reembolso em até 14 dias a partir da data da compra original. Quando aprovado, o reembolso é processado em até 14 dias após a aprovação, pelo mesmo meio de pagamento usado na compra.</p>
+  <p>Esta política não afeta os direitos que a lei garante a você como consumidor, incluindo os prazos de arrependimento ou cancelamento previstos na legislação do seu país de residência. Esses direitos sempre prevalecem sobre esta política.</p>
+  <h2>Assinaturas</h2>
+  <p>Você pode cancelar a assinatura a qualquer momento. O cancelamento entra em vigor no fim do período de cobrança atual. Até lá, você mantém o acesso ao Combine PDF. Não concedemos reembolsos parciais pelo tempo não utilizado em um período de cobrança, salvo quando a lei exigir.</p>
+  <p>Se você acredita que recebeu uma cobrança depois de cancelar a assinatura, escreva para <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> e resolveremos o problema.</p>
+  <h2>Planos gratuitos e períodos de teste</h2>
+  <p>Os recursos ou planos identificados como “Grátis” não envolvem transações financeiras e, portanto, não estão sujeitos a reembolso.</p>
+  <h2>Como solicitar um reembolso</h2>
+  <p>Para pedir um reembolso, envie um e-mail para <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> com os dados do pedido. Informe o endereço de e-mail usado na compra, a data aproximada e o motivo da solicitação. Nosso objetivo é responder em até 2 dias úteis.</p>
+  <h2>Exceções</h2>
+  <p>Podemos recusar uma solicitação de reembolso se houver indícios de fraude, abuso desta política ou outras formas de manipulação.</p>
+  <p>Se você comprou por uma plataforma de terceiros, como a Chrome Web Store ou outra loja de aplicativos, a política de reembolso dessa plataforma se aplica à compra no lugar desta política.</p>
+  <h2>Contato</h2>
+  <p>Se tiver dúvidas sobre esta Política de Reembolso, escreva para <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>

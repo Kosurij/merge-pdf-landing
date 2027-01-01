@@ -1,0 +1,42 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Hier finden Sie die Bedingungen für die Nutzung von Combine PDF, darunter Regelungen zu Lizenz, Abos und Ihren Pflichten als Kontoinhaber." title="Nutzungsbedingungen" updated="11. Dezember 2026">
+  <p>Diese Nutzungsbedingungen („Vereinbarung“) regeln den Zugang zu Combine PDF (dem „Dienst“) und dessen Nutzung. Betreiber ist Kobaltstack LLC („Unternehmen“, „wir“, „uns“ oder „unser“). Wenn Sie auf den Dienst zugreifen oder ihn nutzen, erklären Sie sich mit dieser Vereinbarung einverstanden und verpflichten sich, sie einzuhalten. Wenn Sie nicht einverstanden sind, nutzen Sie den Dienst bitte nicht.</p>
+  <h2>Lizenz</h2>
+  <p>Sofern Sie diese Vereinbarung einhalten, erteilen wir Ihnen eine widerrufliche, nicht ausschließliche, nicht übertragbare und beschränkte Lizenz für den Zugriff auf Combine PDF und die bestimmungsgemäße Nutzung.</p>
+  <h2>Beschränkungen</h2>
+  <p>Sie verpflichten sich, die folgenden Handlungen weder selbst vorzunehmen noch anderen zu erlauben.</p>
+  <ul>
+    <li>Den Dienst ohne unsere vorherige schriftliche Zustimmung weiterzuverkaufen, unterzulizenzieren, zu vermieten, zu verleasen oder anderweitig kommerziell zu verwerten</li>
+    <li>Den Dienst zu verändern, mittels Reverse Engineering zu untersuchen, zu dekompilieren oder davon abgeleitete Werke zu erstellen</li>
+    <li>Schutzrechtsvermerke im Dienst zu entfernen oder zu verändern</li>
+  </ul>
+  <h2>Konten und Abonnements</h2>
+  <p>Sie sind für die Geheimhaltung Ihrer Zugangsdaten und alle Aktivitäten in Ihrem Konto verantwortlich. Es gelten die beim Kauf in Combine PDF angegebenen Abomodelle, Preise und Abrechnungszeiträume. Wir behalten uns vor, Preise mit angemessener Vorankündigung für die Zukunft zu ändern.</p>
+  <h2>Ihr Feedback</h2>
+  <p>Wir dürfen Rückmeldungen, Vorschläge oder Ideen, die Sie uns zum Dienst mitteilen, uneingeschränkt und ohne Vergütung an Sie nutzen.</p>
+  <h2>Dienste Dritter</h2>
+  <p>Der Dienst kann auf Angebote Dritter verlinken oder diese einbinden. Für die Inhalte und Praktiken dieser Dienste sowie die Richtigkeit ihrer Angaben sind wir nicht verantwortlich. Sie nutzen diese Angebote auf eigenes Risiko und zu den Bedingungen des jeweiligen Anbieters.</p>
+  <h2>Geistiges Eigentum</h2>
+  <p>Der Dienst sowie seine Inhalte, Merkmale und Funktionen gehören Kobaltstack LLC oder dessen Lizenzgebern und sind durch die geltenden Gesetze zum Schutz geistigen Eigentums geschützt. Ohne vorherige schriftliche Genehmigung dürfen Sie keinen Teil des Dienstes kopieren, verändern oder verbreiten, sofern diese Vereinbarung dies nicht ausdrücklich erlaubt.</p>
+  <h2>Laufzeit und Beendigung</h2>
+  <p>Diese Vereinbarung bleibt in Kraft, bis Sie oder wir sie beenden. Verstoßen Sie gegen diese Vereinbarung, können wir Ihren Zugriff auf den Dienst jederzeit mit oder ohne Vorankündigung sperren oder beenden. Mit Beendigung der Vereinbarung erlischt Ihr Nutzungsrecht sofort.</p>
+  <h2>Gewährleistungsausschluss</h2>
+  <p>Der Dienst wird „wie besehen“ und „wie verfügbar“ ohne ausdrückliche oder stillschweigende Gewährleistungen jeglicher Art bereitgestellt. Dies umfasst auch stillschweigende Gewährleistungen für die Marktgängigkeit, die Eignung für einen bestimmten Zweck und die Nichtverletzung von Rechten Dritter. Wir garantieren keinen unterbrechungsfreien, fehlerfreien oder vollständig sicheren Betrieb.</p>
+  <h2>Haftungsbeschränkung</h2>
+  <p>Soweit gesetzlich zulässig, ist die Gesamthaftung von Kobaltstack LLC aus oder im Zusammenhang mit dieser Vereinbarung oder dem Dienst auf den Betrag begrenzt, den Sie in den vorangegangenen 12 Monaten für den Dienst bezahlt haben. Wir haften nicht für mittelbare Schäden, Neben-, Sonder- oder Folgeschäden oder Schadenersatz mit Strafcharakter.</p>
+  <h2>Freistellung</h2>
+  <p>Sie verpflichten sich, Kobaltstack LLC und die mit dem Unternehmen verbundenen Gesellschaften von allen Ansprüchen, Schäden oder Kosten einschließlich angemessener Rechtsverfolgungskosten freizustellen und schadlos zu halten, die sich aus Ihrer Nutzung des Dienstes oder einem Verstoß gegen diese Vereinbarung ergeben.</p>
+  <h2>Anwendbares Recht und Streitigkeiten</h2>
+  <p>Für diese Vereinbarung gilt das auf Kobaltstack LLC anwendbare Recht unter Ausschluss der Kollisionsnormen. Bei Streitigkeiten aus dieser Vereinbarung kontaktieren Sie uns zunächst unter <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>, um eine Lösung in informellen Verhandlungen zu suchen. Gelingt dies nicht innerhalb von 60 Tagen, kann jede Partei ein verbindliches Schiedsverfahren oder ein anderes einvernehmlich vereinbartes Verfahren einleiten.</p>
+  <h2>Änderungen dieser Bedingungen</h2>
+  <p>Wir können diese Vereinbarung von Zeit zu Zeit aktualisieren. Wesentliche Änderungen teilen wir Ihnen mit angemessener Vorlaufzeit mit. Wenn Sie den Dienst nach Inkrafttreten der Änderungen weiter nutzen, stimmen Sie den aktualisierten Bedingungen zu.</p>
+  <h2>Gesamte Vereinbarung</h2>
+  <p>Diese Vereinbarung bildet zusammen mit unserer <a href={localPath('/legal/privacy/', locale)}>Datenschutzerklärung</a> und unserer <a href={localPath('/legal/refund/', locale)}>Rückerstattungsrichtlinie</a> die gesamte Vereinbarung zwischen Ihnen und Kobaltstack LLC zu Combine PDF und ersetzt alle früheren Vereinbarungen zu diesem Gegenstand.</p>
+  <h2>Kontakt</h2>
+  <p>Fragen zu diesen Nutzungsbedingungen richten Sie bitte an <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>

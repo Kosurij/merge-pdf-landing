@@ -1,0 +1,42 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Consulta le condizioni d’uso di Combine PDF, incluse le disposizioni sulla licenza, sugli abbonamenti e sulle tue responsabilità per l’account." title="Termini di servizio" updated="11 dicembre 2026">
+  <p>Questi Termini di servizio (il «Contratto») disciplinano l’accesso e l’uso di Combine PDF (il «Servizio»), gestito da Kobaltstack LLC (la «Società», «noi» o «nostra»). Accedendo al Servizio o utilizzandolo, accetti di rispettare il Contratto. Se non lo accetti, non usare il Servizio.</p>
+  <h2>Licenza</h2>
+  <p>A condizione che tu rispetti questo Contratto, ti concediamo una licenza revocabile, non esclusiva, non trasferibile e limitata per accedere a Combine PDF e usarlo per lo scopo previsto.</p>
+  <h2>Restrizioni</h2>
+  <p>Ti impegni a non compiere le azioni seguenti e a non consentire ad altri di compierle.</p>
+  <ul>
+    <li>Rivendere, concedere in sublicenza, noleggiare, dare in locazione o sfruttare altrimenti il Servizio a fini commerciali senza il nostro previo consenso scritto</li>
+    <li>Modificare il Servizio, sottoporlo a ingegneria inversa, decompilarlo o creare opere derivate</li>
+    <li>Rimuovere o modificare le indicazioni sui diritti di proprietà presenti nel Servizio</li>
+  </ul>
+  <h2>Account e abbonamenti</h2>
+  <p>Sei responsabile della riservatezza delle credenziali del tuo account e di tutte le attività svolte tramite l’account. I piani di abbonamento, i prezzi e i cicli di fatturazione sono quelli indicati in Combine PDF al momento dell’acquisto. Ci riserviamo il diritto di modificare i prezzi per i periodi futuri con un preavviso ragionevole.</p>
+  <h2>I tuoi commenti</h2>
+  <p>Possiamo utilizzare senza restrizioni e senza corrisponderti alcun compenso i commenti, i suggerimenti e le idee che ci invii sul Servizio.</p>
+  <h2>Servizi di terzi</h2>
+  <p>Il Servizio può rimandare a servizi di terzi o integrarsi con essi. Non siamo responsabili dei contenuti, dell’accuratezza o delle pratiche di tali servizi. Li utilizzi a tuo rischio e secondo le rispettive condizioni.</p>
+  <h2>Proprietà intellettuale</h2>
+  <p>Il Servizio, i suoi contenuti, le caratteristiche e le funzionalità appartengono a Kobaltstack LLC o ai suoi licenzianti e sono protetti dalle leggi applicabili sulla proprietà intellettuale. Non puoi copiare, modificare o distribuire alcuna parte del Servizio senza previa autorizzazione scritta, salvo quanto espressamente consentito da questo Contratto.</p>
+  <h2>Durata e cessazione</h2>
+  <p>Questo Contratto rimane in vigore finché una delle parti non vi pone fine. Se violi il Contratto, possiamo sospendere o revocare il tuo accesso al Servizio in qualsiasi momento, con o senza preavviso. Alla cessazione del Contratto, il tuo diritto di utilizzare il Servizio termina immediatamente.</p>
+  <h2>Esclusione di garanzie</h2>
+  <p>Il Servizio viene fornito «così com’è» e «secondo disponibilità», senza garanzie di alcun tipo, esplicite o implicite, comprese le garanzie implicite di commerciabilità, idoneità a uno scopo specifico e non violazione di diritti di terzi. Non garantiamo che il Servizio funzioni senza interruzioni o errori né che sia completamente sicuro.</p>
+  <h2>Limitazione di responsabilità</h2>
+  <p>Nella misura massima consentita dalla legge, la responsabilità complessiva di Kobaltstack LLC derivante da questo Contratto o dal Servizio o a essi connessa non supererà l’importo che hai pagato per il Servizio nei 12 mesi precedenti. Non rispondiamo di danni indiretti, incidentali, speciali, consequenziali o punitivi.</p>
+  <h2>Manleva</h2>
+  <p>Accetti di indennizzare e tenere indenni Kobaltstack LLC e le sue affiliate da qualsiasi pretesa, danno o spesa, comprese le ragionevoli spese legali, derivanti dal tuo uso del Servizio o dalla violazione di questo Contratto da parte tua.</p>
+  <h2>Legge applicabile e controversie</h2>
+  <p>Questo Contratto è disciplinato dalle leggi applicabili a Kobaltstack LLC, a prescindere dalle norme sul conflitto di leggi. Per qualsiasi controversia derivante dal Contratto, il primo passo è scriverci a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> per avviare una trattativa informale. Se non si trova una soluzione entro 60 giorni, ciascuna parte può ricorrere a un arbitrato vincolante o a un’altra procedura concordata tra le parti.</p>
+  <h2>Modifiche ai termini</h2>
+  <p>Possiamo aggiornare periodicamente questo Contratto. Comunicheremo le modifiche sostanziali con un preavviso ragionevole. Continuando a usare il Servizio dopo l’entrata in vigore delle modifiche, accetti i termini aggiornati.</p>
+  <h2>Accordo integrale</h2>
+  <p>Questo Contratto, insieme alla nostra <a href={localPath('/legal/privacy/', locale)}>Informativa sulla privacy</a> e alla nostra <a href={localPath('/legal/refund/', locale)}>Politica di rimborso</a>, costituisce l’intero accordo tra te e Kobaltstack LLC in merito a Combine PDF e sostituisce ogni accordo precedente sullo stesso oggetto.</p>
+  <h2>Contatti</h2>
+  <p>Per domande su questi Termini di servizio, scrivici a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>

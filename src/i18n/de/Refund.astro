@@ -1,0 +1,26 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Erfahren Sie, wie Sie innerhalb von 14 Tagen eine Rückerstattung für Combine PDF beantragen und wann eine Kündigung Ihres Abos wirksam wird." title="Rückerstattungsrichtlinie" updated="11. Dezember 2026">
+  <p>Vielen Dank, dass Sie Combine PDF von Kobaltstack LLC nutzen. Wir möchten, dass Sie mit unserem Dienst zufrieden sind. Diese Richtlinie erläutert, wie Rückerstattungen und Kündigungen ablaufen.</p>
+  <p>Mit einem Kauf über Combine PDF stimmen Sie dieser Rückerstattungsrichtlinie sowie unseren <a href={localPath('/legal/terms/', locale)}>Nutzungsbedingungen</a> und unserer <a href={localPath('/legal/privacy/', locale)}>Datenschutzerklärung</a> zu.</p>
+  <p>Falls Sie aus irgendeinem Grund mit dem Dienst unzufrieden sind, kontaktieren Sie uns bitte zuerst. Wir helfen Ihnen gerne, das Problem zu lösen.</p>
+  <h2>Rückerstattungen</h2>
+  <p>Sie können innerhalb von 14 Tagen ab dem ursprünglichen Kaufdatum eine Rückerstattung beantragen. Genehmigte Rückerstattungen bearbeiten wir innerhalb von 14 Tagen nach der Genehmigung und verwenden dafür die ursprüngliche Zahlungsmethode.</p>
+  <p>Ihre gesetzlichen Verbraucherrechte bleiben unberührt und haben stets Vorrang vor dieser Richtlinie. Das gilt auch für gesetzlich vorgeschriebene Widerrufs- oder Kündigungsfristen in Ihrem Wohnsitzland.</p>
+  <h2>Abonnements</h2>
+  <p>Sie können Ihr Abo jederzeit kündigen. Die Kündigung wird zum Ende des laufenden Abrechnungszeitraums wirksam. Bis dahin behalten Sie Zugriff auf Combine PDF. Für ungenutzte Zeit innerhalb eines Abrechnungszeitraums erstatten wir keine anteiligen Beträge, außer wenn dies gesetzlich vorgeschrieben ist.</p>
+  <p>Wenn Sie glauben, dass Ihnen nach der Kündigung noch ein Betrag berechnet wurde, schreiben Sie uns an <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>. Wir klären das für Sie.</p>
+  <h2>Kostenlose Tarife und Testphasen</h2>
+  <p>Bei Funktionen oder Tarifen, die als „Kostenlos“ gekennzeichnet sind, findet keine Zahlung statt. Daher ist keine Rückerstattung möglich.</p>
+  <h2>So beantragen Sie eine Rückerstattung</h2>
+  <p>Senden Sie uns eine E-Mail mit Ihren Bestelldaten an <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>. Geben Sie die beim Kauf verwendete E-Mail-Adresse, das ungefähre Kaufdatum und den Grund für Ihre Anfrage an. Wir bemühen uns, innerhalb von 2 Werktagen zu antworten.</p>
+  <h2>Ausnahmen</h2>
+  <p>Wir können Anträge auf Rückerstattung ablehnen, wenn es Hinweise auf Betrug, Missbrauch dieser Richtlinie oder anderes manipulatives Verhalten gibt.</p>
+  <p>Wenn Sie über eine Drittplattform wie den Chrome Web Store oder einen anderen App-Marktplatz gekauft haben, gilt für Ihren Kauf anstelle dieser Richtlinie die Rückerstattungsrichtlinie der jeweiligen Plattform.</p>
+  <h2>Kontakt</h2>
+  <p>Fragen zu dieser Rückerstattungsrichtlinie richten Sie bitte an <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>

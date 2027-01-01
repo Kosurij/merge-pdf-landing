@@ -1,0 +1,89 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Descubre cómo Combine PDF recopila, usa y comparte tus datos, qué opciones de privacidad tienes y cómo contactar con el equipo." title="Política de privacidad" updated="1 de enero de 2027">
+  <p>Esta política se aplica a la extensión de Combine PDF para Chrome, al sitio web combinepdf.now y a nuestros servicios de gestión de cuentas, pagos y asistencia.</p>
+  <p>Kobaltstack LLC (la «Empresa», «nosotros» o «nuestro») gestiona Combine PDF (el «Servicio»). Esta Política de privacidad explica cómo recopilamos, usamos y divulgamos información personal cuando utilizas Combine PDF.</p>
+  <p>Al acceder a Combine PDF o utilizarlo, aceptas que recopilemos, almacenemos, usemos y divulguemos tu información conforme a esta Política de privacidad y a nuestros <a href={localPath('/legal/terms/', locale)}>Términos del servicio</a>.</p>
+  <h2>Definiciones</h2>
+  <ul>
+    <li>La Empresa es Kobaltstack LLC, la entidad responsable de tu información según esta Política de privacidad.</li>
+    <li>El Servicio es Combine PDF, incluidos su sitio web y su aplicación.</li>
+    <li>Un dispositivo es cualquier equipo conectado a internet que se utilice para acceder al Servicio.</li>
+    <li>Los datos personales son toda información que permita identificar a una persona física, directa o indirectamente.</li>
+    <li>«Tú» hace referencia a la persona o entidad que utiliza el Servicio.</li>
+  </ul>
+  <h2>Información que recopilamos</h2>
+  <p>Cuando visitas Combine PDF, creas una cuenta o haces una compra, podemos recopilar los siguientes datos.</p>
+  <ul>
+    <li>Nombre o nombre de usuario</li>
+    <li>Dirección de correo electrónico</li>
+    <li>Dirección de facturación</li>
+    <li>Datos de la tarjeta de pago, que trata nuestro proveedor de pagos</li>
+    <li>Contraseña o credenciales de la cuenta</li>
+    <li>Datos sobre el uso del Servicio</li>
+  </ul>
+  <h3>Tus PDF, imágenes y descargas</h3>
+  <p>Nuestras <a href={localPath('/tools/', locale)}>herramientas web</a> leen los PDF y las imágenes que eliges en la memoria del navegador. La unión y división de archivos, la extracción de páginas y la conversión de imágenes se realizan en tu dispositivo. Las herramientas no suben tus archivos ni envían a los servicios de análisis sus nombres, su contenido o las páginas que seleccionas. Al empezar de nuevo o salir de la página, se borran la selección y el resultado. Las copias que descargues se quedan en tu dispositivo.</p>
+  <p>En la extensión, Chrome lee los archivos que seleccionas y guarda localmente copias de trabajo, nombres de archivo, selecciones de páginas y resultados generados. Así puedes previsualizar las páginas, retomar la edición y guardar tu trabajo. La extensión no sube tus PDF para procesarlos. Las sesiones de edición caducan tras siete días de inactividad y se eliminan la próxima vez que la extensión busca sesiones caducadas. Las copias que descargues permanecen donde las guardaste hasta que las borres.</p>
+  <p>La extensión utiliza el panel lateral de Chrome para mostrar sus herramientas, un documento en segundo plano para preparar las descargas y el permiso de descargas para guardar el resultado y comprobar si la descarga ha finalizado. Chrome también guarda en tu dispositivo las preferencias y el número de descargas gratuitas completadas.</p>
+  <h3>Descargas gratuitas, acceso de pago y cuentas</h3>
+  <p>En los casos en que se aplica el límite de descargas gratuitas de la extensión, puedes completar tres descargas sin coste. Para seguir descargando necesitas una suscripción mensual o anual, o una compra única que te da acceso de por vida. Antes de pagar, verás el precio y las condiciones de facturación en la pantalla de pago.</p>
+  <p>Combine PDF utiliza Monetize.software para comprobar qué oferta te corresponde y si tienes acceso de pago. Esta comprobación puede realizarse antes de que inicies sesión. Monetize trata un identificador anónimo o de la cuenta con la que has iniciado sesión, datos del dispositivo y del navegador y el país deducido de tu dirección IP. Cuando inicias sesión, también trata tu dirección de correo electrónico, tu nombre visible si lo has facilitado y las credenciales o los tokens de inicio de sesión necesarios para autenticarte. Chrome guarda información de la sesión para mantenerla abierta.</p>
+  <p>Cuando compras o gestionas un plan, Monetize y su proveedor de servicios de pago procesan el plan elegido, los identificadores de transacción y el estado del pago y de la suscripción. Freemius y sus proveedores de pagos procesan los datos de facturación y pago que introduces al pagar. La extensión recibe el estado de la compra que necesita para habilitar las descargas. No recibe el número completo de tu tarjeta ni el código de seguridad.</p>
+  <h3>Análisis del uso de la extensión</h3>
+  <p>Usamos Amplitude para saber qué herramientas de PDF se utilizan y diagnosticar fallos. Los eventos incluyen un identificador seudónimo, la hora de la acción y detalles como el modo de combinación, la cantidad de archivos o páginas, el tamaño del archivo, la valoración o si una descarga se completó, falló o se canceló. Por ejemplo, Amplitude puede recibir un evento que indique que se han unido dos archivos correctamente. El PDF se queda en Chrome.</p>
+  <p>Desde la versión 1.9.4, cuando Monetize devuelve una estimación del país al comprobar el acceso, incluimos en los eventos de Amplitude correspondientes ese país, su nivel de precios si está disponible y el grupo que determina qué ofertas te corresponden. Estos eventos abarcan las comprobaciones de acceso, las descargas, el límite gratuito, las consultas de planes, el proceso de pago y los resultados de las compras o de su restauración. Los usamos para comparar entre países la frecuencia con la que se consultan los planes y se completan las compras, y para diagnosticar problemas de acceso y descarga.</p>
+  <p>La extensión no pide acceso al GPS. No incluye tu dirección IP, ciudad, región ni coordenadas en los eventos de análisis ni pide a Amplitude que determine tu ubicación a partir de la dirección IP. Como ocurre con otras solicitudes por internet, el servidor que recibe la conexión puede ver la dirección IP de origen. Si Monetize no puede determinar el país, la extensión omite ese dato en los eventos.</p>
+  <p>Desde la versión 1.7, la extensión utiliza un identificador de instalación aleatorio. Los datos de análisis excluyen los nombres y rutas de los archivos, el contenido de los documentos y los mensajes de error en texto libre. Las versiones anteriores también pueden enviar información del dispositivo y mensajes de diagnóstico. La extensión no supervisa tu historial de navegación ni recopila contenido de otras pestañas con fines de análisis.</p>
+  <h3>Asistencia, comentarios y visitas al sitio web</h3>
+  <p>Si contactas con el servicio de asistencia, tanto nosotros como nuestros proveedores de asistencia tratamos tu dirección de correo electrónico, tu mensaje y los archivos que decidas adjuntar para poder responderte. Si adjuntas expresamente un archivo a una solicitud de asistencia, se envía a Monetize. También puedes enviar comentarios a través de Formularios de Google o publicar una reseña en Chrome Web Store.</p>
+  <p>En combinepdf.now, Yandex Metrica utiliza cookies para medir las visitas a las páginas, las fuentes de tráfico, los datos de los dispositivos y los clics. Esto incluye las interacciones con el ejemplo ilustrado de PDF, el enlace al tutorial y los enlaces a Chrome Web Store. Las herramientas web informan cuando inicias una operación, generas un resultado, haces clic en «Descargar» o alcanzas un límite de archivos o páginas.</p>
+  <p>Usamos la función de reproducción de sesiones de Yandex Metrica (Webvisor) para entender cómo navegan los visitantes por el sitio y dónde encuentran dificultades. Puede grabar el contenido de la página, los movimientos del puntero, los clics y el desplazamiento. Desactivamos la grabación del texto que se introduce en los campos de los formularios y excluimos de la reproducción el formulario de comentarios integrado. En todas las páginas de herramientas web que admiten tus archivos desactivamos la reproducción de sesiones y los mapas de clics. Las grabaciones del sitio web no incluyen documentos que abras en la extensión de Chrome.</p>
+  <p>Al seguir un enlace a la tienda, el sitio guarda en el almacenamiento local de tu navegador la página de origen, la posición del enlace y la hora del clic. Si la página de bienvenida se abre en el mismo navegador en las 24 horas siguientes, comunicamos a Metrica la página de origen y la posición del enlace. El sitio borra el registro al detectar la coincidencia o en la primera visita después de que caduque. Este registro no contiene información de tus documentos. Puedes gestionar las cookies y el almacenamiento del sitio en la configuración del navegador.</p>
+  <p>El tutorial se abre en YouTube al seguir el enlace. La página de desinstalación incluye un formulario de Google para enviar comentarios. Cuando visitas YouTube o cargas el formulario, Google recibe información sobre la conexión.</p>
+  <h2>Cómo usamos esta información</h2>
+  <p>Usamos la información que recopilamos con los siguientes fines.</p>
+  <ul>
+    <li>Prestar y mantener en funcionamiento el Servicio</li>
+    <li>Procesar transacciones y gestionar tu suscripción</li>
+    <li>Responder a solicitudes de asistencia</li>
+    <li>Mejorar y personalizar el Servicio</li>
+    <li>Enviarte correos relacionados con el Servicio y, si lo has autorizado, mensajes de marketing</li>
+  </ul>
+  <h2>Con quién compartimos información</h2>
+  <p>Podemos compartir tu información con proveedores externos de confianza que nos ayudan a prestar el Servicio, incluidos los que ofrecen alojamiento, procesamiento de pagos, análisis y herramientas de atención al cliente. No vendemos tu información personal.</p>
+  <p>Podemos divulgar información cuando sea necesario para cumplir obligaciones legales, hacer cumplir nuestros acuerdos o proteger los derechos, la seguridad o los bienes de la Empresa, de nuestros usuarios o del público.</p>
+  <p>Si Combine PDF o Kobaltstack LLC participa en una fusión, adquisición o venta de activos, tu información podría transferirse como parte de esa operación, con sujeción a esta Política de privacidad.</p>
+  <h3>Requisitos de uso limitado de Chrome Web Store</h3>
+  <p>Usamos y compartimos datos de la extensión para ofrecerte las herramientas de PDF que solicitas, gestionar el acceso y las compras, responder a solicitudes de asistencia y medir y mejorar la fiabilidad de las herramientas de PDF y del proceso de pago en distintos países. El uso y la transferencia de información que recibimos de las API de Google cumplen la <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Política de datos de usuario de Chrome Web Store, incluidos sus requisitos de uso limitado</a>.</p>
+  <p>No vendemos los datos de los usuarios de la extensión, no los transferimos para fines ajenos a los descritos ni los utilizamos con fines publicitarios. Tampoco los usamos ni transferimos para determinar la solvencia crediticia o tomar decisiones sobre la concesión de préstamos. Podemos divulgar información cuando la ley lo exija o cuando sea necesario para combatir el fraude o proteger a los usuarios y al Servicio.</p>
+  <h2>Conservación de datos</h2>
+  <p>Conservamos tu información solo durante el tiempo necesario para prestar el Servicio y cumplir los fines descritos en esta política, o durante el plazo que exija la ley. Cuando deja de ser necesaria, la eliminamos o suprimimos los datos que permiten identificarte.</p>
+  <p>Puedes borrar los datos locales de la extensión eliminándola de Chrome. Si tienes una suscripción recurrente, puedes gestionarla o cancelarla en el portal de facturación. Eliminar la extensión no cancela la suscripción.</p>
+  <p>Conservamos los registros de cuentas y facturación según sea necesario para darte acceso de pago, resolver dudas de facturación y cumplir obligaciones legales. Conservamos la correspondencia con el servicio de asistencia mientras sea necesaria para atender las solicitudes. Amplitude conserva los datos de análisis según los ajustes de conservación del proyecto. Los proveedores reciben los datos a través de conexiones cifradas y pueden tratarlos en países distintos del tuyo, con arreglo a los requisitos de protección de datos aplicables.</p>
+  <h2>Seguridad</h2>
+  <p>Aplicamos medidas técnicas y organizativas razonables, incluido el cifrado en tránsito, para proteger tu información. Ningún método de transmisión o almacenamiento es totalmente seguro y no podemos garantizar una seguridad absoluta.</p>
+  <h2>Transferencias internacionales de datos</h2>
+  <p>Tu información puede tratarse y almacenarse en otros países, incluso en países con leyes de protección de datos distintas de las del tuyo. Al utilizar el Servicio, das tu consentimiento a esta transferencia.</p>
+  <h2>Tus derechos</h2>
+  <p>Según dónde te encuentres, puedes tener derecho a acceder a tu información personal, corregirla, eliminarla o limitar su uso. Para ejercer estos derechos, escríbenos a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+  <h3>Espacio Económico Europeo (RGPD)</h3>
+  <p>Si te encuentras en el EEE, tienes derecho a acceder a tus datos personales, solicitar su portabilidad, rectificarlos, suprimirlos o limitar su tratamiento según lo previsto en el RGPD. Tratamos los datos personales sobre la base de la ejecución de un contrato, el interés legítimo y el consentimiento, según corresponda.</p>
+  <h3>Residentes de California (CCPA)</h3>
+  <p>Los residentes de California tienen derecho a saber qué información personal se recopila, solicitar que se elimine y oponerse a su venta. No vendemos información personal. Para ejercer estos derechos, escríbenos a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+  <p>Cuando proceda, también puedes oponerte al tratamiento, retirar tu consentimiento o presentar una reclamación ante una autoridad de protección de datos. Para solicitudes relacionadas con tu cuenta, incluye la dirección de correo electrónico asociada a ella para que podamos localizarla.</p>
+  <h2>Cookies</h2>
+  <p>Combine PDF utiliza cookies y tecnologías similares para prestar el Servicio, recordar tus preferencias y entender cómo se utiliza. Puedes controlar las cookies en la configuración del navegador. Si las desactivas, algunas funciones podrían verse limitadas.</p>
+  <h2>Privacidad de los menores</h2>
+  <p>El Servicio no está dirigido a menores de 13 años y no recopilamos deliberadamente información personal de menores de 13 años. Si crees que un menor nos ha facilitado datos personales, escríbenos a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+  <p>Combine PDF está pensado para adultos. Si un menor nos ha facilitado información personal, investigaremos el caso y la eliminaremos cuando corresponda.</p>
+  <h2>Cambios en esta política</h2>
+  <p>Podemos actualizar esta Política de privacidad periódicamente. Publicaremos los cambios en esta página y modificaremos la fecha de «Última actualización». Si sigues utilizando el Servicio después de que los cambios entren en vigor, aceptas la política actualizada.</p>
+  <p>Si cambia de forma sustancial el modo en que tratamos los datos de la extensión, te enviaremos cualquier aviso adicional u obtendremos tu consentimiento según se requiera.</p>
+  <h2>Contacto</h2>
+  <p>Si tienes preguntas sobre esta Política de privacidad o sobre cómo tratamos tus datos, escríbenos a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>

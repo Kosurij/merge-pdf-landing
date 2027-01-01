@@ -1,6 +1,19 @@
 ---
 import Layout from './Layout.astro'
 import Breadcrumbs from '../components/Breadcrumbs.astro'
+import { localeFromPath, type Locale } from '../i18n/locale'
+
+const updatedLabels: Record<Locale, string> = {
+  en: 'Last updated',
+  es: 'Última actualización el',
+  ko: '최종 수정일',
+  ja: '最終更新日',
+  de: 'Zuletzt aktualisiert am',
+  'pt-br': 'Última atualização em',
+  it: 'Ultimo aggiornamento il',
+  fr: 'Dernière mise à jour le',
+}
+const locale = localeFromPath(Astro.url.pathname)
 
 interface Props { title: string; updated: string; description: string }
 const { title, updated, description } = Astro.props
@@ -9,18 +22,19 @@ const { title, updated, description } = Astro.props
   <Breadcrumbs label={title} />
   <main class="policy-page">
     <h1>{title}</h1>
-    <p class="date">Last updated {updated}</p>
+    <p class="date">{updatedLabels[locale]} {updated}</p>
     <slot />
   </main>
 </Layout>
 
 <style>
-.policy-page { width: min(74ch, 100% - 40px); margin: clamp(32px, 6vw, 72px) auto; line-height: 1.65; }
+.policy-page { width: min(74ch, 100% - 40px); margin: clamp(32px, 6vw, 72px) auto; line-height: 1.65; overflow-wrap: anywhere; }
+h1, .policy-page :global(h2), .policy-page :global(h3) { hyphens: auto; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 8px; }
 .policy-page .date { margin-bottom: 2rem; }
 .policy-page :global(h2) { font-size: 1.875rem; line-height: 1.25; margin: 2rem 0 .75rem; }
 .policy-page :global(h3) { margin-top: 1rem; }
 .policy-page :global(p), .policy-page :global(ul) { margin: .75rem 0; }
 .policy-page :global(ul) { padding-inline-start: 1.5rem; }
-.policy-page :global(a) { text-decoration: underline; overflow-wrap: anywhere; }
+.policy-page :global(a) { text-decoration: underline; }
 </style>

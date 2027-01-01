@@ -1,0 +1,26 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Découvrez comment demander un remboursement de Combine PDF dans un délai de 14 jours et à quel moment la résiliation d’un abonnement prend effet." title="Politique de remboursement" updated="11 décembre 2026">
+  <p>Merci d’utiliser Combine PDF, un service exploité par Kobaltstack LLC. Nous souhaitons que le Service vous donne satisfaction. Cette politique explique comment fonctionnent les remboursements et les résiliations.</p>
+  <p>En effectuant un achat via Combine PDF, vous acceptez cette Politique de remboursement, nos <a href={localPath('/legal/terms/', locale)}>Conditions d’utilisation</a> et notre <a href={localPath('/legal/privacy/', locale)}>Politique de confidentialité</a>.</p>
+  <p>Si le Service ne vous satisfait pas, quelle qu’en soit la raison, contactez-nous d’abord. Nous serons heureux de vous aider à résoudre le problème.</p>
+  <h2>Remboursements</h2>
+  <p>Vous pouvez demander un remboursement dans les 14 jours suivant la date de votre achat initial. Si votre demande est approuvée, nous traitons le remboursement dans les 14 jours suivant l’approbation, en utilisant le moyen de paiement d’origine.</p>
+  <p>Cette politique ne porte pas atteinte à vos droits légaux en tant que consommateur, notamment aux délais de rétractation ou d’annulation prévus par les lois de votre pays de résidence. Ces droits prévalent toujours sur cette politique.</p>
+  <h2>Abonnements</h2>
+  <p>Vous pouvez résilier votre abonnement à tout moment. La résiliation prend effet à la fin de la période de facturation en cours. Vous conservez l’accès à Combine PDF jusque-là. Nous n’accordons pas de remboursement partiel pour la durée non utilisée au cours d’une période de facturation, sauf si la loi l’exige.</p>
+  <p>Si vous pensez qu’un montant vous a été facturé après la résiliation, écrivez-nous à <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> et nous réglerons le problème.</p>
+  <h2>Formules gratuites et périodes d’essai</h2>
+  <p>Les fonctionnalités ou formules portant la mention « Gratuit » n’impliquent aucune transaction financière et ne donnent donc pas lieu à un remboursement.</p>
+  <h2>Comment demander un remboursement</h2>
+  <p>Pour demander un remboursement, envoyez un e-mail à <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> avec les renseignements sur votre commande. Indiquez l’adresse e-mail utilisée lors de l’achat, la date approximative et le motif de votre demande. Nous nous efforçons de répondre dans un délai de 2 jours ouvrés.</p>
+  <h2>Exceptions</h2>
+  <p>Nous pouvons refuser une demande de remboursement en présence d’éléments indiquant une fraude, un usage abusif de cette politique ou d’autres manœuvres de manipulation.</p>
+  <p>Si vous avez effectué votre achat sur une plateforme tierce, par exemple le Chrome Web Store ou une autre boutique d’applications, la politique de remboursement de cette plateforme s’applique à votre achat à la place de celle-ci.</p>
+  <h2>Nous contacter</h2>
+  <p>Pour toute question sur cette Politique de remboursement, écrivez-nous à <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>

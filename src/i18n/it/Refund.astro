@@ -1,0 +1,26 @@
+---
+import Policy from '../../layouts/Policy.astro'
+import { localeFromPath, localPath } from '../locale'
+
+const locale = localeFromPath(Astro.url.pathname)
+---
+<Policy description="Scopri come chiedere un rimborso per Combine PDF entro 14 giorni e da quando ha effetto la disdetta dell’abbonamento." title="Politica di rimborso" updated="11 dicembre 2026">
+  <p>Grazie per aver scelto Combine PDF, gestito da Kobaltstack LLC. Vogliamo che la tua esperienza con il Servizio sia positiva. Questa politica spiega come funzionano i rimborsi e le disdette.</p>
+  <p>Se fai un acquisto tramite Combine PDF, accetti questa Politica di rimborso, i nostri <a href={localPath('/legal/terms/', locale)}>Termini di servizio</a> e la nostra <a href={localPath('/legal/privacy/', locale)}>Informativa sulla privacy</a>.</p>
+  <p>Se per qualsiasi motivo il Servizio non ti soddisfa, contattaci prima di tutto. Saremo felici di aiutarti a risolvere il problema.</p>
+  <h2>Rimborsi</h2>
+  <p>Puoi chiedere un rimborso entro 14 giorni dalla data dell’acquisto originale. In caso di approvazione, elaboriamo il rimborso entro 14 giorni dall’approvazione usando lo stesso metodo di pagamento dell’acquisto.</p>
+  <p>Questa politica non pregiudica i diritti che la legge ti riconosce in qualità di consumatore, compresi i termini per il recesso o l’annullamento previsti dalla legge del tuo Paese di residenza. Questi diritti prevalgono sempre sulla presente politica.</p>
+  <h2>Abbonamenti</h2>
+  <p>Puoi disdire l’abbonamento in qualsiasi momento. La disdetta ha effetto alla fine del periodo di fatturazione in corso. Fino ad allora puoi continuare ad accedere a Combine PDF. Non sono previsti rimborsi parziali per il tempo non utilizzato nel periodo di fatturazione, salvo quando lo impone la legge.</p>
+  <p>Se ritieni di aver ricevuto un addebito dopo la disdetta, scrivici a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> e risolveremo il problema.</p>
+  <h2>Piani gratuiti e periodi di prova</h2>
+  <p>Le funzionalità o i piani indicati come «Gratis» non comportano transazioni in denaro e quindi non danno luogo a rimborsi.</p>
+  <h2>Come chiedere un rimborso</h2>
+  <p>Per chiedere un rimborso, invia un’email a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a> con i dettagli dell’ordine. Indica l’indirizzo email usato per l’acquisto, la data approssimativa e il motivo della richiesta. Cerchiamo di rispondere entro 2 giorni lavorativi.</p>
+  <h2>Eccezioni</h2>
+  <p>Possiamo rifiutare una richiesta di rimborso se ci sono prove di frode, abuso di questa politica o altri comportamenti manipolativi.</p>
+  <p>Se hai acquistato tramite una piattaforma di terzi, come il Chrome Web Store o un altro negozio di app, al tuo acquisto si applica la politica di rimborso di quella piattaforma al posto di questa.</p>
+  <h2>Contatti</h2>
+  <p>Per domande su questa Politica di rimborso, scrivici a <a href="mailto:kosurij.dm@gmail.com">kosurij.dm@gmail.com</a>.</p>
+</Policy>
