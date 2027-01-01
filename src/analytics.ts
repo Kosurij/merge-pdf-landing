@@ -1,3 +1,5 @@
+import { landingPage, landingPages, placements } from './data/paths.ts'
+
 type Counter = ((...args: unknown[]) => void) & { a?: unknown[][]; l?: number }
 
 declare global {
@@ -7,18 +9,18 @@ declare global {
 const counterId = Number(document.body.dataset.counter)
 const enabled = location.hostname === 'combinepdf.now' && counterId > 0
 const onWelcome = /^\/welcome\/?$/.test(location.pathname)
+const page = landingPage(location.pathname)
 const clickKey = 'combinepdf:last-store-click'
 const day = 24 * 60 * 60 * 1000
-const placements = ['header', 'hero', 'rating', 'pricing', 'footer']
-
 type Goal = 'cws_install_click' | 'sample_page' | 'video_click' | 'welcome_open' | 'cws_welcome_24h'
+  | 'preview_started' | 'preview_succeeded' | 'preview_download' | 'preview_limit'
 
 export function track(goal: Goal, params = {}) {
   if (!enabled) return
   try {
     window.ym?.(counterId, 'reachGoal', goal, {
       locale: document.documentElement.lang,
-      page: onWelcome ? 'welcome' : 'home',
+      page: onWelcome ? 'welcome' : page,
       ...params,
     })
   } catch {
@@ -31,9 +33,9 @@ function trackClick(event: MouseEvent) {
   if (!(event.target instanceof Element)) return
   const link = event.target.closest('a')
   const placement = link?.dataset.placement
-  if (placement && placements.includes(placement)) {
+  if (page && placement && placements.some(value => value === placement)) {
     try {
-      localStorage.setItem(clickKey, JSON.stringify({ placement, at: Date.now() }))
+      localStorage.setItem(clickKey, JSON.stringify({ page, placement, at: Date.now() }))
     } catch { /* Storage is optional. */ }
     track('cws_install_click', { placement })
   }
@@ -49,15 +51,16 @@ function checkWelcome() {
   try {
     const raw = localStorage.getItem(clickKey)
     if (!raw) return
-    const { placement, at } = JSON.parse(raw)
+    const { placement, at, page: source_page = 'home' } = JSON.parse(raw)
     const age = Date.now() - at
-    if (!Number.isSafeInteger(at) || age < 0 || age > day || !placements.includes(placement)) {
+    if (!Number.isSafeInteger(at) || age < 0 || age > day || !placements.includes(placement)
+      || !Object.values(landingPages).includes(source_page)) {
       localStorage.removeItem(clickKey)
       return
     }
     if (!opened || document.referrer.startsWith(location.origin + '/')) return
     localStorage.removeItem(clickKey)
-    track('cws_welcome_24h', { placement })
+    track('cws_welcome_24h', { placement, source_page })
   } catch {
     try { localStorage.removeItem(clickKey) } catch { /* Storage is blocked. */ }
   }
@@ -76,8 +79,11 @@ export function startAnalytics() {
     document.head.append(script)
   }
 
+  // On the file tool use only explicit, fixed-name events for interactions.
+  const recordInteractions = page !== 'merge_pdf' && !document.querySelector('input[type=file]')
   window.ym(counterId, 'init', {
-    ssr: true, trackLinks: true, accurateTrackBounce: true, clickmap: true, webvisor: true,
+    ssr: true, accurateTrackBounce: true,
+    trackLinks: recordInteractions, clickmap: recordInteractions, webvisor: recordInteractions,
   })
   document.addEventListener('click', trackClick)
   document.addEventListener('auxclick', trackClick)

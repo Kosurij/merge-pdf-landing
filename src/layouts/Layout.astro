@@ -1,6 +1,8 @@
 ---
 import NavigationBar from '../components/NavigationBar.astro'
-import { structuredData } from '../data/structuredData'
+import SiteFooter from '../components/SiteFooter.astro'
+import { operatorName } from '../data/product'
+import { socialPreview, structuredData } from '../data/structuredData'
 import displayFont from '../assets/fonts/bricolage-grotesque-latin.woff2?url'
 import '../styles/global.css'
 
@@ -13,8 +15,7 @@ interface Props {
 
 const { title, description, noindex = false, showHeader = true } = Astro.props
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href
-const image = new URL('/social-preview.png', Astro.site).href
-const imageAlt = 'Combine PDF for Chrome with text, a picture and a chart combined in one PDF.'
+const { image, imageAlt } = socialPreview(new URL(canonical).pathname)
 const schema = noindex ? null : structuredData(canonical, title, description)
 const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
 ---
@@ -30,7 +31,10 @@ const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
     <meta name="description" content={description} />
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <meta name="author" content={operatorName} />
+    <meta name="application-name" content="Combine PDF" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Combine PDF" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
@@ -49,8 +53,9 @@ const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
   </head>
   <body data-counter={Number.isSafeInteger(counterId) && counterId > 0 ? counterId : undefined}>
-    {showHeader && <NavigationBar home={Astro.url.pathname === '/'} />}
+    {showHeader && <NavigationBar />}
     <slot />
+    {!noindex && <SiteFooter />}
     <script>
       import { startAnalytics } from '../analytics'
       startAnalytics()

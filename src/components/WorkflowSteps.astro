@@ -1,0 +1,33 @@
+---
+interface Props {
+  steps: { title: string; description: string }[]
+  stacked?: boolean
+}
+---
+<ol class:list={{ stacked: Astro.props.stacked }}>
+  {Astro.props.steps.map((step, index) => (
+    <li>
+      <span aria-hidden="true">{index + 1}</span>
+      <h3>{step.title}</h3>
+      <p>{step.description}</p>
+    </li>
+  ))}
+</ol>
+<style>
+ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-content: start; text-align: left; }
+span { display: grid; place-items: center; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; font-weight: 650; background: var(--color-button); color: white; }
+h3 { align-self: center; }
+p { grid-column: 1 / -1; }
+.stacked { grid-template-columns: 1fr; gap: 26px; }
+.stacked p { grid-column: 2; }
+@media (max-width: 860px) {
+  ol { grid-template-columns: 1fr; gap: 26px; }
+  p { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  p, .stacked p { grid-column: 1 / -1; }
+  li { gap: 8px 12px; }
+  h3 { font-size: 21px; }
+}
+</style>

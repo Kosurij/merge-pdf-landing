@@ -1,68 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import logo from '../assets/logo.png'
+import panel from '../assets/guides/side-panel.webp'
+import WorkflowSteps from '../components/WorkflowSteps.astro'
+import { guides, webMerger } from '../data/workflows'
 import HomeHero from '../components/HomeHero.astro'
 import FAQ from '../components/FAQ.astro'
 import InstallButton from '../components/InstallButton.astro'
-import { freeExports, legalAddress, plans, steps, supportEmail } from '../data/product'
-
-const examples = [
-  {
-    task: 'Send a single application',
-    tool: 'Quick Merge',
-    action: 'Put the cover letter first, followed by your résumé and a reference. Drag a file to move all its pages together.',
-  },
-  {
-    task: 'Replace an unsigned page',
-    tool: 'Organize Pages',
-    action: 'Add the contract and the signed scan. Move the scan next to the unsigned page, rotate it if needed, then delete the old page.',
-  },
-  {
-    task: 'Attach photos of receipts',
-    tool: 'Convert to PDF',
-    action: 'Choose JPG, PNG or WebP images and put them in date order. Each receipt becomes one page. If you already have an expense report, add the images alongside the PDF.',
-  },
-  {
-    task: 'Separate scanned invoices',
-    tool: 'Split PDF',
-    action: 'For six two-page invoices in a 12-page scan, choose Split every 2 pages. If the invoices vary in length, mark the breaks by hand. Download all six PDFs in a ZIP file.',
-  },
-  {
-    task: 'Share just the totals',
-    tool: 'Extract pages',
-    action: 'Select pages 2, 5 and 8 of a report. Save them as one three-page PDF or choose Separate PDFs to get one file per page in a ZIP archive.',
-  },
-]
+import { freeExports, plans, steps, supportEmail } from '../data/product'
 ---
-<Layout title="Combine PDF – Merge PDF Files in Chrome" description="Combine PDF files and images in one document with a Chrome extension. Reorder, rotate, extract or split pages on your device without uploading your files.">
+<Layout title="Combine PDF – Merge PDFs and Images in Chrome" description="Combine PDF files and images in Chrome. Merge multiple documents, reorder, rotate, split or extract pages on your device. Try two PDFs free in your browser.">
   <main>
     <HomeHero />
 
     <section id="how-it-works" class="guide band">
       <div class="wrap">
         <h2>How to combine PDF files in Chrome</h2>
-        <ol>
-          {steps.map((step, index) => (
-            <li>
-              <h3><span aria-hidden="true">{index + 1}</span>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
+        <div class="walkthrough">
+          <div>
+            <WorkflowSteps steps={steps} stacked />
+            <p class="try">Only two PDFs? <a href={webMerger.path}>Merge them here for free <span aria-hidden="true">→</span></a></p>
+          </div>
+          <figure>
+            <img src={panel.src} width={panel.width} height={panel.height} alt="Combine PDF side panel with an expense report, two receipts and the Organize Pages and Quick Merge buttons" loading="lazy" decoding="async" />
+          </figure>
+        </div>
       </div>
     </section>
 
     <section id="features" class="tools wrap">
-      <h2>Which PDF tool should I use?</h2>
-      <dl>
-        {examples.map(example => (
-          <div>
-            <dt>{example.task}</dt>
-            <dd><strong>{example.tool}</strong></dd>
-            <dd>{example.action}</dd>
-          </div>
+      <h2>More PDF tools in the Chrome extension</h2>
+      <div class="guides">
+        {guides.map(guide => (
+          <a href={guide.path}>
+            <span>{guide.tool} <span aria-hidden="true">↗</span></span>
+            <h3>{guide.label}</h3>
+            <p>{guide.summary}</p>
+          </a>
         ))}
-      </dl>
+      </div>
     </section>
 
     <section id="pricing" class="pricing band" aria-labelledby="pricing-title">
@@ -97,17 +72,6 @@ const examples = [
     </section>
   </main>
 
-  <footer class="wrap">
-    <div>
-      <strong><img src={logo.src} width="28" height="28" alt=""> Combine PDF</strong>
-      <address>{legalAddress}</address>
-    </div>
-    <nav aria-label="Legal">
-      <a href="/privacypolicy/">Privacy Policy</a>
-      <a href="/terms/">Terms of Service</a>
-      <a href="/refund/">Refund Policy</a>
-    </nav>
-  </footer>
 </Layout>
 
 <style>
@@ -115,15 +79,19 @@ const examples = [
 .band { background: var(--color-background-secondary); }
 .guide { padding-block: 60px 68px; }
 h2 { text-align: center; text-wrap: balance; }
-.guide ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
-.guide h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.guide span { display: grid; place-items: center; border-radius: 50%; width: 36px; height: 36px; font-size: 18px; background: var(--color-button); color: white; }
-.tools dl { max-width: 1030px; margin: 40px auto 0; }
-.tools dl > div { display: grid; grid-template-columns: 1.4fr 1fr 3fr; gap: 30px; padding: 24px 0; border-top: 1px solid var(--color-border); }
-.tools dl > div:last-child { border-bottom: 1px solid var(--color-border); }
-dt { font: 700 20px/1.3 var(--display-font); letter-spacing: -.025em; }
-dd { color: var(--color-text-secondary); }
-dd strong { color: var(--color-accent); font-weight: 600; }
+.walkthrough { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(42px, 6vw, 88px); max-width: 1000px; margin: 46px auto 0; align-items: center; }
+.try { margin: 30px 0 0 48px; color: var(--color-text-primary); }
+.try a { font-weight: 600; white-space: nowrap; }
+.try a:hover { text-decoration: underline; }
+figure { display: grid; justify-items: center; }
+figure img { width: min(100%, 288px); height: auto; border: 1px solid var(--color-border); border-radius: 17px; box-shadow: 0 16px 42px #2046921a, var(--shadow-md); }
+.guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin: 40px auto 0; }
+.guides a { border-top: 2px solid var(--color-border); padding-top: 18px; }
+.guides a:hover { border-color: var(--color-accent); }
+.guides a > span { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 600; }
+.guides span span { font-size: 22px; line-height: 1; }
+.guides h3 { margin: 16px 0 8px; color: var(--color-text-primary); font-size: clamp(23px, 2.15vw, 29px); }
+.guides a:hover h3 { color: var(--color-accent); }
 .pricing, .cta, #support { text-align: center; }
 .pricing h2 + p { text-wrap: balance; max-width: 60ch; margin: 14px auto 0; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 36px auto; padding: 36px 0; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-background); }
@@ -135,16 +103,14 @@ dd strong { color: var(--color-accent); font-weight: 600; }
 .faq h2 { margin-bottom: 36px; }
 #support { margin-top: 28px; }
 .cta h2 { margin-bottom: 24px; }
-footer, footer strong, footer nav { display: flex; align-items: center; flex-wrap: wrap; }
-footer { justify-content: space-between; padding-block: 40px; gap: 24px; }
-footer strong { font: 800 21px/1 var(--display-font); letter-spacing: -.035em; gap: 8px; }
-footer nav { gap: 12px 24px; }
-footer a, address { font-size: 14px; color: var(--color-text-secondary); }
-address { margin-top: 12px; font-style: normal; }
-footer a:hover { text-decoration: underline; }
 @media (max-width: 860px) {
-  .guide ol { grid-template-columns: 1fr; gap: 28px; }
-  .tools dl > div { grid-template-columns: 1fr; gap: 6px; }
+  .walkthrough, .guides { grid-template-columns: 1fr; max-width: 580px; gap: 30px; }
+  .guide { padding-block: 48px; }
+  .walkthrough { margin-top: 30px; }
+  .guides h3 { margin-top: 8px; }
+}
+@media (max-width: 560px) {
+  .try { margin-left: 0; }
 }
 @media (max-width: 600px) {
   .plans { grid-template-columns: 1fr; padding: 0 16px; }

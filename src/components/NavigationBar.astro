@@ -1,10 +1,11 @@
 ---
 import InstallButton from './InstallButton.astro'
 import logo from '../assets/logo.png'
+import { landingPage, mergerPath } from '../data/paths'
 
-interface Props { home: boolean }
+const path = Astro.url.pathname
 const links = [
-  ['how-it-works', 'How it works'], ['features', 'PDF tools'], ['pricing', 'Pricing'], ['faq', 'FAQ'],
+  [mergerPath, 'Merge 2 PDFs'], ['/#how-it-works', 'How it works'], ['/#features', 'PDF tools'], ['/#pricing', 'Pricing'], ['/#faq', 'FAQ'],
 ]
 ---
 <header class="navbar">
@@ -19,9 +20,9 @@ const links = [
       </svg>
     </button>
     <nav id="main-nav" aria-label="Main">
-      {links.map(([id, label]) => <a href={'/#' + id}>{label}</a>)}
+      {links.map(([url, label]) => <a href={url} aria-current={path === url ? 'page' : undefined}>{label}</a>)}
     </nav>
-    {Astro.props.home && <div class="actions"><InstallButton placement="header" compact /></div>}
+    {landingPage(path) && <div class="actions"><InstallButton placement="header" compact /></div>}
   </div>
 </header>
 
@@ -51,7 +52,9 @@ const links = [
 .brand { display: flex; align-items: center; gap: 10px; color: inherit; font: 800 24px/1 var(--display-font); letter-spacing: -.045em; }
 nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 42px); }
 nav a { font-size: 16px; font-weight: 500; color: inherit; letter-spacing: -.02em; }
-nav a:hover, button:hover { color: var(--color-accent); }
+nav a:first-child, nav a:hover, button:hover { color: var(--color-accent); }
+nav a:first-child { font-weight: 650; }
+nav a[aria-current], nav a:hover { text-decoration: underline; }
 .menu { display: none; width: 42px; height: 42px; place-items: center; }
 .menu[aria-expanded="false"] .close, .menu[aria-expanded="true"] .bars { display: none; }
 @media (max-width: 940px) {
@@ -69,7 +72,7 @@ nav a:hover, button:hover { color: var(--color-accent); }
 @media (scripting: none) and (max-width: 940px) {
   .menu { display: none; }
   .bar { flex-wrap: wrap; padding-top: 12px; }
-  nav { display: flex; position: static; width: 100%; padding: 0; gap: 12px; justify-content: space-between; box-shadow: none; }
+  nav { display: flex; flex-wrap: wrap; position: static; width: 100%; padding: 0; gap: 0 12px; justify-content: space-between; box-shadow: none; }
   nav a { font-size: 14px; }
 }
 </style>

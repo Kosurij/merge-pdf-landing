@@ -1,0 +1,47 @@
+---
+import logo from '../assets/logo.png'
+import { legalAddress, supportEmail } from '../data/product'
+import { guides, webMerger } from '../data/workflows'
+---
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="/"><img src={logo.src} width="30" height="30" alt=""> Combine PDF</a>
+      <address>{legalAddress}</address>
+      <a href={'mailto:' + supportEmail}>Contact support</a>
+    </div>
+    <nav aria-label="PDF tools">
+      <strong>PDF tools</strong>
+      <a href={webMerger.path}>{webMerger.label} online</a>
+      <a href="/#how-it-works">Chrome extension</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <nav aria-label="Guides">
+      <strong>Chrome guides</strong>
+      {guides.map(guide => <a href={guide.path}>{guide.label}</a>)}
+    </nav>
+    <nav aria-label="Legal">
+      <strong>Policies</strong>
+      <a href="/privacypolicy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/refund/">Refund Policy</a>
+    </nav>
+  </div>
+</footer>
+<style>
+footer { border-top: 1px solid var(--color-border); }
+.wrap { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr .8fr; gap: 30px; padding-block: 48px; }
+.brand { display: flex; align-items: center; gap: 8px; font: 800 21px/1 var(--display-font); letter-spacing: -.035em; color: inherit; }
+nav { display: grid; align-content: start; gap: 8px; }
+strong { margin-bottom: 4px; }
+a, address { font-size: 15px; color: var(--color-text-secondary); }
+address { max-width: 32ch; margin-block: 14px 10px; font-size: 14px; font-style: normal; }
+a:hover { text-decoration: underline; }
+@media (max-width: 900px) { .wrap { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .wrap { gap: 26px 16px; }
+  .wrap > div, nav:nth-of-type(2) { grid-column: span 2; }
+  nav:nth-of-type(2) { order: 2; }
+}
+</style>

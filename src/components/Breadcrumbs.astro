@@ -1,0 +1,12 @@
+---
+interface Props { label: string }
+---
+<nav class="wrap" aria-label="Breadcrumb">
+  <a href="/">Combine PDF</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{Astro.props.label}</span>
+</nav>
+<style>
+nav { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-top: 22px; color: var(--color-text-secondary); font-size: 14px; }
+a:hover { text-decoration: underline; }
+</style>

@@ -18,6 +18,8 @@ async function open(path, { host = origin, id = 123, navigation = 'navigate', re
     <a data-placement="hero"><span>Install</span></a>
     <a data-placement="footer">Install</a>
     <a data-tutorial>Video</a>
+    <a data-placement="limit">Limit</a>
+    <a data-placement="guide">Guide</a>
   </body></html>`)
   document.referrer = referrer
   Object.assign(globalThis, { document, Element, window: {}, location: new URL(path, host) })
@@ -65,13 +67,13 @@ test('only the last click gets credit, once, on a fresh external welcome navigat
   const home = await open('/')
   home.click('span')
   home.click('[data-placement="footer"]')
-  assert.deepEqual(Object.keys(JSON.parse(memory.get(key))).sort(), ['at', 'placement'])
+  assert.deepEqual(Object.keys(JSON.parse(memory.get(key))).sort(), ['at', 'page', 'placement'])
   const params = { locale: 'en', page: 'welcome' }
   const welcome = ['welcome_open', params]
   assert.deepEqual((await open('/welcome/', { navigation: 'reload' })).goals(), [])
   assert.deepEqual((await open('/welcome/', { referrer: origin + '/' })).goals(), [welcome])
   assert.deepEqual((await open('/welcome')).goals(), [
-    welcome, ['cws_welcome_24h', { ...params, placement: 'footer' }],
+    welcome, ['cws_welcome_24h', { ...params, placement: 'footer', source_page: 'home' }],
   ])
   assert.equal(memory.size, 0)
   assert.deepEqual((await open('/welcome/')).goals(), [welcome])
@@ -83,6 +85,7 @@ test('invalid or expired click markers never generate attributed goals', async (
     JSON.stringify({ at: Date.now() - 86400001, placement: 'hero' }),
     JSON.stringify({ at: Date.now() + 60000, placement: 'hero' }),
     JSON.stringify({ at: Date.now(), placement: 'unknown' }),
+    JSON.stringify({ at: Date.now(), placement: 'limit', page: 'private.pdf' }),
   ]) {
     memory.set(key, raw)
     assert.deepEqual((await open('/welcome/')).goals().map(([name]) => name), ['welcome_open'])
@@ -105,4 +108,36 @@ test('preview builds stay silent and blocked storage does not break tracking', a
   assert.equal(home.goals()[0][0], 'cws_install_click')
   const welcome = await open('/welcome/', { blocked: true })
   assert.deepEqual(welcome.goals().map(([name]) => name), ['welcome_open'])
+})
+
+test('the tool excludes replay and attributes the install prompt without including file data', async () => {
+  for (const path of ['/tools/merge-pdf/', '/tools/merge-pdf', '/tools/merge-pdf/index.html']) {
+    memory.clear()
+    const tool = await open(path + '?file=private.pdf')
+    const init = window.ym.a[0][2]
+    for (const flag of ['webvisor', 'clickmap', 'trackLinks']) assert.equal(init[flag], false)
+    const goals = ['preview_started', 'preview_succeeded', 'preview_download', 'preview_limit']
+    for (const name of goals) tool.track(name)
+    tool.click('[data-placement="limit"]')
+    const params = { locale: 'en', page: 'merge_pdf' }
+    assert.deepEqual(tool.goals(), [
+      ...goals.map(name => [name, params]),
+      ['cws_install_click', { ...params, placement: 'limit' }],
+    ])
+    const { at, ...payload } = JSON.parse(memory.get(key))
+    assert.ok(Number.isInteger(at))
+    assert.deepEqual(payload, { placement: 'limit', page: 'merge_pdf' })
+    assert.deepEqual((await open('/welcome/')).goals().at(-1), [
+      'cws_welcome_24h', { locale: 'en', page: 'welcome', placement: 'limit', source_page: 'merge_pdf' },
+    ])
+  }
+})
+
+test('guides share goals without losing the installation source', async () => {
+  memory.clear()
+  const guide = await open('/guides/split-pdf/')
+  assert.equal(window.ym.a[0][2].webvisor, true)
+  guide.click('[data-placement="guide"]')
+  assert.equal(guide.goals()[0][1].page, 'split_pdf')
+  assert.equal((await open('/welcome/')).goals().at(-1)[1].source_page, 'split_pdf')
 })
