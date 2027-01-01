@@ -1,6 +1,9 @@
 import { pageLimit } from './files.ts'
+import type { PickerMessages } from '../i18n/picker.ts'
+import { fill, type pickerFormatter } from '../i18n/pickerText.ts'
 
-export function setupSelection(root: HTMLElement, onLimit: () => void) {
+export function setupSelection(root: HTMLElement, onLimit: () => void, text: PickerMessages, format: ReturnType<typeof pickerFormatter>) {
+  const copy = text.selection!
   const pages = root.querySelectorAll<HTMLButtonElement>('#page-options button')
   const previous = root.querySelector<HTMLButtonElement>('#previous-pages')!
   const next = root.querySelector<HTMLButtonElement>('#next-pages')!
@@ -27,19 +30,21 @@ export function setupSelection(root: HTMLElement, onLimit: () => void) {
     const end = Math.min(start + pages.length - 1, total)
     previous.disabled = start === 1
     next.disabled = end === total
-    range.textContent = total === 0 ? '' : total === 1 ? '1 page' : 'Pages ' + start + '–' + end + ' of ' + total
+    range.textContent = total === 0 ? '' : total === 1 ? format.count(text.pageCount, 1)
+      : fill(copy.range, { start: format.index(start), end: format.index(end), total: format.number(total) })
     pages.forEach((button, index) => {
       const number = start + index
       button.hidden = number > total
-      button.querySelector('.number')!.textContent = String(number)
-      button.setAttribute('aria-label', 'Page ' + number)
+      const n = format.index(number)
+      button.querySelector('.number')!.textContent = n
+      button.setAttribute('aria-label', fill(copy.label, { n }))
       button.setAttribute('aria-pressed', String(selected.has(number)))
     })
     clear.hidden = !selected.size
     submit.disabled = !selected.size
     summary.textContent = selected.size
-      ? (selected.size === 1 ? 'Page ' : 'Pages ') + numbers().join(', ') + ' → 1 PDF'
-      : sample ? 'Try pages 2 and 5 for the April and May totals.' : 'Choose up to two pages.'
+      ? fill(format.plural(copy.selected, selected.size), { pages: numbers().map(format.index).join(text.separator) })
+      : sample ? copy.sample : copy.hint
   }
 
   function clearSheets() {
@@ -64,7 +69,7 @@ export function setupSelection(root: HTMLElement, onLimit: () => void) {
     previews = undefined
     clearSheets()
     options.classList.add('numbers-only')
-    note.textContent = 'Previews are unavailable. Select pages by number.'
+    note.textContent = copy.fallback
   }
 
   function reset() {
@@ -114,12 +119,15 @@ export function setupSelection(root: HTMLElement, onLimit: () => void) {
   }
 
   function jumpToPage() {
+    jump.setCustomValidity('')
+    if (!jump.validity.valid) jump.setCustomValidity(fill(copy.invalidJump, { total: format.index(total) }))
     if (jump.reportValidity()) goTo(jump.valueAsNumber)
   }
 
   previous.addEventListener('click', () => goTo(start - pages.length))
   next.addEventListener('click', () => goTo(start + pages.length))
   root.querySelector('#jump-to')!.addEventListener('click', jumpToPage)
+  jump.addEventListener('input', () => jump.setCustomValidity(''))
   jump.addEventListener('keydown', event => {
     if (event.key !== 'Enter') return
     event.preventDefault()

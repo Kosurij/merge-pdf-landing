@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "Retirer le fichier {n}",
+    "removePDF": "Retirer le PDF {n}",
+    "sample": "Essayer avec un PDF d’exemple",
+    "formats": "Convertir d’autres formats d’image",
+    "perFile": "Pages par fichier",
+    "split": "Diviser le PDF",
+    "swap": "Inverser l’ordre",
+    "more": "Fusionner 3 fichiers ou plus",
+    "merge": "Fusionner les PDF",
+    "combine": "Fusionner PDF et JPG",
+    "cancel": "Annuler",
+    "preview": "Page convertie en PDF",
+    "readyZip": "Votre ZIP est prêt",
+    "readyPDF": "Votre PDF est prêt",
+    "downloadZip": "Télécharger le ZIP",
+    "downloadPDF": "Télécharger le PDF",
+    "reset": "Recommencer",
+    "noscript": "Activez JavaScript pour traiter les fichiers sur votre appareil.",
+    "plans": "Voir les offres",
+    "previous": "Pages précédentes",
+    "next": "Pages suivantes",
+    "page": "Page",
+    "jump": "Aller au numéro de page",
+    "go": "Aller",
+    "choosePages": "Sélectionner jusqu’à deux pages",
+    "clear": "Tout désélectionner",
+    "extract": "Extraire des pages"
+  },
+  "inputs": {
+    "merge": { "button": "Choisir les PDF", "hint": "ou déposez deux PDF ici" },
+    "secondPDF": { "button": "Choisir le deuxième PDF", "hint": "ou déposez le deuxième PDF ici" },
+    "combine": { "button": "Choisir un PDF et un JPG", "hint": "ou déposez un PDF et un JPG ici" },
+    "onePDF": { "button": "Choisir un PDF", "hint": "ou déposez un PDF ici" },
+    "oneJPG": { "button": "Choisir un JPG", "hint": "ou déposez un JPG ici" }
+  },
+  "merge": {
+    "label": "Fichiers PDF",
+    "limit": "Fusionnez 3 fichiers ou plus dans Chrome",
+    "explanation": "Ici, vous pouvez fusionner deux PDF à la fois. Pour en réunir davantage, installez Combine PDF et sélectionnez tous les fichiers dans le panneau latéral de Chrome.",
+    "back": "Fusionner seulement deux PDF ici",
+    "prompt": "Vous avez plus de deux fichiers à fusionner ?",
+    "offer": "Avec Combine PDF pour Chrome, fusionnez davantage de PDF, ajoutez des photos et faites glisser chaque page à la bonne place."
+  },
+  "split": {
+    "label": "Fichier PDF",
+    "limit": "Vous travaillez sur plusieurs PDF ?",
+    "explanation": "Ici, vous pouvez diviser un PDF à la fois. Pour travailler sur plusieurs documents, ouvrez-les dans Combine PDF pour Chrome et choisissez « Organiser les pages ».",
+    "back": "Diviser un seul PDF ici",
+    "prompt": "Vous voulez choisir où couper le PDF ?",
+    "offer": "Dans Combine PDF pour Chrome, cliquez sur les ciseaux entre deux pages pour indiquer chaque coupure."
+  },
+  "extract": {
+    "label": "Fichier PDF",
+    "limit": "Besoin de plus de pages ou de fichiers ?",
+    "explanation": "Ici, vous pouvez enregistrer jusqu’à deux pages d’un seul PDF. Dans Combine PDF pour Chrome, sélectionnez des pages dans plusieurs fichiers et enregistrez-les ensemble ou dans des PDF distincts.",
+    "back": "Choisir jusqu’à deux pages ici",
+    "prompt": "Vous voulez extraire plus de deux pages ?",
+    "offer": "Dans Combine PDF pour Chrome, choisissez les pages de plusieurs documents à l’aide des miniatures. Enregistrez un seul PDF ou téléchargez un ZIP avec un PDF par page."
+  },
+  "combine": {
+    "label": "Fichiers PDF et JPG",
+    "limit": "Vous avez plus de deux fichiers à réunir ?",
+    "explanation": "Cet outil accepte un PDF et un JPG. Dans Combine PDF pour Chrome, ajoutez d’autres documents et photos pour les organiser en une seule fois.",
+    "back": "Utiliser un PDF et un JPG ici",
+    "prompt": "Plusieurs reçus à ajouter ?",
+    "offer": "Avec Combine PDF pour Chrome, insérez des photos JPG, PNG ou WebP entre les pages d’un PDF. Faites glisser chaque reçu à côté de la dépense correspondante."
+  },
+  "convert": {
+    "button": "Choisir un {format}",
+    "hint": "ou déposez ici un {format} à convertir",
+    "label": "Image {format}",
+    "limit": "Vous voulez regrouper plusieurs images dans un PDF ?",
+    "explanation": "Ici, vous pouvez convertir une image {format} à la fois. Dans Combine PDF pour Chrome, ajoutez plusieurs images et réorganisez les pages avant d’enregistrer le PDF.",
+    "back": "Convertir un seul {format} ici",
+    "offer": "Ajoutez des images WebP, JPG et PNG dans Combine PDF pour Chrome et organisez-les dans un seul document. Chaque image occupe une page."
+  },
+  "converterPrompts": {
+    "jpeg": "Vous voulez créer un PDF à partir de plusieurs photos ?",
+    "png": "Plusieurs captures d’écran à regrouper ?",
+    "webp": "Besoin d’un PDF de plusieurs pages ?"
+  },
+  "captions": {
+    "merge": "Dans l’extension, le reçu des fournitures passe avant celui de la livraison.",
+    "split": "Dans l’extension, une coupure après la deuxième page sépare les rapports d’avril et de mai en deux PDF.",
+    "extract": "Dans l’extension, trois miniatures sont sélectionnées pour extraire les pages correspondantes d’un rapport mensuel.",
+    "convert": "Dans l’extension, trois images WebP deviennent des pages PDF. L’image au format portrait passe avant l’image carrée."
+  },
+  "formats": {
+    "merge": "Choisissez deux fichiers PDF. Pour ajouter des photos, utilisez « Fusionner PDF et JPG » ou l’extension Chrome.",
+    "split": "Choisissez un seul PDF à diviser.",
+    "extract": "Choisissez un seul PDF pour en extraire des pages.",
+    "combine": "Choisissez un PDF et une photo JPG ou JPEG. Pour deux PDF, utilisez « Fusionner les PDF ».",
+    "webp": "Choisissez une seule image WebP fixe.",
+    "jpeg": "Choisissez une seule photo JPG ou JPEG.",
+    "png": "Choisissez une seule image PNG fixe."
+  },
+  "client": {
+    "play": "Lire la démo de l’extension",
+    "pause": "Mettre la démo de l’extension en pause",
+    "processing": "Traitement sur votre appareil…",
+    "reading": "Comptage des pages…",
+    "failed": "Impossible de traiter le fichier. Rechargez la page et réessayez.",
+    "timeout": "Le traitement a pris trop de temps. Essayez avec des fichiers plus petits.",
+    "swapped": "L’ordre des fichiers a été inversé.",
+    "pageCount": { "one": "{n} page", "other": "{n} pages" },
+    "pdfCount": { "one": "{n} PDF", "other": "{n} PDF" },
+    "separator": ", ",
+    "document": "Le document",
+    "numbered": "Le PDF {n}",
+    "converterError": "Impossible de lire l’image. {format}",
+    "errors": {
+      "selection": "Choisissez une page ou deux pages différentes de votre PDF.",
+      "image": "Impossible de lire la photo. Choisissez un fichier JPG ou JPEG valide.",
+      "animated": "Les images animées ne sont pas prises en charge. Choisissez une image fixe.",
+      "unsupported": "Ce navigateur ne peut pas convertir les images sur votre appareil. Essayez avec une version récente de Chrome.",
+      "protected": "{file} est protégé. Choisissez un PDF qui s’ouvre sans mot de passe ni restriction d’accès.",
+      "form": "{file} contient des champs interactifs. Choisissez un PDF sans ces champs pour éviter de perdre les données du formulaire ou les signatures.",
+      "invalid": "{file} est illisible. Vérifiez qu’il s’ouvre dans un lecteur PDF, puis sélectionnez à nouveau le fichier.",
+      "short": "Ce PDF ne contient qu’une page. Choisissez un PDF d’au moins deux pages.",
+      "interval": "Réduisez le nombre de pages par fichier.",
+      "tooLarge": "Les parties sont trop volumineuses pour un seul ZIP. Essayez un document plus petit ou augmentez le nombre de pages par fichier."
+    }
+  },
+  "invalidInterval": "Pour un PDF de {total} pages, saisissez un nombre entier de 1 à {max}.",
+  "selection": {
+    "filename": "Rapport d’exemple.pdf",
+    "opening": "Ouverture du rapport d’exemple…",
+    "failed": "Impossible d’ouvrir l’exemple. Réessayez ou choisissez votre propre PDF.",
+    "range": "Pages {start}–{end} sur {total}",
+    "label": "Page {n}",
+    "selected": { "one": "Page {pages} → 1 PDF", "other": "Pages {pages} → 1 PDF" },
+    "sample": "Essayez les pages 2 et 5 pour voir les totaux d’avril et de mai.",
+    "hint": "Choisissez jusqu’à deux pages.",
+    "fallback": "Les aperçus ne sont pas disponibles. Sélectionnez les pages par numéro.",
+    "invalidJump": "Saisissez un numéro de page entier de 1 à {total}."
+  },
+  "examples": {
+    "shape": "Format de l’image d’exemple",
+    "landscape": "Paysage",
+    "portrait": "Portrait",
+    "square": "Carré",
+    "lake": "Illustration d’un lac",
+    "valley": "Illustration d’une vallée",
+    "peaks": "Illustration de sommets montagneux",
+    "open": "Ouvrir le PDF d’exemple",
+    "order": "Exemple d’ordre des pages",
+    "earlier": "Avancer {name}",
+    "later": "Reculer {name}",
+    "expenses": "Note de frais indiquant d’abord les fournitures puis la livraison",
+    "courier": "Reçu de livraison de 34 $ US",
+    "supplies": "Reçu de fournitures de 68 $ US"
+  }
+}

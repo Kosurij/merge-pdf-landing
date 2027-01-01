@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "Datei {n} entfernen",
+    "removePDF": "PDF {n} entfernen",
+    "sample": "Mit Beispiel-PDF testen",
+    "formats": "Andere Bildformate umwandeln",
+    "perFile": "Seiten pro Datei",
+    "split": "PDF teilen",
+    "swap": "Reihenfolge tauschen",
+    "more": "3+ Dateien verbinden",
+    "merge": "PDFs zusammenfügen",
+    "combine": "PDF und JPG zusammenfügen",
+    "cancel": "Abbrechen",
+    "preview": "Umgewandelte PDF-Seite",
+    "readyZip": "Deine ZIP-Datei ist fertig",
+    "readyPDF": "Dein PDF ist fertig",
+    "downloadZip": "ZIP herunterladen",
+    "downloadPDF": "PDF herunterladen",
+    "reset": "Neu beginnen",
+    "noscript": "Aktiviere JavaScript, um Dateien auf deinem Gerät zu verarbeiten.",
+    "plans": "Tarife ansehen",
+    "previous": "Vorherige Seiten",
+    "next": "Nächste Seiten",
+    "page": "Seite",
+    "jump": "Zur Seitenzahl springen",
+    "go": "Los",
+    "choosePages": "Bis zu zwei Seiten auswählen",
+    "clear": "Auswahl aufheben",
+    "extract": "Seiten extrahieren"
+  },
+  "inputs": {
+    "merge": { "button": "PDFs auswählen", "hint": "oder zwei PDFs hierher ziehen" },
+    "secondPDF": { "button": "Zweites PDF auswählen", "hint": "oder das zweite PDF hierher ziehen" },
+    "combine": { "button": "PDF und JPG auswählen", "hint": "oder ein PDF und ein JPG hierher ziehen" },
+    "onePDF": { "button": "PDF auswählen", "hint": "oder ein PDF hierher ziehen" },
+    "oneJPG": { "button": "JPG auswählen", "hint": "oder ein JPG hierher ziehen" }
+  },
+  "merge": {
+    "label": "PDF-Dateien",
+    "limit": "Drei oder mehr Dateien in Chrome zusammenfügen",
+    "explanation": "Hier kannst du jeweils zwei PDFs zusammenfügen. Für mehr Dateien installiere Combine PDF und wähle alle Dateien in der Chrome-Seitenleiste aus.",
+    "back": "Hier nur zwei PDFs zusammenfügen",
+    "prompt": "Möchtest du mehr als zwei Dateien zusammenfügen?",
+    "offer": "Mit Combine PDF für Chrome kannst du weitere PDFs und Fotos hinzufügen und einzelne Seiten an die gewünschte Stelle ziehen."
+  },
+  "split": {
+    "label": "PDF-Datei",
+    "limit": "Arbeitest du mit mehreren PDFs?",
+    "explanation": "Hier kannst du jeweils ein PDF teilen. Um mehrere Dokumente zu bearbeiten, öffne sie in Combine PDF für Chrome und wähle „Seiten anordnen“.",
+    "back": "Hier ein einzelnes PDF teilen",
+    "prompt": "Möchtest du die Trennstellen selbst wählen?",
+    "offer": "Klicke in Combine PDF für Chrome auf die Schere zwischen zwei Seiten, um selbst festzulegen, wo dein PDF geteilt wird."
+  },
+  "extract": {
+    "label": "PDF-Datei",
+    "limit": "Brauchst du mehr Seiten oder Dateien?",
+    "explanation": "Hier kannst du bis zu zwei Seiten aus einem PDF speichern. Mit Combine PDF für Chrome kannst du Seiten aus mehreren Dateien auswählen und zusammen oder als einzelne PDFs speichern.",
+    "back": "Hier bis zu zwei Seiten auswählen",
+    "prompt": "Möchtest du mehr als zwei Seiten extrahieren?",
+    "offer": "Wähle in Combine PDF für Chrome über die Miniaturansichten Seiten aus mehreren Dokumenten aus. Speichere sie als ein PDF oder als ZIP mit einer PDF-Datei pro Seite."
+  },
+  "combine": {
+    "label": "PDF- und JPG-Dateien",
+    "limit": "Möchtest du mehr als zwei Dateien kombinieren?",
+    "explanation": "Hier kannst du ein PDF mit einem JPG verbinden. In Combine PDF für Chrome kannst du weitere Dokumente und Bilder hinzufügen und alle zusammen anordnen.",
+    "back": "Hier ein PDF und ein JPG verwenden",
+    "prompt": "Möchtest du mehrere Belege hinzufügen?",
+    "offer": "Mit Combine PDF für Chrome kannst du JPG-, PNG- und WebP-Bilder zwischen PDF-Seiten einfügen. Ziehe jeden Beleg neben die zugehörige Ausgabe."
+  },
+  "convert": {
+    "button": "{format} auswählen",
+    "hint": "oder ein {format} zum Umwandeln hierher ziehen",
+    "label": "{format}-Bild",
+    "limit": "Möchtest du mehrere Bilder in einem PDF speichern?",
+    "explanation": "Hier kannst du jeweils ein {format}-Bild umwandeln. In Combine PDF für Chrome kannst du mehrere Bilder hinzufügen und die Seiten vor dem Speichern anordnen.",
+    "back": "Hier nur ein {format} umwandeln",
+    "offer": "Füge WebP-, JPG- und PNG-Bilder in Combine PDF für Chrome hinzu und ordne sie in einem Dokument an. Jedes Bild bekommt eine eigene Seite."
+  },
+  "converterPrompts": {
+    "jpeg": "Möchtest du aus mehreren Fotos ein PDF erstellen?",
+    "png": "Möchtest du mehrere Screenshots zusammenfügen?",
+    "webp": "Brauchst du ein mehrseitiges PDF?"
+  },
+  "captions": {
+    "merge": "In der Erweiterung wird der Beleg für Büromaterial vor den Beleg für den Kurierdienst verschoben.",
+    "split": "In der Erweiterung trennt ein Schnitt nach der zweiten Seite die Berichte für April und Mai in zwei PDFs.",
+    "extract": "In der Erweiterung werden drei Miniaturansichten ausgewählt, um diese Seiten aus einem Monatsbericht zu extrahieren.",
+    "convert": "In der Erweiterung werden drei WebP-Bilder zu PDF-Seiten. Das Bild im Hochformat wird vor das quadratische Bild verschoben."
+  },
+  "formats": {
+    "merge": "Wähle zwei PDF-Dateien aus. Für Fotos nutze „PDF und JPG zusammenfügen“ oder die Chrome-Erweiterung.",
+    "split": "Wähle ein einzelnes PDF zum Teilen aus.",
+    "extract": "Wähle ein einzelnes PDF zum Extrahieren von Seiten aus.",
+    "combine": "Wähle ein PDF und ein Foto im JPG- oder JPEG-Format aus. Für zwei PDFs nutze „PDFs zusammenfügen“.",
+    "webp": "Wähle ein einzelnes WebP-Bild ohne Animation aus.",
+    "jpeg": "Wähle ein einzelnes JPG- oder JPEG-Foto aus.",
+    "png": "Wähle ein einzelnes PNG-Bild ohne Animation aus."
+  },
+  "client": {
+    "play": "Demo der Erweiterung abspielen",
+    "pause": "Demo der Erweiterung pausieren",
+    "processing": "Verarbeitung auf deinem Gerät…",
+    "reading": "Seiten werden gezählt…",
+    "failed": "Die Datei konnte nicht verarbeitet werden. Lade die Seite neu und versuche es noch einmal.",
+    "timeout": "Die Verarbeitung hat zu lange gedauert. Versuche es mit kleineren Dateien.",
+    "swapped": "Die Reihenfolge der Dateien wurde umgekehrt.",
+    "pageCount": { "one": "{n} Seite", "other": "{n} Seiten" },
+    "pdfCount": { "one": "{n} PDF", "other": "{n} PDFs" },
+    "separator": ", ",
+    "document": "Das Dokument",
+    "numbered": "PDF {n}",
+    "converterError": "Das Bild konnte nicht gelesen werden. {format}",
+    "errors": {
+      "selection": "Wähle eine Seite oder zwei verschiedene Seiten aus deinem PDF aus.",
+      "image": "Das Foto konnte nicht gelesen werden. Wähle eine gültige JPG- oder JPEG-Datei aus.",
+      "animated": "Animierte Bilder werden nicht unterstützt. Wähle ein Standbild aus.",
+      "unsupported": "Dieser Browser kann Bilder nicht auf deinem Gerät umwandeln. Versuche es mit einer aktuellen Version von Chrome.",
+      "protected": "{file} ist geschützt. Wähle ein PDF ohne Passwort oder Zugriffsbeschränkungen aus.",
+      "form": "{file} enthält interaktive Felder. Wähle ein PDF ohne solche Felder aus, damit keine Formulardaten oder Unterschriften verloren gehen.",
+      "invalid": "{file} konnte nicht gelesen werden. Prüfe, ob es sich in einem PDF-Viewer öffnen lässt, und wähle die Datei neu aus.",
+      "short": "Dieses PDF hat nur eine Seite. Wähle ein PDF mit mindestens zwei Seiten aus.",
+      "interval": "Gib weniger Seiten pro Datei an.",
+      "tooLarge": "Die Teile sind zusammen zu groß für eine ZIP-Datei. Nutze ein kleineres Dokument oder erhöhe die Seitenzahl pro Datei."
+    }
+  },
+  "invalidInterval": "Gib bei {total} Seiten eine ganze Zahl zwischen 1 und {max} ein.",
+  "selection": {
+    "filename": "Beispielbericht.pdf",
+    "opening": "Beispielbericht wird geöffnet…",
+    "failed": "Das Beispiel konnte nicht geöffnet werden. Versuche es noch einmal oder wähle dein eigenes PDF aus.",
+    "range": "Seiten {start}–{end} von {total}",
+    "label": "Seite {n}",
+    "selected": { "one": "Seite {pages} → 1 PDF", "other": "Seiten {pages} → 1 PDF" },
+    "sample": "Wähle die Seiten 2 und 5 mit den Summen für April und Mai aus.",
+    "hint": "Wähle bis zu zwei Seiten aus.",
+    "fallback": "Die Vorschau ist nicht verfügbar. Wähle die Seiten über ihre Nummer aus.",
+    "invalidJump": "Gib eine ganze Seitenzahl zwischen 1 und {total} ein."
+  },
+  "examples": {
+    "shape": "Format des Beispielbilds",
+    "landscape": "Querformat",
+    "portrait": "Hochformat",
+    "square": "Quadratisch",
+    "lake": "Illustration eines Sees",
+    "valley": "Illustration eines Tals",
+    "peaks": "Illustration von Berggipfeln",
+    "open": "Beispiel-PDF öffnen",
+    "order": "Beispiel für die Seitenreihenfolge",
+    "earlier": "{name} nach vorne verschieben",
+    "later": "{name} nach hinten verschieben",
+    "expenses": "Bericht mit den Kosten für Büromaterial vor den Lieferkosten",
+    "courier": "Kurierbeleg über 34 US-Dollar",
+    "supplies": "Beleg für Büromaterial über 68 US-Dollar"
+  }
+}

@@ -1,19 +1,25 @@
 ---
 import { files } from '../../data/examples'
+import { localeFromPath } from '../../i18n/locale'
+import { pickerStrings } from '../../i18n/picker'
+import { fill } from '../../i18n/pickerText'
+const locale = localeFromPath(Astro.url.pathname)
+const { examples } = pickerStrings[locale]
+const keys = ['expenses', 'courier', 'supplies'] as const
 ---
-<ol aria-label="Sample page order" id="order">
-  {files.map(({ thumb, name, alt }, i) => (
+<ol aria-label={examples.order} id="order">
+  {files.map(({ thumb, name }, i) => (
     <li data-name={name}>
-      <img loading="lazy" decoding="async" src={thumb.src} width={thumb.width} height={thumb.height} alt={alt} />
+      <img loading="lazy" decoding="async" src={locale === 'en' ? thumb.src : `/examples/${locale}/${keys[i]}.webp`} width={thumb.width} height={thumb.height} alt={examples[keys[i]]} />
       <b>{name}</b>
       <div>
-        <button type="button" aria-label={'Move ' + name + ' earlier'} disabled={!i}>←</button>
-        <button type="button" aria-label={'Move ' + name + ' later'} disabled={i === files.length - 1}>→</button>
+        <button type="button" aria-label={fill(examples.earlier, { name })} disabled={!i}>←</button>
+        <button type="button" aria-label={fill(examples.later, { name })} disabled={i === files.length - 1}>→</button>
       </div>
     </li>
   ))}
 </ol>
-<p id="order-result" role="status">Expenses.pdf → Courier.jpg → Supplies.jpg</p>
+<p id="order-result" role="status">{files.map(file => file.name).join(' → ')}</p>
 <script>
   const list = document.querySelector<HTMLOListElement>('#order')
   list?.addEventListener('click', event => {

@@ -1,14 +1,19 @@
+---
+import { localeFromPath } from '../../i18n/locale'
+import { pickerStrings } from '../../i18n/picker'
+const { ui } = pickerStrings[localeFromPath(Astro.url.pathname)]
+---
 <div id="page-actions" hidden>
   <div class="bar">
-    <button id="previous-pages" type="button" aria-label="Previous pages">←</button>
+    <button id="previous-pages" type="button" aria-label={ui.previous}>←</button>
     <span id="page-range" aria-live="polite"></span>
-    <button id="next-pages" type="button" aria-label="Next pages">→</button>
+    <button id="next-pages" type="button" aria-label={ui.next}>→</button>
     <div id="jump">
-      <input id="page-number" type="number" inputmode="numeric" min="1" step="1" required placeholder="Page" aria-label="Go to page number"/>
-      <button type="button" id="jump-to">Go</button>
+      <input id="page-number" type="number" inputmode="numeric" min="1" step="1" required placeholder={ui.page} aria-label={ui.jump}/>
+      <button type="button" id="jump-to">{ui.go}</button>
     </div>
   </div>
-  <div id="page-options" role="group" aria-label="Select up to two pages">
+  <div id="page-options" role="group" aria-label={ui.choosePages}>
     {Array.from({ length: 8 }, () => (
       <button type="button" hidden aria-pressed="false">
         <span class="sheet" aria-hidden="true"></span>
@@ -23,9 +28,9 @@
   <p id="preview-status" role="status"></p>
   <div class="bar picked">
     <span id="selected-pages" role="status"></span>
-    <button type="button" id="clear-pages" hidden>Clear</button>
+    <button type="button" id="clear-pages" hidden>{ui.clear}</button>
   </div>
-  <button type="button" id="extract-pages" disabled>Extract pages</button>
+  <button type="button" id="extract-pages" disabled>{ui.extract}</button>
 </div>
 <style>
 [hidden] { display: none !important; }
@@ -54,7 +59,7 @@ input { width: 92px; padding: 7px 10px; font: inherit; }
 #page-options button[aria-pressed=true], #extract-pages { background: var(--color-button); color: white; border-color: transparent; }
 #page-options button[aria-pressed=true]:hover, #extract-pages:enabled:hover { background: var(--color-button-hover); }
 .picked { min-height: 38px; margin: 8px auto 12px; }
-#extract-pages { padding: 13px 28px; min-height: 56px; font-size: 17px; letter-spacing: -.02em; border-radius: 12px; box-shadow: var(--shadow-md); }
+#extract-pages { max-width: 100%; padding: 13px 28px; min-height: 56px; font-size: 17px; letter-spacing: -.02em; border-radius: 12px; box-shadow: var(--shadow-md); }
 @media (max-width: 690px) {
   #page-options { max-width: 370px; }
   #page-options button { flex-basis: calc((100% - 30px) / 4); }

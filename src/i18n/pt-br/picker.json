@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "Remover o arquivo {n}",
+    "removePDF": "Remover o PDF {n}",
+    "sample": "Testar com um PDF de exemplo",
+    "formats": "Converter outros formatos de imagem",
+    "perFile": "Páginas por arquivo",
+    "split": "Dividir PDF",
+    "swap": "Inverter ordem",
+    "more": "Unir 3 ou mais arquivos",
+    "merge": "Unir PDFs",
+    "combine": "Unir PDF e JPG",
+    "cancel": "Cancelar",
+    "preview": "Página convertida em PDF",
+    "readyZip": "Seu ZIP está pronto",
+    "readyPDF": "Seu PDF está pronto",
+    "downloadZip": "Baixar ZIP",
+    "downloadPDF": "Baixar PDF",
+    "reset": "Recomeçar",
+    "noscript": "Ative o JavaScript para processar os arquivos no seu dispositivo.",
+    "plans": "Ver planos",
+    "previous": "Páginas anteriores",
+    "next": "Próximas páginas",
+    "page": "Página",
+    "jump": "Ir para o número da página",
+    "go": "Ir",
+    "choosePages": "Selecione até duas páginas",
+    "clear": "Limpar seleção",
+    "extract": "Extrair páginas"
+  },
+  "inputs": {
+    "merge": { "button": "Escolher arquivos PDF", "hint": "ou arraste dois PDFs para cá" },
+    "secondPDF": { "button": "Escolher o segundo PDF", "hint": "ou arraste o segundo PDF para cá" },
+    "combine": { "button": "Escolher PDF e JPG", "hint": "ou arraste um PDF e um JPG para cá" },
+    "onePDF": { "button": "Escolher um PDF", "hint": "ou arraste um PDF para cá" },
+    "oneJPG": { "button": "Escolher um JPG", "hint": "ou arraste um JPG para cá" }
+  },
+  "merge": {
+    "label": "Arquivos PDF",
+    "limit": "Una 3 ou mais arquivos no Chrome",
+    "explanation": "Aqui você pode unir dois PDFs por vez. Para unir mais arquivos, instale o Combine PDF e selecione todos eles no painel lateral do Chrome.",
+    "back": "Unir só dois PDFs aqui",
+    "prompt": "Precisa juntar mais de dois arquivos?",
+    "offer": "Com o Combine PDF para Chrome, você pode unir mais PDFs, adicionar fotos e arrastar cada página para o lugar certo."
+  },
+  "split": {
+    "label": "Arquivo PDF",
+    "limit": "Está trabalhando com vários PDFs?",
+    "explanation": "Aqui você pode dividir um PDF por vez. Para trabalhar com vários documentos, abra os arquivos no Combine PDF para Chrome e escolha “Organizar páginas”.",
+    "back": "Dividir um PDF aqui",
+    "prompt": "Quer escolher onde dividir o PDF?",
+    "offer": "No Combine PDF para Chrome, clique na tesoura entre as páginas para marcar cada ponto de corte."
+  },
+  "extract": {
+    "label": "Arquivo PDF",
+    "limit": "Precisa de mais páginas ou arquivos?",
+    "explanation": "Aqui você pode salvar até duas páginas de um PDF. No Combine PDF para Chrome, você pode selecionar páginas de vários arquivos e salvá-las juntas ou em PDFs separados.",
+    "back": "Escolher até duas páginas aqui",
+    "prompt": "Quer extrair mais de duas páginas?",
+    "offer": "No Combine PDF para Chrome, escolha as páginas de vários documentos pelas miniaturas. Salve tudo em um PDF ou baixe um ZIP com um PDF por página."
+  },
+  "combine": {
+    "label": "Arquivos PDF e JPG",
+    "limit": "Quer juntar mais de dois arquivos?",
+    "explanation": "Aqui você pode juntar um PDF e um JPG. No Combine PDF para Chrome, adicione mais documentos e fotos e organize tudo de uma vez.",
+    "back": "Usar um PDF e um JPG aqui",
+    "prompt": "Vai incluir vários recibos?",
+    "offer": "Com o Combine PDF para Chrome, insira fotos em JPG, PNG ou WebP entre as páginas do PDF. Arraste cada recibo para perto da despesa correspondente."
+  },
+  "convert": {
+    "button": "Escolher um {format}",
+    "hint": "ou arraste um arquivo {format} para cá",
+    "label": "Imagem {format}",
+    "limit": "Quer juntar várias imagens em um PDF?",
+    "explanation": "Aqui você pode converter um {format} por vez. No Combine PDF para Chrome, adicione várias imagens e organize as páginas antes de salvar.",
+    "back": "Converter um {format} aqui",
+    "offer": "Adicione imagens WebP, JPG e PNG ao Combine PDF para Chrome e organize todas em um documento. Cada imagem ocupa uma página."
+  },
+  "converterPrompts": {
+    "jpeg": "Quer criar um PDF com várias fotos?",
+    "png": "Quer juntar várias capturas de tela?",
+    "webp": "Precisa de um PDF com várias páginas?"
+  },
+  "captions": {
+    "merge": "Na extensão, o recibo de materiais passa para antes do recibo de entrega.",
+    "split": "Na extensão, um corte após a segunda página separa os relatórios de abril e maio em dois PDFs.",
+    "extract": "Na extensão, três miniaturas são selecionadas para extrair as páginas de um relatório mensal.",
+    "convert": "Na extensão, três imagens WebP viram páginas de um PDF. A imagem vertical passa para antes da quadrada."
+  },
+  "formats": {
+    "merge": "Escolha dois arquivos PDF. Para incluir fotos, use “Unir PDF e JPG” ou a extensão do Chrome.",
+    "split": "Escolha um PDF para dividir.",
+    "extract": "Escolha um PDF para extrair as páginas.",
+    "combine": "Escolha um PDF e uma foto JPG ou JPEG. Para juntar dois PDFs, use “Unir PDFs”.",
+    "webp": "Escolha uma única imagem WebP sem animação.",
+    "jpeg": "Escolha uma única foto JPG ou JPEG.",
+    "png": "Escolha uma única imagem PNG sem animação."
+  },
+  "client": {
+    "play": "Reproduzir a demonstração da extensão",
+    "pause": "Pausar a demonstração da extensão",
+    "processing": "Processando no seu dispositivo…",
+    "reading": "Contando páginas…",
+    "failed": "Não foi possível processar o arquivo. Recarregue a página e tente de novo.",
+    "timeout": "O processamento demorou demais. Tente usar arquivos menores.",
+    "swapped": "A ordem dos arquivos foi invertida.",
+    "pageCount": { "one": "{n} página", "other": "{n} páginas" },
+    "pdfCount": { "one": "{n} PDF", "other": "{n} PDFs" },
+    "separator": ", ",
+    "document": "O documento",
+    "numbered": "O PDF {n}",
+    "converterError": "Não foi possível ler a imagem. {format}",
+    "errors": {
+      "selection": "Escolha uma página ou duas páginas diferentes do seu PDF.",
+      "image": "Não foi possível ler a foto. Escolha um arquivo JPG ou JPEG válido.",
+      "animated": "Imagens animadas não são aceitas. Escolha uma imagem estática.",
+      "unsupported": "Este navegador não consegue converter imagens no seu dispositivo. Tente usar uma versão recente do Chrome.",
+      "protected": "{file} está protegido. Escolha um PDF que abra sem senha nem restrições de acesso.",
+      "form": "{file} contém campos interativos. Escolha um PDF sem esses campos para evitar a perda de dados do formulário ou de assinaturas.",
+      "invalid": "{file} não pôde ser lido. Confira se ele abre em um leitor de PDF e selecione o arquivo de novo.",
+      "short": "Este PDF só tem uma página. Escolha um PDF com pelo menos duas páginas.",
+      "interval": "Diminua o número de páginas por arquivo.",
+      "tooLarge": "As partes são grandes demais para um único ZIP. Tente usar um documento menor ou aumente o número de páginas por arquivo."
+    }
+  },
+  "invalidInterval": "Para um PDF de {total} páginas, digite um número inteiro de 1 a {max}.",
+  "selection": {
+    "filename": "Relatório de exemplo.pdf",
+    "opening": "Abrindo o relatório de exemplo…",
+    "failed": "Não foi possível abrir o exemplo. Tente de novo ou escolha seu próprio PDF.",
+    "range": "Páginas {start}–{end} de {total}",
+    "label": "Página {n}",
+    "selected": { "one": "Página {pages} → 1 PDF", "other": "Páginas {pages} → 1 PDF" },
+    "sample": "Experimente selecionar as páginas 2 e 5 com os totais de abril e maio.",
+    "hint": "Escolha até duas páginas.",
+    "fallback": "As miniaturas não estão disponíveis. Escolha as páginas pelo número.",
+    "invalidJump": "Digite um número de página inteiro de 1 a {total}."
+  },
+  "examples": {
+    "shape": "Formato da imagem de exemplo",
+    "landscape": "Paisagem",
+    "portrait": "Retrato",
+    "square": "Quadrada",
+    "lake": "Ilustração de um lago",
+    "valley": "Ilustração de um vale",
+    "peaks": "Ilustração de picos de montanhas",
+    "open": "Abrir PDF de exemplo",
+    "order": "Exemplo de ordem das páginas",
+    "earlier": "Mover {name} para a posição anterior",
+    "later": "Mover {name} para a posição seguinte",
+    "expenses": "Relatório com a despesa de materiais antes da despesa de entrega",
+    "courier": "Recibo de entrega de US$ 34",
+    "supplies": "Recibo de materiais de US$ 68"
+  }
+}

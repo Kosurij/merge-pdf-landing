@@ -1,17 +1,22 @@
 ---
 import { scenes } from '../../data/examples'
+import { localeFromPath } from '../../i18n/locale'
+import { pickerStrings } from '../../i18n/picker'
+const { examples } = pickerStrings[localeFromPath(Astro.url.pathname)]
+const labels = [examples.landscape, examples.portrait, examples.square]
+const descriptions = [examples.lake, examples.valley, examples.peaks]
 ---
 <div id="convert">
-  <div class="options" role="group" aria-label="Sample image shape">
-    {scenes.map(({ label }, i) => <button type="button" aria-pressed={i === 0}>{label}</button>)}
+  <div class="options" role="group" aria-label={examples.shape}>
+    {labels.map((label, i) => <button type="button" aria-pressed={i === 0}>{label}</button>)}
   </div>
   <div aria-live="polite">
     {scenes.map(({ image, name, pdf }, i) => (
       <figure hidden={i !== 0}>
-        <div><img loading="lazy" decoding="async" src={image.src} width={image.width} height={image.height} alt={name + ' illustration'} /></div>
+        <div><img loading="lazy" decoding="async" src={image.src} width={image.width} height={image.height} alt={descriptions[i]} /></div>
         <figcaption>
           <span>{name}.webp · {image.width} × {image.height} px</span>
-          <a href={pdf} target="_blank" rel="noopener">Open sample PDF <span aria-hidden="true">↗</span></a>
+          <a href={pdf} target="_blank" rel="noopener">{examples.open} <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
     ))}
@@ -31,7 +36,7 @@ import { scenes } from '../../data/examples'
   }
 </script>
 <style>
-.options { display: inline-flex; padding: 4px; background: var(--color-background); border: 1px solid var(--color-border); border-radius: 13px; }
+.options { display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 100%; padding: 4px; background: var(--color-background); border: 1px solid var(--color-border); border-radius: 13px; }
 button { padding: 9px clamp(6px, 1.5vw, 20px); border-radius: 10px; font-size: clamp(13px, 2vw, 16px); font-weight: 600; }
 button[aria-pressed=true] { color: white; background: var(--color-button); }
 button[aria-pressed=false]:hover { background: var(--color-tint); }

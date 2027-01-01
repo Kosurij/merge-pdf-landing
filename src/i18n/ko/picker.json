@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "목록에서 {n}번 파일 빼기",
+    "removePDF": "목록에서 {n}번 PDF 빼기",
+    "sample": "예시 PDF로 연습하기",
+    "formats": "다른 형식의 이미지 변환",
+    "perFile": "파일당 페이지 수",
+    "split": "PDF 분할",
+    "swap": "순서 바꾸기",
+    "more": "파일 3개 이상 합치기",
+    "merge": "PDF 합치기",
+    "combine": "PDF와 JPG 합치기",
+    "cancel": "취소",
+    "preview": "PDF로 변환한 페이지",
+    "readyZip": "ZIP 파일이 준비됐습니다",
+    "readyPDF": "PDF가 준비됐습니다",
+    "downloadZip": "ZIP 다운로드",
+    "downloadPDF": "PDF 다운로드",
+    "reset": "다시 시작",
+    "noscript": "내 기기에서 파일을 처리하려면 자바스크립트를 켜세요.",
+    "plans": "요금제 보기",
+    "previous": "이전 페이지 보기",
+    "next": "다음 페이지 보기",
+    "page": "페이지",
+    "jump": "페이지 번호로 이동",
+    "go": "이동",
+    "choosePages": "최대 두 페이지 선택",
+    "clear": "선택 해제",
+    "extract": "페이지 추출"
+  },
+  "inputs": {
+    "merge": { "button": "PDF 파일 선택", "hint": "또는 PDF 파일 2개를 여기로 끌어다 놓으세요" },
+    "secondPDF": { "button": "두 번째 PDF 선택", "hint": "또는 두 번째 PDF를 여기로 끌어다 놓으세요" },
+    "combine": { "button": "PDF와 JPG 선택", "hint": "또는 PDF와 JPG를 하나씩 여기로 끌어다 놓으세요" },
+    "onePDF": { "button": "PDF 선택", "hint": "또는 PDF 파일 1개를 여기로 끌어다 놓으세요" },
+    "oneJPG": { "button": "JPG 선택", "hint": "또는 JPG 파일 1개를 여기로 끌어다 놓으세요" }
+  },
+  "merge": {
+    "label": "PDF 파일",
+    "limit": "Chrome에서 파일 3개 이상 합치기",
+    "explanation": "여기서는 한 번에 PDF 2개를 합칠 수 있습니다. 더 많은 파일을 합치려면 Combine PDF를 설치한 뒤 Chrome 사이드 패널에서 파일을 모두 선택하세요.",
+    "back": "여기서 PDF 2개만 합치기",
+    "prompt": "파일을 3개 이상 합치고 싶으세요?",
+    "offer": "Chrome용 Combine PDF에서는 PDF를 여러 개 합치고 사진도 추가할 수 있습니다. 각 페이지를 원하는 위치로 끌어 놓으세요."
+  },
+  "split": {
+    "label": "PDF 파일",
+    "limit": "여러 PDF를 한꺼번에 편집하고 싶으세요?",
+    "explanation": "여기서는 한 번에 PDF 1개를 나눌 수 있습니다. 여러 문서로 작업하려면 Chrome용 Combine PDF에서 파일을 열고 ‘페이지 정리’를 선택하세요.",
+    "back": "여기서 PDF 1개만 나누기",
+    "prompt": "구간마다 페이지 수가 다른가요?",
+    "offer": "Chrome용 Combine PDF에서 원하는 페이지 사이의 가위 아이콘을 눌러 PDF를 나눌 위치를 지정하세요."
+  },
+  "extract": {
+    "label": "PDF 파일",
+    "limit": "더 많은 페이지나 파일이 필요한가요?",
+    "explanation": "여기서는 PDF 1개에서 최대 두 페이지를 저장할 수 있습니다. Chrome용 Combine PDF에서는 여러 파일에서 페이지를 골라 하나로 합치거나 개별 PDF로 저장할 수 있습니다.",
+    "back": "여기서 최대 두 페이지 선택",
+    "prompt": "세 페이지 이상 추출하고 싶으세요?",
+    "offer": "Chrome용 Combine PDF에서 여러 문서의 미리 보기를 보고 페이지를 고르세요. 하나의 PDF로 저장하거나 페이지별 PDF를 ZIP 파일로 받을 수 있습니다."
+  },
+  "combine": {
+    "label": "PDF 및 JPG 파일",
+    "limit": "파일을 3개 이상 합치고 싶으세요?",
+    "explanation": "여기서는 PDF 1개와 JPG 1장를 합칠 수 있습니다. Chrome용 Combine PDF에서 문서와 사진을 더 추가하고 한꺼번에 순서를 정하세요.",
+    "back": "여기서 PDF와 JPG 하나씩 합치기",
+    "prompt": "영수증을 여러 장 추가하시나요?",
+    "offer": "Chrome용 Combine PDF에서는 PDF 페이지 사이에 JPG, PNG, WebP 사진을 넣을 수 있습니다. 각 영수증을 해당 지출 내역 옆으로 드래그하세요."
+  },
+  "convert": {
+    "button": "{format} 선택",
+    "hint": "또는 변환할 {format} 파일 1개를 여기로 끌어다 놓으세요",
+    "label": "{format} 이미지",
+    "limit": "여러 이미지를 하나의 PDF로 만들고 싶으세요?",
+    "explanation": "여기서는 한 번에 {format} 이미지 1장를 변환할 수 있습니다. Chrome용 Combine PDF에서는 여러 이미지를 추가하고 페이지 순서를 정한 뒤 저장할 수 있습니다.",
+    "back": "여기서 {format} 1장만 변환하기",
+    "offer": "Chrome용 Combine PDF에 WebP, JPG, PNG 이미지를 추가하고 원하는 순서로 정리하세요. 이미지 한 장이 PDF 한 페이지가 됩니다."
+  },
+  "converterPrompts": {
+    "jpeg": "여러 사진을 하나의 PDF로 만들고 싶으세요?",
+    "png": "스크린샷 여러 장을 합치고 싶으세요?",
+    "webp": "여러 페이지로 된 PDF가 필요한가요?"
+  },
+  "captions": {
+    "merge": "확장 프로그램에서 사무용품 영수증을 배송비 영수증 앞으로 옮깁니다.",
+    "split": "확장 프로그램에서 두 번째 페이지 뒤를 잘라 4월과 5월 보고서를 별도의 PDF로 저장합니다.",
+    "extract": "확장 프로그램에서 월간 보고서에서 미리 보기 3개를 선택해 해당 페이지를 추출합니다.",
+    "convert": "확장 프로그램에서 WebP 이미지 3개를 PDF 페이지로 변환하고 세로 이미지를 정사각형 이미지 앞으로 옮깁니다."
+  },
+  "formats": {
+    "merge": "PDF 파일 2개를 선택하세요. 사진도 추가하려면 ‘PDF와 JPG 합치기’ 또는 Chrome 확장 프로그램을 사용하세요.",
+    "split": "나눌 PDF 파일 1개를 선택하세요.",
+    "extract": "페이지를 추출할 PDF 파일 1개를 선택하세요.",
+    "combine": "PDF 1개와 JPG 또는 JPEG 사진 1장을 선택하세요. PDF 2개를 합치려면 ‘PDF 합치기’를 사용하세요.",
+    "webp": "움직이지 않는 WebP 이미지 1장를 선택하세요.",
+    "jpeg": "JPG 또는 JPEG 사진 1장을 선택하세요.",
+    "png": "움직이지 않는 PNG 이미지 1장를 선택하세요."
+  },
+  "client": {
+    "play": "확장 프로그램 데모 재생",
+    "pause": "확장 프로그램 데모 일시 정지",
+    "processing": "내 기기에서 처리 중…",
+    "reading": "페이지 수 확인 중…",
+    "failed": "파일을 처리하지 못했습니다. 페이지를 새로고침한 뒤 다시 시도하세요.",
+    "timeout": "처리 시간이 너무 오래 걸립니다. 더 작은 파일로 시도하세요.",
+    "swapped": "파일 순서를 바꿨습니다.",
+    "pageCount": { "one": "{n}페이지", "other": "{n}페이지" },
+    "pdfCount": { "one": "PDF {n}개", "other": "PDF {n}개" },
+    "separator": ", ",
+    "document": "이 PDF",
+    "numbered": "{n}번 PDF",
+    "converterError": "이미지를 읽지 못했습니다. {format}",
+    "errors": {
+      "selection": "PDF에서 한 페이지 또는 서로 다른 두 페이지를 선택하세요.",
+      "image": "사진을 읽지 못했습니다. 정상적으로 열리는 JPG 또는 JPEG 파일을 선택하세요.",
+      "animated": "움직이는 이미지는 지원하지 않습니다. 정지 이미지를 선택하세요.",
+      "unsupported": "이 브라우저는 기기 내 이미지 변환을 지원하지 않습니다. 최신 버전의 Chrome에서 시도하세요.",
+      "protected": "{file}는 보호되어 있습니다. 비밀번호나 접근 제한 없이 열리는 PDF를 선택하세요.",
+      "form": "{file}에 입력란이 있습니다. 입력 내용이나 서명이 사라지지 않도록 양식이 없는 PDF를 선택하세요.",
+      "invalid": "{file}를 읽지 못했습니다. PDF 뷰어에서 열리는지 확인한 뒤 파일을 다시 선택하세요.",
+      "short": "이 PDF는 한 페이지뿐입니다. 두 페이지 이상인 PDF를 선택하세요.",
+      "interval": "파일당 페이지 수를 줄이세요.",
+      "tooLarge": "나눈 파일이 너무 커서 ZIP 하나에 담을 수 없습니다. 더 작은 문서를 선택하거나 파일당 페이지 수를 늘리세요."
+    }
+  },
+  "invalidInterval": "총 {total}페이지입니다. 1부터 {max} 사이의 정수를 입력하세요.",
+  "selection": {
+    "filename": "예시 보고서.pdf",
+    "opening": "예시 보고서 불러오는 중…",
+    "failed": "예시 보고서를 열지 못했습니다. 다시 시도하거나 직접 PDF를 선택하세요.",
+    "range": "전체 {total}페이지 중 {start}~{end}페이지",
+    "label": "{n}페이지",
+    "selected": { "one": "{pages}페이지 → PDF 1개", "other": "{pages}페이지 → PDF 1개" },
+    "sample": "4월과 5월 합계가 있는 2페이지와 5페이지를 선택해 보세요.",
+    "hint": "최대 두 페이지를 선택하세요.",
+    "fallback": "미리보기를 표시할 수 없습니다. 페이지 번호로 선택하세요.",
+    "invalidJump": "1부터 {total} 사이의 정수로 페이지 번호를 입력하세요."
+  },
+  "examples": {
+    "shape": "예시 이미지 비율",
+    "landscape": "가로형",
+    "portrait": "세로형",
+    "square": "정사각형",
+    "lake": "호수 그림",
+    "valley": "계곡 그림",
+    "peaks": "산봉우리 그림",
+    "open": "예시 PDF 열기",
+    "order": "페이지 순서 예시",
+    "earlier": "{name} 앞으로 옮기기",
+    "later": "{name} 뒤로 옮기기",
+    "expenses": "사무용품비와 배송비가 차례로 적힌 지출 보고서",
+    "courier": "배송비 34달러 영수증",
+    "supplies": "사무용품비 68달러 영수증"
+  }
+}

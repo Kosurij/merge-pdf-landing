@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "Remove file {n}",
+    "removePDF": "Remove PDF {n}",
+    "sample": "Try a sample PDF",
+    "formats": "Convert other image formats",
+    "perFile": "Pages per file",
+    "split": "Split PDF",
+    "swap": "Swap order",
+    "more": "Merge 3+ files",
+    "merge": "Merge PDFs",
+    "combine": "Combine PDF and JPG",
+    "cancel": "Cancel",
+    "preview": "Converted page",
+    "readyZip": "Your ZIP is ready",
+    "readyPDF": "Your PDF is ready",
+    "downloadZip": "Download ZIP",
+    "downloadPDF": "Download PDF",
+    "reset": "Start over",
+    "noscript": "Turn on JavaScript to process files on your device.",
+    "plans": "See plans",
+    "previous": "Previous pages",
+    "next": "Next pages",
+    "page": "Page",
+    "jump": "Go to page number",
+    "go": "Go",
+    "choosePages": "Select up to two pages",
+    "clear": "Clear",
+    "extract": "Extract pages"
+  },
+  "inputs": {
+    "merge": { "button": "Choose PDF files", "hint": "or drop two PDFs here" },
+    "secondPDF": { "button": "Choose second PDF", "hint": "or drop your second PDF here" },
+    "combine": { "button": "Choose PDF and JPG", "hint": "or drop one PDF and one JPG here" },
+    "onePDF": { "button": "Choose a PDF", "hint": "or drop one PDF here" },
+    "oneJPG": { "button": "Choose a JPG", "hint": "or drop one JPG here" }
+  },
+  "merge": {
+    "label": "PDF files",
+    "limit": "Combine 3+ files in Chrome",
+    "explanation": "This page merges two PDFs at a time. For more files, install Combine PDF and select the whole set in the Chrome side panel.",
+    "back": "Use just two PDFs here",
+    "prompt": "Need more than two files?",
+    "offer": "Merge more PDFs, add photos and drag individual pages into order with Combine PDF for Chrome."
+  },
+  "split": {
+    "label": "PDF file",
+    "limit": "Working with multiple PDFs?",
+    "explanation": "This page splits one PDF at a time. To work across several documents, open them in Combine PDF for Chrome and choose Organize Pages.",
+    "back": "Use one PDF here",
+    "prompt": "Need different page ranges?",
+    "offer": "Mark custom breaks between pages with the scissors in Combine PDF for Chrome."
+  },
+  "extract": {
+    "label": "PDF file",
+    "limit": "Need more pages or files?",
+    "explanation": "Here you can save up to two pages from one PDF. In Combine PDF for Chrome, select pages from multiple files and save them together or as separate PDFs.",
+    "back": "Choose up to two pages here",
+    "prompt": "Want to extract more than two pages?",
+    "offer": "Pick pages by thumbnail across several documents in Combine PDF for Chrome. Save one PDF or a ZIP of separate pages."
+  },
+  "combine": {
+    "label": "PDF and JPG files",
+    "limit": "Combining more than two files?",
+    "explanation": "This tool takes one PDF and one JPG. Add more documents and pictures in Combine PDF for Chrome to arrange the whole set in one go.",
+    "back": "Use one PDF and one JPG here",
+    "prompt": "Adding several receipts?",
+    "offer": "Use Combine PDF for Chrome to insert JPG, PNG or WebP photos between PDF pages. Drag each receipt next to its expense."
+  },
+  "convert": {
+    "button": "Choose a {format}",
+    "hint": "or drop one {format} here to convert it",
+    "label": "{format} image",
+    "limit": "Want several images in one PDF?",
+    "explanation": "This page converts one {format} at a time. In Combine PDF for Chrome, add multiple pictures and arrange the pages before saving.",
+    "back": "Convert one {format} here",
+    "offer": "Add WebP, JPG and PNG images to Combine PDF for Chrome and arrange them in one document. Each image gets its own page."
+  },
+  "converterPrompts": {
+    "jpeg": "Making a PDF from several photos?",
+    "png": "Combining several screenshots?",
+    "webp": "Need a multi-page PDF?"
+  },
+  "captions": {
+    "merge": "In the extension, the supplies receipt moves ahead of the courier receipt.",
+    "split": "In the extension, a cut after page two separates April and May into two PDFs.",
+    "extract": "In the extension, three page thumbnails are selected for extraction from a monthly report.",
+    "convert": "In the extension, three WebP images become PDF pages. The portrait moves before the square image."
+  },
+  "formats": {
+    "merge": "Choose two PDF files. For photos, use Combine PDF and JPG or the Chrome extension.",
+    "split": "Choose one PDF to split.",
+    "extract": "Choose one PDF to extract pages from.",
+    "combine": "Choose one PDF and one JPG or JPEG photo. For two PDFs, use Merge PDF.",
+    "webp": "Choose one still WebP image.",
+    "jpeg": "Choose one JPG or JPEG photo.",
+    "png": "Choose one still PNG image."
+  },
+  "client": {
+    "play": "Play extension demo",
+    "pause": "Pause extension demo",
+    "processing": "Processing on your device…",
+    "reading": "Reading page count…",
+    "failed": "Could not process this file. Reload the page and try again.",
+    "timeout": "Processing took too long. Try smaller files.",
+    "swapped": "File order reversed.",
+    "pageCount": { "one": "{n} page", "other": "{n} pages" },
+    "pdfCount": { "one": "{n} PDF", "other": "{n} PDFs" },
+    "separator": ", ",
+    "document": "The document",
+    "numbered": "PDF {n}",
+    "converterError": "Could not read this image. {format}",
+    "errors": {
+      "selection": "Choose one or two different pages from your PDF.",
+      "image": "Could not read this photo. Choose a valid JPG or JPEG.",
+      "animated": "Animated images are not supported. Choose a still image.",
+      "unsupported": "This browser cannot convert images locally. Try a recent version of Chrome.",
+      "protected": "{file} is protected. Choose a PDF that opens without a password or access restrictions.",
+      "form": "{file} contains interactive fields. Choose a regular PDF to avoid losing form data or signatures.",
+      "invalid": "{file} could not be read. Check that it opens in a PDF viewer, then replace it.",
+      "short": "This PDF has only one page. Choose a PDF with at least two pages.",
+      "interval": "Choose a smaller number of pages per file.",
+      "tooLarge": "The parts are too large for one ZIP. Try a smaller document or a larger interval."
+    }
+  },
+  "invalidInterval": "For {total} pages, enter a whole number from 1 to {max}.",
+  "selection": {
+    "filename": "Sample report.pdf",
+    "opening": "Opening sample report…",
+    "failed": "The sample could not be opened. Try again or choose your own PDF.",
+    "range": "Pages {start}–{end} of {total}",
+    "label": "Page {n}",
+    "selected": { "one": "Page {pages} → 1 PDF", "other": "Pages {pages} → 1 PDF" },
+    "sample": "Try pages 2 and 5 for the April and May totals.",
+    "hint": "Choose up to two pages.",
+    "fallback": "Previews are unavailable. Select pages by number.",
+    "invalidJump": "Enter a whole page number from 1 to {total}."
+  },
+  "examples": {
+    "shape": "Sample image shape",
+    "landscape": "Landscape",
+    "portrait": "Portrait",
+    "square": "Square",
+    "lake": "Lake illustration",
+    "valley": "Valley illustration",
+    "peaks": "Peaks illustration",
+    "open": "Open sample PDF",
+    "order": "Sample page order",
+    "earlier": "Move {name} earlier",
+    "later": "Move {name} later",
+    "expenses": "Report listing supplies first and delivery second",
+    "courier": "Delivery receipt for $34",
+    "supplies": "Supplies receipt for $68"
+  }
+}

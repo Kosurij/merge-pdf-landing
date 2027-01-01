@@ -39,11 +39,9 @@ export function validTypes(mode: Mode, files: File[]) {
 }
 
 export function nextInput(mode: 'combine' | 'merge', first?: File) {
-  if (mode === 'merge') return first
-    ? { accept: pdf, button: 'Choose second PDF', hint: 'or drop your second PDF here' }
-    : { accept: pdf, button: 'Choose PDF files', hint: 'or drop two PDFs here' }
-  if (!first) return { accept: fileRules.combine.accept, button: 'Choose PDF and JPG', hint: 'or drop one PDF and one JPG here' }
+  if (!first) return { accept: fileRules[mode].accept, key: mode } as const
+  if (mode === 'merge') return { accept: pdf, key: 'secondPDF' } as const
   return kind(first) === 'pdf'
-    ? { accept: jpeg, button: 'Choose a JPG', hint: 'or drop one JPG here' }
-    : { accept: pdf, button: 'Choose a PDF', hint: 'or drop one PDF here' }
+    ? { accept: jpeg, key: 'oneJPG' } as const
+    : { accept: pdf, key: 'onePDF' } as const
 }

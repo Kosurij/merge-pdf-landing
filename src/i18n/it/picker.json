@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "Rimuovi il file {n}",
+    "removePDF": "Rimuovi il PDF {n}",
+    "sample": "Prova con un PDF di esempio",
+    "formats": "Converti altri formati di immagine",
+    "perFile": "Pagine per file",
+    "split": "Dividi PDF",
+    "swap": "Inverti ordine",
+    "more": "Unisci 3 o più file",
+    "merge": "Unisci PDF",
+    "combine": "Unisci PDF e JPG",
+    "cancel": "Annulla",
+    "preview": "Pagina convertita in PDF",
+    "readyZip": "Il tuo ZIP è pronto",
+    "readyPDF": "Il tuo PDF è pronto",
+    "downloadZip": "Scarica ZIP",
+    "downloadPDF": "Scarica PDF",
+    "reset": "Ricomincia",
+    "noscript": "Attiva JavaScript per elaborare i file sul tuo dispositivo.",
+    "plans": "Vedi i piani",
+    "previous": "Pagine precedenti",
+    "next": "Pagine successive",
+    "page": "Pagina",
+    "jump": "Vai al numero di pagina",
+    "go": "Vai",
+    "choosePages": "Seleziona fino a due pagine",
+    "clear": "Deseleziona",
+    "extract": "Estrai pagine"
+  },
+  "inputs": {
+    "merge": { "button": "Scegli i file PDF", "hint": "oppure trascina qui due PDF" },
+    "secondPDF": { "button": "Scegli il secondo PDF", "hint": "oppure trascina qui il secondo PDF" },
+    "combine": { "button": "Scegli PDF e JPG", "hint": "oppure trascina qui un PDF e un JPG" },
+    "onePDF": { "button": "Scegli un PDF", "hint": "oppure trascina qui un PDF" },
+    "oneJPG": { "button": "Scegli un JPG", "hint": "oppure trascina qui un JPG" }
+  },
+  "merge": {
+    "label": "File PDF",
+    "limit": "Unisci 3 o più file in Chrome",
+    "explanation": "Qui puoi unire due PDF alla volta. Per unirne di più, installa Combine PDF e seleziona tutti i file nel riquadro laterale di Chrome.",
+    "back": "Unisci solo due PDF qui",
+    "prompt": "Vuoi unire più di due file?",
+    "offer": "Con Combine PDF per Chrome puoi unire più PDF, aggiungere foto e trascinare ogni pagina nella posizione che preferisci."
+  },
+  "split": {
+    "label": "File PDF",
+    "limit": "Lavori con più PDF?",
+    "explanation": "Qui puoi dividere un PDF alla volta. Per lavorare su più documenti, aprili in Combine PDF per Chrome e scegli «Organizza pagine».",
+    "back": "Dividi un solo PDF qui",
+    "prompt": "Vuoi scegliere dove dividere il PDF?",
+    "offer": "In Combine PDF per Chrome, fai clic sulle forbici tra le pagine per indicare i punti di divisione."
+  },
+  "extract": {
+    "label": "File PDF",
+    "limit": "Ti servono più pagine o più file?",
+    "explanation": "Qui puoi salvare fino a due pagine di un solo PDF. In Combine PDF per Chrome puoi selezionare pagine da più documenti e salvarle insieme o in PDF separati.",
+    "back": "Scegli fino a due pagine qui",
+    "prompt": "Vuoi estrarre più di due pagine?",
+    "offer": "In Combine PDF per Chrome, scegli le pagine dalle miniature di più documenti. Salvale in un unico PDF o in un archivio ZIP con un PDF per pagina."
+  },
+  "combine": {
+    "label": "File PDF e JPG",
+    "limit": "Vuoi unire più di due file?",
+    "explanation": "Qui puoi unire un PDF e un JPG. In Combine PDF per Chrome puoi aggiungere altri documenti e immagini e ordinarli tutti insieme.",
+    "back": "Usa un PDF e un JPG qui",
+    "prompt": "Devi aggiungere più ricevute?",
+    "offer": "Con Combine PDF per Chrome puoi inserire foto JPG, PNG o WebP tra le pagine del PDF. Trascina ogni ricevuta accanto alla spesa corrispondente."
+  },
+  "convert": {
+    "button": "Scegli un {format}",
+    "hint": "oppure trascina qui un {format} da convertire",
+    "label": "Immagine {format}",
+    "limit": "Vuoi riunire più immagini in un solo PDF?",
+    "explanation": "Qui puoi convertire un file {format} alla volta. In Combine PDF per Chrome puoi aggiungere più immagini e ordinare le pagine prima di salvare.",
+    "back": "Converti un solo {format} qui",
+    "offer": "Aggiungi immagini WebP, JPG e PNG a Combine PDF per Chrome e disponile in un unico documento. Ogni immagine occupa una pagina."
+  },
+  "converterPrompts": {
+    "jpeg": "Vuoi creare un PDF con più foto?",
+    "png": "Vuoi unire più screenshot?",
+    "webp": "Ti serve un PDF di più pagine?"
+  },
+  "captions": {
+    "merge": "Nell’estensione, la ricevuta del materiale viene spostata prima di quella del corriere.",
+    "split": "Nell’estensione, un taglio dopo la seconda pagina separa i rapporti di aprile e maggio in due PDF.",
+    "extract": "Nell’estensione si selezionano tre miniature per estrarre le pagine corrispondenti da un rapporto mensile.",
+    "convert": "Nell’estensione, tre immagini WebP diventano pagine PDF. L’immagine verticale viene spostata prima di quella quadrata."
+  },
+  "formats": {
+    "merge": "Scegli due file PDF. Per aggiungere foto, usa «Unisci PDF e JPG» o l’estensione per Chrome.",
+    "split": "Scegli un solo PDF da dividere.",
+    "extract": "Scegli un solo PDF da cui estrarre le pagine.",
+    "combine": "Scegli un PDF e una foto JPG o JPEG. Per due PDF, usa «Unisci PDF».",
+    "webp": "Scegli una sola immagine WebP non animata.",
+    "jpeg": "Scegli una sola foto JPG o JPEG.",
+    "png": "Scegli una sola immagine PNG non animata."
+  },
+  "client": {
+    "play": "Riproduci la demo dell’estensione",
+    "pause": "Metti in pausa la demo dell’estensione",
+    "processing": "Elaborazione sul tuo dispositivo…",
+    "reading": "Conteggio delle pagine…",
+    "failed": "Non è stato possibile elaborare il file. Ricarica la pagina e riprova.",
+    "timeout": "L’elaborazione ha richiesto troppo tempo. Prova con file più piccoli.",
+    "swapped": "Ordine dei file invertito.",
+    "pageCount": { "one": "{n} pagina", "other": "{n} pagine" },
+    "pdfCount": { "one": "{n} PDF", "other": "{n} PDF" },
+    "separator": ", ",
+    "document": "Il documento",
+    "numbered": "Il PDF {n}",
+    "converterError": "Impossibile leggere l’immagine. {format}",
+    "errors": {
+      "selection": "Scegli una pagina o due pagine diverse del PDF.",
+      "image": "Impossibile leggere la foto. Scegli un file JPG o JPEG valido.",
+      "animated": "Le immagini animate non sono supportate. Scegli un’immagine statica.",
+      "unsupported": "Questo browser non può convertire le immagini sul dispositivo. Prova con una versione recente di Chrome.",
+      "protected": "{file} è protetto. Scegli un PDF che si apra senza password né restrizioni di accesso.",
+      "form": "{file} contiene campi interattivi. Per non perdere i dati del modulo o le firme, scegli un PDF senza questi campi.",
+      "invalid": "{file} non è leggibile. Verifica che si apra in un lettore PDF, poi seleziona di nuovo il file.",
+      "short": "Questo PDF ha una sola pagina. Scegli un PDF di almeno due pagine.",
+      "interval": "Riduci il numero di pagine per file.",
+      "tooLarge": "Le parti sono troppo grandi per un unico ZIP. Prova un documento più piccolo o aumenta il numero di pagine per file."
+    }
+  },
+  "invalidInterval": "Per un PDF di {total} pagine, inserisci un numero intero da 1 a {max}.",
+  "selection": {
+    "filename": "Rapporto di esempio.pdf",
+    "opening": "Apertura del rapporto di esempio…",
+    "failed": "Impossibile aprire l’esempio. Riprova o scegli un tuo PDF.",
+    "range": "Pagine {start}–{end} di {total}",
+    "label": "Pagina {n}",
+    "selected": { "one": "Pagina {pages} → 1 PDF", "other": "Pagine {pages} → 1 PDF" },
+    "sample": "Prova a selezionare le pagine 2 e 5 con i totali di aprile e maggio.",
+    "hint": "Scegli fino a due pagine.",
+    "fallback": "Le anteprime non sono disponibili. Seleziona le pagine in base al numero.",
+    "invalidJump": "Inserisci un numero di pagina intero da 1 a {total}."
+  },
+  "examples": {
+    "shape": "Formato dell’immagine di esempio",
+    "landscape": "Orizzontale",
+    "portrait": "Verticale",
+    "square": "Quadrata",
+    "lake": "Illustrazione di un lago",
+    "valley": "Illustrazione di una valle",
+    "peaks": "Illustrazione di cime montuose",
+    "open": "Apri PDF di esempio",
+    "order": "Esempio di ordine delle pagine",
+    "earlier": "Sposta {name} prima",
+    "later": "Sposta {name} dopo",
+    "expenses": "Nota spese con il materiale prima della consegna",
+    "courier": "Ricevuta del corriere da 34 dollari",
+    "supplies": "Ricevuta del materiale da 68 dollari"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "ui": {
+    "removeFile": "{n}番目のファイルを外す",
+    "removePDF": "{n}番目のPDFを外す",
+    "sample": "サンプルPDFで試す",
+    "formats": "ほかの画像形式を変換",
+    "perFile": "1ファイルあたりのページ数",
+    "split": "PDFを分割",
+    "swap": "順序を入れ替え",
+    "more": "3ファイル以上を結合",
+    "merge": "PDFを結合",
+    "combine": "PDFとJPGを結合",
+    "cancel": "キャンセル",
+    "preview": "PDFに変換したページ",
+    "readyZip": "ZIPファイルができました",
+    "readyPDF": "PDFができました",
+    "downloadZip": "ZIPをダウンロード",
+    "downloadPDF": "PDFをダウンロード",
+    "reset": "最初からやり直す",
+    "noscript": "この端末でファイルを処理するには、JavaScriptを有効にしてください。",
+    "plans": "料金プランを見る",
+    "previous": "前のページを表示",
+    "next": "次のページを表示",
+    "page": "ページ",
+    "jump": "ページ番号を指定して移動",
+    "go": "移動",
+    "choosePages": "最大2ページを選択",
+    "clear": "選択を解除",
+    "extract": "ページを抽出"
+  },
+  "inputs": {
+    "merge": { "button": "PDFファイルを選択", "hint": "またはここにPDFを2つドロップ" },
+    "secondPDF": { "button": "2つ目のPDFを選択", "hint": "またはここに2つ目のPDFをドロップ" },
+    "combine": { "button": "PDFとJPGを選択", "hint": "またはここにPDFとJPGを1つずつドロップ" },
+    "onePDF": { "button": "PDFを選択", "hint": "またはここにPDFを1つドロップ" },
+    "oneJPG": { "button": "JPGを選択", "hint": "またはここにJPGを1枚ドロップ" }
+  },
+  "merge": {
+    "label": "PDFファイル",
+    "limit": "Chromeで3つ以上のファイルを結合",
+    "explanation": "ここではPDFを2つずつ結合できます。3つ以上まとめるには、Combine PDFをインストールし、Chromeのサイドパネルでファイルをすべて選択してください。",
+    "back": "ここでPDFを2つだけ結合",
+    "prompt": "3つ以上のファイルをまとめたいですか？",
+    "offer": "Chrome拡張機能のCombine PDFなら、複数のPDFを結合したり、写真を追加したりできます。ページの順序もドラッグで変えられます。"
+  },
+  "split": {
+    "label": "PDFファイル",
+    "limit": "複数のPDFをまとめて編集しますか？",
+    "explanation": "ここではPDFを1つずつ分割できます。複数の文書を扱うには、Chrome拡張機能のCombine PDFでファイルを開き、「ページを整理」を選んでください。",
+    "back": "ここでPDFを1つだけ分割",
+    "prompt": "区切る位置を自分で決めたいですか？",
+    "offer": "Chrome拡張機能のCombine PDFでは、ページの間にあるはさみのアイコンをクリックして、分割する位置を指定できます。"
+  },
+  "extract": {
+    "label": "PDFファイル",
+    "limit": "もっと多くのページやファイルを選びたいですか？",
+    "explanation": "ここでは1つのPDFから最大2ページを保存できます。Chrome拡張機能のCombine PDFでは、複数のファイルからページを選んで1つのPDFにまとめたり、別々のPDFとして保存したりできます。",
+    "back": "ここで最大2ページを選択",
+    "prompt": "3ページ以上を抽出したいですか？",
+    "offer": "Chrome拡張機能のCombine PDFなら、複数の文書のサムネイルを見ながらページを選べます。1つのPDFにまとめるか、ページごとのPDFをZIPで保存できます。"
+  },
+  "combine": {
+    "label": "PDFファイルとJPG画像",
+    "limit": "3つ以上のファイルをまとめたいですか？",
+    "explanation": "ここではPDFを1つとJPGを1枚結合できます。Chrome拡張機能のCombine PDFなら、さらに文書や画像を追加して、まとめて並べ替えられます。",
+    "back": "ここでPDFとJPGを1つずつ結合",
+    "prompt": "領収書を何枚か追加しますか？",
+    "offer": "Chrome拡張機能のCombine PDFでは、PDFのページの間にJPG、PNG、WebPの画像を挿入できます。領収書をドラッグして、該当する経費の明細の隣に置いてください。"
+  },
+  "convert": {
+    "button": "{format}を選択",
+    "hint": "またはここに変換する{format}画像を1枚ドロップ",
+    "label": "{format}画像",
+    "limit": "複数の画像を1つのPDFにまとめたいですか？",
+    "explanation": "ここでは{format}画像を1枚ずつ変換できます。Chrome拡張機能のCombine PDFなら、複数の画像を追加してページの順序を決めてから保存できます。",
+    "back": "ここで{format}を1枚だけ変換",
+    "offer": "Chrome拡張機能のCombine PDFにWebP、JPG、PNGの画像を追加し、好きな順に並べて1つの文書にまとめられます。画像1枚が1ページになります。"
+  },
+  "converterPrompts": {
+    "jpeg": "複数の写真を1つのPDFにまとめたいですか？",
+    "png": "複数のスクリーンショットをまとめたいですか？",
+    "webp": "複数ページのPDFを作りたいですか？"
+  },
+  "captions": {
+    "merge": "拡張機能で備品の領収書を配送料の領収書の前に移動します。",
+    "split": "拡張機能で2ページ目の後に区切りを入れ、4月と5月の報告書を別々のPDFにします。",
+    "extract": "拡張機能で月次報告書から抽出する3ページをサムネイルで選びます。",
+    "convert": "拡張機能でWebP画像3枚をPDFのページに変換し、縦長の画像を正方形の画像の前に移動します。"
+  },
+  "formats": {
+    "merge": "PDFファイルを2つ選択してください。写真を追加するには「PDFとJPGを結合」かChrome拡張機能を使ってください。",
+    "split": "分割するPDFを1つ選択してください。",
+    "extract": "ページを抽出するPDFを1つ選択してください。",
+    "combine": "PDFを1つとJPGまたはJPEGの写真を1枚選んでください。PDFを2つまとめるには「PDFを結合」を使ってください。",
+    "webp": "WebP形式の静止画を1枚選択してください。",
+    "jpeg": "JPGまたはJPEGの写真を1枚選択してください。",
+    "png": "PNG形式の静止画を1枚選択してください。"
+  },
+  "client": {
+    "play": "拡張機能のデモを再生",
+    "pause": "拡張機能のデモを一時停止",
+    "processing": "この端末で処理中…",
+    "reading": "ページ数を確認中…",
+    "failed": "ファイルを処理できませんでした。ページを再読み込みして、もう一度お試しください。",
+    "timeout": "処理が時間内に終わりませんでした。もっと小さいファイルでお試しください。",
+    "swapped": "ファイルの順序を入れ替えました。",
+    "pageCount": { "one": "{n}ページ", "other": "{n}ページ" },
+    "pdfCount": { "one": "PDF {n}個", "other": "PDF {n}個" },
+    "separator": "、",
+    "document": "この文書",
+    "numbered": "{n}番目のPDF",
+    "converterError": "画像を読み込めませんでした。{format}",
+    "errors": {
+      "selection": "PDFから1ページまたは異なる2ページを選択してください。",
+      "image": "写真を読み込めませんでした。正常に開けるJPGまたはJPEGを選んでください。",
+      "animated": "アニメーション画像には対応していません。静止画を選択してください。",
+      "unsupported": "このブラウザでは端末上で画像を変換できません。最新のChromeでお試しください。",
+      "protected": "{file}は保護されています。パスワードやアクセス制限のないPDFを選択してください。",
+      "form": "{file}には入力欄があります。フォームの内容や署名が消えないように、入力欄のないPDFを選択してください。",
+      "invalid": "{file}を読み込めませんでした。PDFビューアで開けることを確認し、ファイルを選び直してください。",
+      "short": "このPDFは1ページしかありません。2ページ以上のPDFを選択してください。",
+      "interval": "1ファイルあたりのページ数を減らしてください。",
+      "tooLarge": "分割後のファイルが大きすぎて1つのZIPに収まりません。小さい文書を使うか、1ファイルあたりのページ数を増やしてください。"
+    }
+  },
+  "invalidInterval": "全{total}ページです。1から{max}までの整数を入力してください。",
+  "selection": {
+    "filename": "サンプル報告書.pdf",
+    "opening": "サンプルの報告書を開いています…",
+    "failed": "サンプルを開けませんでした。もう一度試すか、お手元のPDFを選択してください。",
+    "range": "全{total}ページ中 {start}～{end}ページ",
+    "label": "{n}ページ目",
+    "selected": { "one": "{pages}ページ目 → PDF 1個", "other": "{pages}ページ目 → PDF 1個" },
+    "sample": "4月と5月の合計額が載っている2ページ目と5ページ目を選んでみてください。",
+    "hint": "最大2ページまで選択できます。",
+    "fallback": "プレビューを表示できません。番号でページを選んでください。",
+    "invalidJump": "ページ番号は1から{total}までの整数で入力してください。"
+  },
+  "examples": {
+    "shape": "サンプル画像の形",
+    "landscape": "横長",
+    "portrait": "縦長",
+    "square": "正方形",
+    "lake": "湖のイラスト",
+    "valley": "谷のイラスト",
+    "peaks": "山並みのイラスト",
+    "open": "サンプルPDFを開く",
+    "order": "ページの並び順の例",
+    "earlier": "{name}を前に移動",
+    "later": "{name}を後ろに移動",
+    "expenses": "備品代、配送料の順で記載した経費報告書",
+    "courier": "配送料34ドルの領収書",
+    "supplies": "備品代68ドルの領収書"
+  }
+}

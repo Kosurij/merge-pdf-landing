@@ -1,6 +1,6 @@
 // The example clips contain only synthetic documents. Wait for a selection
 // before attaching the media URL and play once when the clip is in view.
-export function setupDemo(promotion: HTMLElement) {
+export function setupDemo(promotion: HTMLElement, labels: { play: string; pause: string }) {
   const control = promotion.querySelector<HTMLButtonElement>('#demo-control')!
   const video = control.querySelector('video')!
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')
@@ -28,7 +28,7 @@ export function setupDemo(promotion: HTMLElement) {
 
   function setPlaying(playing: boolean) {
     control.classList.toggle('playing', playing)
-    control.setAttribute('aria-label', playing ? 'Pause extension demo' : 'Play extension demo')
+    control.setAttribute('aria-label', playing ? labels.pause : labels.play)
   }
 
   control.addEventListener('click', () => {

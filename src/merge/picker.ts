@@ -2,19 +2,13 @@ import { setupDemo } from './demo.ts'
 import { track } from '../analytics.ts'
 import { fileRules, isConverter, nextInput, validTypes, type Mode } from './files.ts'
 import { setupSelection } from './selection.ts'
+import type { PickerMessages } from '../i18n/picker.ts'
+import { fill, pickerFormatter } from '../i18n/pickerText.ts'
 import type { Request, Result } from './pdf.worker'
 
-const formatMessages = {
-  merge: 'Choose two PDF files. For photos, use Combine PDF and JPG or the Chrome extension.',
-  split: 'Choose one PDF to split.',
-  extract: 'Choose one PDF to extract pages from.',
-  combine: 'Choose one PDF and one JPG or JPEG photo. For two PDFs, use Merge PDF.',
-  webp: 'Choose one still WebP image.',
-  jpeg: 'Choose one JPG or JPEG photo.',
-  png: 'Choose one still PNG image.',
-}
-
 export function setupPicker(root: HTMLElement) {
+  const text: PickerMessages = JSON.parse(root.dataset.messages!)
+  const format = pickerFormatter(root.ownerDocument.documentElement.lang)
   const get = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!
   const input = get<HTMLInputElement>('pdf-input')
   const rows = [...root.querySelectorAll<HTMLLIElement>('#files li')]
@@ -24,10 +18,10 @@ export function setupPicker(root: HTMLElement) {
   const split = mode === 'split'
   const inspectPages = split || mode === 'extract'
   const { count: maxFiles, output } = fileRules[mode]
-  const selection = mode === 'extract' ? setupSelection(root, showLimit) : undefined
+  const selection = mode === 'extract' ? setupSelection(root, showLimit, text, format) : undefined
   const preview = get<HTMLImageElement>('image-preview')
   const interval = get<HTMLInputElement>('interval')
-  const showDemo = setupDemo(get('promotion'))
+  const showDemo = setupDemo(get('promotion'), text)
   const files: File[] = []
   let total = 0
   let worker: Worker | undefined
@@ -73,8 +67,9 @@ export function setupPicker(root: HTMLElement) {
       get('pair-actions').hidden = count !== 2
       const next = nextInput(mode, files[0])
       input.accept = next.accept
-      get('choose-text').textContent = next.button
-      get('hint').textContent = next.hint
+      const { button, hint } = text.inputs![next.key]
+      get('choose-text').textContent = button
+      get('hint').textContent = hint
     }
     rows.forEach((row, i) => {
       row.hidden = !files[i]
@@ -88,18 +83,18 @@ export function setupPicker(root: HTMLElement) {
     get<HTMLButtonElement>('split').disabled = invalid
     interval.setAttribute('aria-invalid', String(invalid))
     if (invalid) {
-      get('ranges').textContent = 'For ' + total + ' pages, enter a whole number from 1 to ' + (total - 1) + '.'
+      get('ranges').textContent = fill(text.invalidInterval!, { total: format.number(total), max: format.index(total - 1) })
       return
     }
     const count = Math.ceil(total / size)
     const range = (i: number) => {
       const start = i * size + 1
       const end = Math.min(total, start + size - 1)
-      return start === end ? String(start) : start + '–' + end
+      return start === end ? format.index(start) : format.index(start) + '–' + format.index(end)
     }
     const ranges = count > 6 ? [range(0), range(1), range(2), '…', range(count - 1)]
       : Array.from({ length: count }, (_, i) => range(i))
-    get('ranges').textContent = total + ' pages → ' + count + ' PDFs · ' + ranges.join(', ')
+    get('ranges').textContent = format.count(text.pageCount, total) + ' → ' + format.count(text.pdfCount, count) + ' · ' + ranges.join(text.separator)
   }
 
   function showLimit() {
@@ -111,7 +106,7 @@ export function setupPicker(root: HTMLElement) {
   async function loadExample(url: string) {
     const request = new AbortController()
     sampleRequest = request
-    get('progress').textContent = 'Opening sample report…'
+    get('progress').textContent = text.selection!.opening
     show('busy')
     get('cancel').focus()
     try {
@@ -122,9 +117,9 @@ export function setupPicker(root: HTMLElement) {
       sampleRequest = undefined
       example = true
       show('select')
-      add([new File([blob], 'Sample report.pdf', { type: 'application/pdf' })])
+      add([new File([blob], text.selection!.filename, { type: 'application/pdf' })])
     } catch {
-      if (request === sampleRequest) failed('The sample could not be opened. Try again or choose your own PDF.')
+      if (request === sampleRequest) failed(text.selection!.failed)
     }
   }
 
@@ -132,7 +127,7 @@ export function setupPicker(root: HTMLElement) {
     if (!incoming.length || get('select').hidden) return
     if (files.length + incoming.length > maxFiles) return showLimit()
     if (!validTypes(mode, [...files, ...incoming])) {
-      status.textContent = formatMessages[mode]
+      status.textContent = text.errors.format
       status.focus()
       return
     }
@@ -189,22 +184,10 @@ export function setupPicker(root: HTMLElement) {
   function finish(data: Result) {
     window.clearTimeout(timer)
     if ('error' in data) {
-      const file = 'position' in data && data.position ? 'PDF ' + data.position : 'The document'
-      const messages = {
-        count: formatMessages[mode],
-        format: formatMessages[mode],
-        selection: 'Choose one or two different pages from your PDF.',
-        image: isConverter(mode) ? 'Could not read this image. ' + formatMessages[mode] : 'Could not read this photo. Choose a valid JPG or JPEG.',
-        animated: 'Animated images are not supported. Choose a still image.',
-        unsupported: 'This browser cannot convert images locally. Try a recent version of Chrome.',
-        protected: file + ' is protected. Choose a PDF that opens without a password or access restrictions.',
-        form: file + ' contains interactive fields. Choose a regular PDF to avoid losing form data or signatures.',
-        invalid: file + ' could not be read. Check that it opens in a PDF viewer, then replace it.',
-        short: 'This PDF has only one page. Choose a PDF with at least two pages.',
-        interval: 'Choose a smaller number of pages per file.',
-        tooLarge: 'The parts are too large for one ZIP. Try a smaller document or a larger interval.',
-      }
-      failed(messages[data.error])
+      const file = 'position' in data && data.position
+        ? fill(text.numbered, { n: format.index(data.position) })
+        : text.document
+      failed(fill(text.errors[data.error], { file }))
       return
     }
     if ('count' in data) {
@@ -226,7 +209,9 @@ export function setupPicker(root: HTMLElement) {
       preview.src = URL.createObjectURL(data.preview)
       preview.hidden = false
     }
-    get('page-total').textContent = 'pdf' in data ? data.pages + (data.pages === 1 ? ' page' : ' pages') : data.parts + ' PDFs'
+    get('page-total').textContent = 'pdf' in data
+      ? format.count(text.pageCount, data.pages)
+      : format.count(text.pdfCount, data.parts)
     show('ready')
     get('download').focus()
     trackTool('preview_succeeded')
@@ -235,11 +220,11 @@ export function setupPicker(root: HTMLElement) {
   function run(request: Request) {
     if (files.length !== maxFiles || !get('busy').hidden) return
     const inspect = inspectPages && 'files' in request
-    get('progress').textContent = inspect ? 'Reading page count…' : 'Processing on your device…'
+    get('progress').textContent = inspect ? text.reading : text.processing
     show('busy')
     get('cancel').focus()
     if (!inspect) trackTool('preview_started')
-    const onError = () => failed('Could not process this file. Reload the page and try again.')
+    const onError = () => failed(text.failed)
     try {
       if (!worker) {
         worker = new Worker(new URL('./pdf.worker.ts', import.meta.url), { type: 'module' })
@@ -250,7 +235,7 @@ export function setupPicker(root: HTMLElement) {
         worker.onerror = worker.onmessageerror = () => { if (current === worker) onError() }
       }
       worker.postMessage(request)
-      timer = window.setTimeout(() => failed('Processing took too long. Try smaller files.'), 90000)
+      timer = window.setTimeout(() => failed(text.timeout), 90000)
     } catch { onError() }
   }
 
@@ -292,7 +277,7 @@ export function setupPicker(root: HTMLElement) {
     get('swap').addEventListener('click', () => {
       files.reverse()
       select()
-      status.textContent = 'File order reversed.'
+      status.textContent = text.swapped
     })
   }
   get('back').addEventListener('click', () => {
