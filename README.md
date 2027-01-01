@@ -36,6 +36,14 @@ Each indexable page links to [llms.txt](https://combinepdf.now/llms.txt). Its [f
 
 Keep the public `msvalidate.01` verification tag on the root page in `src/layouts/Layout.astro`. Check the production sitemap in [Bing Webmaster Tools](https://www.bing.com/webmasters/) and [Google Search Console](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Acombinepdf.now). Both services use the same canonical URLs.
 
+### IndexNow
+
+The Astro build checks the sitemap against the canonical and robots tags in the rendered HTML. It writes the public host proof and `indexnow.json` to `dist/`. The manifest contains only a deploy ID, canonical URLs and fingerprints of each title, description and main text. Local builds and tests never notify search engines.
+
+On a production release, the Netlify `deploy-succeeded` function verifies the deploy ID on [the live domain](https://combinepdf.now/indexnow.json). The first submission covers the sitemap. Later submissions include only new, edited or removed URLs. CSS, scripts and asset filenames are ignored.
+
+Check the function log for the IndexNow HTTP status, URL count and deploy ID. A 200 or 202 response saves the snapshot in Netlify Blobs under `indexnow/submitted`. A rejected request leaves changes pending for the next production deploy. Check actual indexing separately in Bing Webmaster Tools.
+
 ## Local file tools
 
 ### Merge PDF

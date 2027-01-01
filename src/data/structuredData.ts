@@ -7,8 +7,9 @@ import { company, demo, parentSection, sections } from './sections'
 import { faqs, operatorName, plans, postalAddress, steps, storeUrl, supportEmail } from './product'
 import { guides, workflows, webMerger } from './workflows'
 import { dateModified } from './revisions'
+import { origin } from './site.mjs'
 
-export const siteUrl = 'https://combinepdf.now/'
+const siteUrl = origin + '/'
 const website = { '@id': siteUrl + '#website' }
 const publisher = { '@id': siteUrl + '#organization' }
 const software = { '@id': siteUrl + '#software' }

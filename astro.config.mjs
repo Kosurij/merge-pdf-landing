@@ -1,7 +1,10 @@
 import { defineConfig } from 'astro/config'
+import { buildIndexNow } from './scripts/indexnow-build.mjs'
+import { origin } from './src/data/site.mjs'
 
 export default defineConfig({
-  site: 'https://combinepdf.now',
+  site: origin,
+  integrations: [{ name: 'indexnow', hooks: { 'astro:build:done': buildIndexNow } }],
   output: 'static',
   build: { format: 'directory' },
   redirects: {
