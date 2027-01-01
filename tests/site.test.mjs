@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { parseHTML } from 'linkedom'
+import { DOMParser, parseHTML } from 'linkedom'
 
 const origin = 'https://combinepdf.now'
 const tool = '/tools/merge-pdf/'
@@ -61,6 +61,63 @@ test('session replay is disclosed and excludes the feedback form', () => {
   assert.ok(pages.get('/uninstall/').querySelector('.ym-hide-content iframe[src^="https://docs.google.com/forms/"]'))
   for (const [path, doc] of pages) {
     assert.equal(doc.querySelector('.ym-record-keys'), null, path)
+  }
+})
+
+test('Bing verifies the root and crawlers can discover the matching short and extended references', () => {
+  const full = read('/llms-full.txt')
+  assert.ok(read('/llms.txt').includes('(' + origin + '/llms-full.txt)'))
+  assert.match(full, /^# Combine PDF\n\n> .{1,199}\n/)
+  assert.ok(!full.includes('/llms-full.txt'))
+  for (const [path, doc] of pages) {
+    const tags = doc.head.querySelectorAll('meta[name="msvalidate.01"]')
+    assert.equal(tags.length, path === '/' ? 1 : 0)
+    if (path === '/') assert.match(tags[0].content, /^[A-F0-9]{32}$/)
+    const reference = doc.head.querySelector('link[rel="describedby"][type="text/plain"]')
+    if (hidden.includes(path)) {
+      assert.equal(reference, null)
+      assert.ok(!full.includes(origin + path))
+      continue
+    }
+    assert.equal(reference.href, origin + '/llms.txt')
+    assert.ok(full.includes('(' + origin + path + ')'))
+    for (const item of graph(doc)) {
+      if (item['@type'] === 'HowTo') {
+        for (const step of item.step) assert.ok(full.includes(step.text), path)
+      }
+      if (item['@type'] === 'FAQPage') {
+        for (const question of item.mainEntity) assert.ok(full.includes(question.acceptedAnswer.text))
+      }
+    }
+  }
+})
+
+test('sitemap revisions, public examples and video match the static pages and JSON-LD', () => {
+  const xml = new DOMParser().parseFromString(read('/sitemap.xml'), 'text/xml')
+  const value = (entry, name) => entry.getElementsByTagName(name)[0].textContent
+  assert.equal(xml.getElementsByTagName('video:video').length, 1)
+  for (const entry of xml.getElementsByTagName('url')) {
+    const url = value(entry, 'loc')
+    const path = new URL(url).pathname
+    const doc = pages.get(path)
+    const nodes = graph(doc)
+    const page = nodes.find(node => node['@id'] === url + '#webpage')
+    assert.equal(value(entry, 'lastmod'), page.dateModified)
+    assert.match(page.dateModified, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(existsSync('dist' + new URL(page.primaryImageOfPage.url).pathname))
+    const images = [...entry.getElementsByTagName('image:loc')].map(el => el.textContent)
+    const expected = [...doc.querySelectorAll('main img[src][alt]')]
+      .filter(el => el.alt && !el.closest('#video')).map(el => new URL(el.src, url).href)
+    assert.deepEqual(images, expected, path)
+    if (path === '/demo/') {
+      const video = nodes.find(node => node['@type'] === 'VideoObject')
+      assert.equal(value(entry, 'video:title'), video.name)
+      assert.equal(value(entry, 'video:description'), video.description)
+      assert.equal(value(entry, 'video:thumbnail_loc'), video.thumbnailUrl)
+      assert.equal(value(entry, 'video:player_loc'), video.embedUrl)
+      assert.equal(value(entry, 'video:publication_date'), video.uploadDate)
+      assert.equal('PT' + value(entry, 'video:duration') + 'S', video.duration)
+    }
   }
 })
 
@@ -130,6 +187,10 @@ test('public URLs agree across robots, sitemap, llms, metadata and social cards'
     const url = new URL(href)
     if (url.origin !== origin) {
       assert.equal(url.hostname, 'chromewebstore.google.com')
+      continue
+    }
+    if (url.pathname === '/llms-full.txt') {
+      assert.ok(existsSync('dist' + url.pathname))
       continue
     }
     assert.ok(indexed.includes(url.pathname), href)

@@ -1,15 +1,5 @@
 ---
-import lake from '../../assets/examples/lake.webp'
-import valley from '../../assets/examples/valley.webp'
-import peaks from '../../assets/examples/peaks.webp'
-import landscapePDF from '../../assets/examples/lake.pdf?url'
-import portraitPDF from '../../assets/examples/valley.pdf?url'
-import squarePDF from '../../assets/examples/peaks.pdf?url'
-const scenes = [
-  { label: 'Landscape', name: 'Lake', image: lake, pdf: landscapePDF },
-  { label: 'Portrait', name: 'Valley', image: valley, pdf: portraitPDF },
-  { label: 'Square', name: 'Peaks', image: peaks, pdf: squarePDF },
-]
+import { scenes } from '../../data/examples'
 ---
 <div id="convert">
   <div class="options" role="group" aria-label="Sample image shape">

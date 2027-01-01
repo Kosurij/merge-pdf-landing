@@ -6,7 +6,7 @@ import { company } from '../data/sections'
 interface Props { heading: string }
 const page = company.pages.find(page => page.path === Astro.url.pathname)!
 ---
-<Layout title={page.label + ' | Combine PDF'} description={page.description}>
+<Layout title={page.title} description={page.description}>
   <main>
     <article class="wrap">
       <h1>{Astro.props.heading}</h1>

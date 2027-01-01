@@ -7,9 +7,9 @@ import { directory } from '../data/tools'
 
 interface Props { section: typeof legal | typeof directory }
 const { section } = Astro.props
-const isTools = 'title' in section
+const isTools = section.path === directory.path
 ---
-<Layout title={'title' in section ? section.title : section.label + ' | Combine PDF'} description={section.description}>
+<Layout title={section.title} description={section.description}>
   <main>
     <div class:list={['wrap', 'index', { wide: isTools }]}>
       <h1>{isTools ? 'Free PDF tools' : section.label}</h1>

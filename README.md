@@ -17,14 +17,24 @@ npm run preview
 
 ## Content and routing
 
-- The site builds 20 English pages. The sitemap lists 18, with no redirects or installation lifecycle pages. The old `/privacy`, `/privacypolicy/`, `/terms/` and `/refund/` URLs redirect directly to their counterparts under `/legal/`. Netlify and Vercel use HTTP 301. Static preview servers use the HTML redirects emitted by Astro.
+- The site builds 22 English pages. The sitemap lists 20, with no redirects or installation lifecycle pages. The old `/privacy`, `/privacypolicy/`, `/terms/` and `/refund/` URLs redirect directly to their counterparts under `/legal/`. Netlify and Vercel use HTTP 301. Static preview servers use the HTML redirects emitted by Astro.
 - After production deployment, check that [the privacy policy](https://combinepdf.now/legal/privacy/) returns 200 and that the previous URLs redirect there. Then update the Privacy Policy URL in the Chrome Web Store developer dashboard to `https://combinepdf.now/legal/privacy/`.
 - The extension opens `/welcome` on installation and `/uninstall` on removal. Keep both paths working. Crawlers must be able to read their noindex tags. Omit these pages and the redirect from the sitemap.
 - The homepage, store listing facts, plans, instructions and FAQ use `src/data/product.ts`. Check the public rating and prices before updating these values. The demo in `DocumentPreview.astro` has keyboard controls and uses no personal files.
 - The Tools menu and directory use the same groups in `src/data/tools.ts`. The footer and section indexes use `src/data/sections.ts`. For the three guides, see `src/data/workflows.ts`. The examples use synthetic receipts, an eight-page report and illustrations paired with sample PDFs.
 - The Demo page loads its YouTube player on click. Local clips in `src/assets/demos/` show the extension with synthetic documents. The file tools request their respective clips only after a selection. Playback respects reduced motion and the visitor can pause or replay the clip.
-- For a new landing page, register its route and campaign in `src/data/paths.ts`. Keep the rendered content, `src/data/structuredData.ts`, social card, `public/sitemap.xml`, `src/pages/llms.txt.ts` and route tests in sync.
+- For a new public landing page, register its route and campaign in `src/data/paths.ts`. Include the content in `src/data/structuredData.ts`, the social card, the text references and route tests.
 - Netlify builds with Node 22 and serves `dist/`. Only hashed files under `/_astro/` receive an immutable cache policy.
+
+## Search and AI discovery
+
+Astro generates [robots.txt](https://combinepdf.now/robots.txt) and [sitemap.xml](https://combinepdf.now/sitemap.xml) from the configured site and public routes. The sitemap includes screenshots, examples and the Demo video. Update the relevant editorial dates in `src/data/revisions.ts` when content changes. The sitemap and WebPage JSON-LD share those dates. Deployment time alone never changes them.
+
+Each indexable page links to [llms.txt](https://combinepdf.now/llms.txt). Its [full reference](https://combinepdf.now/llms-full.txt) adds the tool instructions, Chrome guides and FAQ. Both files use `src/data/llms.ts` and the same product data as the pages. Keep private documents and temporary download URLs out of both references.
+
+### Bing Webmaster Tools
+
+Keep the public `msvalidate.01` verification tag on the root page in `src/layouts/Layout.astro`. Check the production sitemap in [Bing Webmaster Tools](https://www.bing.com/webmasters/) and [Google Search Console](https://search.google.com/search-console/sitemaps?resource_id=sc-domain%3Acombinepdf.now). Both services use the same canonical URLs.
 
 ## Local file tools
 

@@ -1,12 +1,5 @@
 ---
-import expenses from '../../assets/examples/expenses.webp'
-import supplies from '../../assets/examples/supplies.webp'
-import courier from '../../assets/examples/courier.webp'
-const files = [
-  { thumb: expenses, name: 'Expenses.pdf', alt: 'Report listing supplies first and delivery second' },
-  { thumb: courier, name: 'Courier.jpg', alt: 'Delivery receipt for $34' },
-  { thumb: supplies, name: 'Supplies.jpg', alt: 'Supplies receipt for $68' },
-]
+import { files } from '../../data/examples'
 ---
 <ol aria-label="Sample page order" id="order">
   {files.map(({ thumb, name, alt }, i) => (

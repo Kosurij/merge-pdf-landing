@@ -3,6 +3,7 @@ import NavigationBar from '../components/NavigationBar.astro'
 import SiteFooter from '../components/SiteFooter.astro'
 import { operatorName } from '../data/product'
 import { socialPreview, structuredData } from '../data/structuredData'
+import logo from '../assets/logo.png'
 import displayFont from '../assets/fonts/bricolage-grotesque-latin.woff2?url'
 import '../styles/global.css'
 
@@ -23,17 +24,23 @@ const counterId = Number(import.meta.env.VITE_METRIKA_ID ?? 116694959)
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="097D15091E5F84BE59B56F74AC6DEB70" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c172d" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes={`${logo.width}x${logo.height}`} href={logo.src} />
+    <link rel="apple-touch-icon" href={logo.src} />
     {showHeader && <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />}
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="describedby" type="text/plain" href={new URL('/llms.txt', Astro.site)} />}
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <meta name="author" content={operatorName} />
     <meta name="application-name" content="Combine PDF" />
+    <meta name="apple-mobile-web-app-title" content="Combine PDF" />
+    <meta name="msapplication-TileColor" content="#125ee8" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Combine PDF" />
     <meta property="og:type" content="website" />

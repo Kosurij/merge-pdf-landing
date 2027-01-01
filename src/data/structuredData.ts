@@ -6,6 +6,7 @@ import { directory, additionalTools, webSplitter } from './tools'
 import { company, demo, parentSection, sections } from './sections'
 import { faqs, operatorName, plans, postalAddress, steps, storeUrl, supportEmail } from './product'
 import { guides, workflows, webMerger } from './workflows'
+import { dateModified } from './revisions'
 
 export const siteUrl = 'https://combinepdf.now/'
 const website = { '@id': siteUrl + '#website' }
@@ -65,7 +66,12 @@ export function structuredData(url: string, title: string, description: string) 
     : parent === company ? publisher
     : app ? { '@id': appId }
     : workflow ? { '@id': url + '#instructions' } : null
-  const { image } = socialPreview(path)
+  const { image, imageAlt } = socialPreview(path)
+  const primary = guide
+    ? { url: new URL(guide.image.src, siteUrl).href, width: guide.image.width, height: guide.image.height, caption: guide.alt }
+    : isDemo
+      ? { url: new URL(demo.thumbnail, siteUrl).href, width: 1280, height: 720, caption: demo.heading }
+      : { url: image, width: 1200, height: 630, caption: imageAlt }
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -82,9 +88,13 @@ export function structuredData(url: string, title: string, description: string) 
         contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: supportEmail, url: siteUrl + 'company/contact/' },
       },
       {
-        '@type': pageType(path), '@id': url + '#webpage', url, name: title, description, image,
+        '@type': pageType(path), '@id': url + '#webpage', url, name: title, description, image: primary.url,
+        dateModified: dateModified(path),
+        primaryImageOfPage: { '@type': 'ImageObject', ...primary },
         isPartOf: website, publisher, inLanguage: 'en',
         ...(mainEntity && { mainEntity }),
+        ...(isHome && { hasPart: [{ '@id': url + '#how-it-works' }, { '@id': url + '#faq' }] }),
+        ...(isDemo && { video: mainEntity }),
         ...(!isHome && { breadcrumb: { '@id': url + '#breadcrumb' } }),
       },
       ...(isHome ? [
@@ -94,6 +104,8 @@ export function structuredData(url: string, title: string, description: string) 
           applicationCategory: 'UtilitiesApplication', operatingSystem: ['Windows', 'macOS', 'ChromeOS', 'Linux'],
           softwareRequirements: 'Google Chrome on desktop', image: new URL(logo.src, siteUrl).href,
           sameAs: [storeUrl], screenshot: new URL(panel.src, siteUrl).href,
+          subjectOf: [{ '@id': new URL(demo.path, siteUrl).href + '#video' },
+            ...guides.map(guide => ({ '@id': new URL(guide.path, siteUrl).href + '#instructions' }))],
           mainEntityOfPage: { '@id': url + '#webpage' },
           downloadUrl: storeUrl, installUrl: storeUrl, softwareHelp: { '@type': 'WebPageElement', '@id': url + '#support', url: url + '#support' },
           featureList: ['Quick Merge', 'Organize Pages', 'Rotate and remove pages', 'Convert JPG, PNG and WebP to PDF', 'Extract selected pages', 'Split PDFs into a ZIP archive', 'Local PDF processing'],
@@ -114,7 +126,7 @@ export function structuredData(url: string, title: string, description: string) 
         ],
       }]),
       ...(isDemo ? [{
-        '@type': 'VideoObject', '@id': url + '#video', name: 'How to combine PDF files in Chrome', description,
+        '@type': 'VideoObject', '@id': url + '#video', name: demo.heading, description, publisher, inLanguage: 'en',
         mainEntityOfPage: { '@id': url + '#webpage' }, about: software, isAccessibleForFree: true,
         embedUrl: demo.embedUrl, thumbnailUrl: new URL(demo.thumbnail, siteUrl).href,
         uploadDate: demo.uploadDate, duration: 'PT' + demo.seconds + 'S',
@@ -138,6 +150,7 @@ export function structuredData(url: string, title: string, description: string) 
       ...(isHome || workflow ? [{
         '@type': 'HowTo', '@id': url + (isHome ? '#how-it-works' : '#instructions'),
         name: workflow?.howTo ?? 'How to combine PDF files in Chrome', inLanguage: 'en', publisher,
+        ...(guide && { mainEntityOfPage: { '@id': url + '#webpage' }, description: guide.intro }),
         isPartOf: { '@id': url + '#webpage' },
         about: app ? { '@id': appId } : software,
         image: guide ? new URL(guide.image.src, siteUrl).href : image,
