@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
+    "favicon": "node scripts/favicon.mjs",
     "social": "node --experimental-strip-types scripts/localized-social.mjs",
     "test:browser": "node --experimental-strip-types scripts/check-locales.mjs",
     "preview": "astro preview",

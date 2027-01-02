@@ -1,8 +1,9 @@
-import { locales, localPath, translations } from '../src/i18n/locale.ts'
+import { languages, localeFromPath, locales, localPath, translations } from '../src/i18n/locale.ts'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { DOMParser, parseHTML } from 'linkedom'
+import sharp from 'sharp'
 
 const origin = 'https://combinepdf.now'
 const tool = '/tools/merge-pdf/'
@@ -60,6 +61,66 @@ test('static pages keep their metadata and indexing rules', () => {
     assert.ok(readFileSync('netlify.toml', 'utf8').includes('from = "/' + old + '"\n  to = "' + target + '"\n  status = 301'))
   }
   assert.match(read('/uninstall/index.html'), /docs.google.com\/forms\/d\/1uE42s-LnmE18981SZrnWyVM24yCt8CFB77kp3mGf7TM\/viewform/)
+})
+
+test('tab icons include a decodable frame at each declared ICO size', async () => {
+  const ico = readFileSync('dist/favicon.ico')
+  assert.equal(ico.readUInt16LE(2), 1)
+  const sizes = [16, 32, 48]
+  assert.equal(ico.readUInt16LE(4), sizes.length)
+  for (const [index, size] of sizes.entries()) {
+    const entry = 6 + 16 * index
+    assert.deepEqual([ico[entry], ico[entry + 1]], [size, size])
+    const start = ico.readUInt32LE(entry + 12)
+    const length = ico.readUInt32LE(entry + 8)
+    const { info } = await sharp(ico.subarray(start, start + length)).raw().toBuffer({ resolveWithObject: true })
+    assert.deepEqual([info.width, info.height], [size, size])
+  }
+  for (const [path, doc] of allPages) {
+    const link = doc.head.querySelector('link[rel="icon"][href="/favicon.ico"]')
+    assert.equal(link?.getAttribute('sizes'), '16x16 32x32 48x48', path)
+  }
+})
+
+test('all pages have scalable and PNG favicons, an Apple icon and a localized manifest', async () => {
+  for (const [path, doc] of allPages) {
+    assert.equal(doc.head.querySelector('link[rel="icon"][type="image/svg+xml"][sizes="any"]')?.href, '/favicon/favicon.svg', path)
+    assert.equal(doc.head.querySelector('link[rel="icon"][type="image/png"][sizes="96x96"]')?.href, '/favicon/favicon-96x96.png', path)
+    assert.equal(doc.head.querySelector('link[rel="apple-touch-icon"][sizes="180x180"]')?.href, '/apple-touch-icon.png', path)
+    const manifest = doc.head.querySelector('link[rel="manifest"]')
+    assert.equal(manifest?.href, localPath('/site.webmanifest', localeFromPath(path)), path)
+  }
+  assert.equal((await sharp('dist/favicon/favicon.svg').metadata()).format, 'svg')
+  for (const [file, size] of [['favicon/favicon-96x96.png', 96], ['apple-touch-icon.png', 180]]) {
+    const { format, width, height, hasAlpha } = await sharp('dist/' + file).metadata()
+    assert.deepEqual([format, width, height], ['png', size, size])
+    if (size === 180) assert.equal(hasAlpha, false)
+  }
+})
+
+test('installed shortcuts open in their own language and use the published brand icons', async () => {
+  const { icons } = JSON.parse(read('/site.webmanifest'))
+  for (const locale of locales) {
+    const manifest = JSON.parse(read(localPath('/site.webmanifest', locale)))
+    assert.equal(manifest.name, 'Combine PDF')
+    assert.equal(manifest.lang, languages[locale].tag)
+    assert.equal(manifest.start_url, localPath('/', locale))
+    assert.equal(manifest.scope, '/')
+    assert.equal(manifest.display, 'standalone')
+    assert.deepEqual(manifest.icons, icons)
+  }
+  for (const purpose of ['any', 'maskable']) {
+    for (const size of [192, 512]) {
+      const icon = icons.find(item => item.purpose === purpose && item.sizes === size + 'x' + size)
+      assert.equal(icon?.type, 'image/png')
+      const { format, width, height, hasAlpha } = await sharp('dist' + icon.src).metadata()
+      assert.deepEqual([format, width, height], ['png', size, size])
+      if (purpose === 'maskable') assert.equal(hasAlpha, false)
+    }
+  }
+  const url = origin + icons.find(icon => icon.purpose === 'any' && icon.sizes === '512x512').src
+  assert.deepEqual(entity('Organization').logo, { '@type': 'ImageObject', url, width: 512, height: 512 })
+  assert.equal(entity('SoftwareApplication').image, url)
 })
 
 test('session replay is disclosed and excludes the feedback form', () => {

@@ -15,6 +15,8 @@ npm run preview
 
 `npm test` runs Astro checks, builds the static site in `dist/` and tests the generated HTML, navigation, redirects, PDF and ZIP output, file selection and analytics. Analytics tests use a local queue and never send visits to Yandex.
 
+After changing `public/favicon/favicon.svg`, run `npm run favicon` to regenerate the multi-size ICO, PNG favicon, Apple touch icon and regular and maskable app icons. Each language has a static `site.webmanifest` that launches its own homepage.
+
 ## Content and routing
 
 - The site builds 176 pages across eight languages. The sitemap lists 160 canonical pages, excluding redirects and the 16 installation lifecycle pages. The old `/privacy`, `/privacypolicy/`, `/terms/` and `/refund/` URLs redirect directly to their counterparts under `/legal/`. Netlify and Vercel use HTTP 301. Static preview servers use the HTML redirects emitted by Astro.

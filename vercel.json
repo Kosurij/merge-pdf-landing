@@ -4,6 +4,15 @@
   "framework": "astro",
   "headers": [
     {
+      "source": "/:path*/site.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
       "source": "/_astro/(.*)",
       "headers": [
         {

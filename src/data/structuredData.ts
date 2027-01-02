@@ -1,4 +1,3 @@
-import logo from '../assets/logo.png'
 import panel from '../assets/guides/side-panel.webp'
 import { isConverter } from '../merge/files'
 import { picker } from './picker'
@@ -13,6 +12,7 @@ import { dateModified } from './revisions'
 import { origin } from './site.mjs'
 
 const siteUrl = origin + '/'
+const logo = { '@type': 'ImageObject', url: siteUrl + 'favicon/web-app-manifest-512x512.png', width: 512, height: 512 }
 const website = { '@id': siteUrl + '#website' }
 const publisher = { '@id': siteUrl + '#organization' }
 const software = { '@id': siteUrl + '#software' }
@@ -100,7 +100,7 @@ export function structuredData(url: string, title: string, description: string) 
       },
       {
         '@type': 'Organization', ...publisher, name: operatorName, legalName: operatorName,
-        url: absolute('/company/about/'),
+        url: absolute('/company/about/'), logo,
         description: copy.organization,
         knowsAbout: tools.map(tool => tool.label),
         address: { '@type': 'PostalAddress', ...postalAddress },
@@ -121,7 +121,7 @@ export function structuredData(url: string, title: string, description: string) 
         {
           '@type': 'SoftwareApplication', ...software, name: 'Combine PDF', description, url, publisher,
           applicationCategory: 'UtilitiesApplication', operatingSystem: ['Windows', 'macOS', 'ChromeOS', 'Linux'],
-          inLanguage: locales.map(key => languages[key].tag), softwareRequirements: copy.desktop, image: new URL(logo.src, siteUrl).href,
+          inLanguage: locales.map(key => languages[key].tag), softwareRequirements: copy.desktop, image: logo.url,
           sameAs: [storeUrl], screenshot: new URL(locale === 'en' ? panel.src : '/examples/' + locale + '/panel.webp', siteUrl).href,
           subjectOf: [{ '@id': absolute(demo.path) + '#video' },
             ...guides.map(guide => ({ '@id': absolute(guide.path) + '#instructions' }))],
